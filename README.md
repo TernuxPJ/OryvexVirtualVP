@@ -5,7 +5,7 @@
 
   <p>
     <a href="https://oryvex.top"><img src="https://img.shields.io/badge/Main%20Site-oryvex.top-2563EB?style=for-the-badge&labelColor=0A101D" alt="Website" /></a>
-    <img src="https://img.shields.io/badge/Connections-13%20Engines-3B82F6?style=for-the-badge&labelColor=0A101D" alt="13 Engines" />
+    <img src="https://img.shields.io/badge/Connections-12%20Engines-3B82F6?style=for-the-badge&labelColor=0A101D" alt="12 Engines" />
     <img src="https://img.shields.io/badge/Auto%20Sync-Every%206%20Hours-22C55E?style=for-the-badge&labelColor=0A101D" alt="6h Sync" />
     <img src="https://img.shields.io/badge/CDN-GitHub%20Raw%20%7C%20jsDelivr-60A5FA?style=for-the-badge&labelColor=0A101D" alt="CDN" />
   </p>
@@ -18,7 +18,6 @@
     <img src="assets/protocols/gool.svg" width="30" height="30" alt="Gool" />&nbsp;&nbsp;
     <img src="assets/protocols/bypass.svg" width="30" height="30" alt="Bypass" />&nbsp;&nbsp;
     <img src="assets/protocols/cbypass.svg" width="30" height="30" alt="CBypass" />&nbsp;&nbsp;
-    <img src="assets/protocols/dns.svg" width="30" height="30" alt="Direct DNS" />&nbsp;&nbsp;
     <img src="assets/protocols/fox.svg" width="30" height="30" alt="Fox" />&nbsp;&nbsp;
     <img src="assets/protocols/towix.svg" width="30" height="30" alt="Towix" />&nbsp;&nbsp;
     <img src="assets/protocols/astral.svg" width="30" height="30" alt="Astral" />&nbsp;&nbsp;
@@ -74,7 +73,7 @@
     <tr>
       <td><strong>Release Changelogs &amp; Icons</strong></td>
       <td><code>mirror/changelogs/changelog.txt</code><br/><code>assets/protocols/*.svg</code></td>
-      <td>Structured in-app release notes and all 13 unified glossy 48&times;48 protocol SVG icons kept in sync with <code>oryvex.top</code>.</td>
+      <td>Structured in-app release notes and all 12 unified glossy 48&times;48 protocol SVG icons kept in sync with <code>oryvex.top</code>.</td>
     </tr>
   </tbody>
 </table>
