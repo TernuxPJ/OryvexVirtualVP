@@ -5,22 +5,25 @@
 
   <p>
     <a href="https://oryvex.top"><img src="https://img.shields.io/badge/Main%20Site-oryvex.top-2563EB?style=for-the-badge&labelColor=0A101D" alt="Website" /></a>
+    <img src="https://img.shields.io/badge/Connections-13%20Engines-3B82F6?style=for-the-badge&labelColor=0A101D" alt="13 Engines" />
     <img src="https://img.shields.io/badge/Auto%20Sync-Every%206%20Hours-22C55E?style=for-the-badge&labelColor=0A101D" alt="6h Sync" />
-    <img src="https://img.shields.io/badge/Live%20Directory-52%20Countries%20%C2%B7%202%2C847%20Relays-3B82F6?style=for-the-badge&labelColor=0A101D" alt="Live Directory" />
     <img src="https://img.shields.io/badge/CDN-GitHub%20Raw%20%7C%20jsDelivr-60A5FA?style=for-the-badge&labelColor=0A101D" alt="CDN" />
   </p>
 
   <p>
-    <img src="assets/protocols/auto.svg" width="28" height="28" alt="Auto" />&nbsp;&nbsp;
-    <img src="assets/protocols/wg.svg" width="28" height="28" alt="WireGuard" />&nbsp;&nbsp;
-    <img src="assets/protocols/masque.svg" width="28" height="28" alt="MASQUE" />&nbsp;&nbsp;
-    <img src="assets/protocols/mim.svg" width="28" height="28" alt="MASQUE²" />&nbsp;&nbsp;
-    <img src="assets/protocols/gool.svg" width="28" height="28" alt="Gool" />&nbsp;&nbsp;
-    <img src="assets/protocols/bypass.svg" width="28" height="28" alt="Bypass" />&nbsp;&nbsp;
-    <img src="assets/protocols/fox.svg" width="28" height="28" alt="Fox" />&nbsp;&nbsp;
-    <img src="assets/protocols/towix.svg" width="28" height="28" alt="Towix" />&nbsp;&nbsp;
-    <img src="assets/protocols/astral.svg" width="28" height="28" alt="Astral" />&nbsp;&nbsp;
-    <img src="assets/protocols/xray.svg" width="28" height="28" alt="Xray" />
+    <img src="assets/protocols/auto.svg" width="30" height="30" alt="Auto" />&nbsp;&nbsp;
+    <img src="assets/protocols/wg.svg" width="30" height="30" alt="WireGuard" />&nbsp;&nbsp;
+    <img src="assets/protocols/masque.svg" width="30" height="30" alt="MASQUE" />&nbsp;&nbsp;
+    <img src="assets/protocols/mim.svg" width="30" height="30" alt="MASQUE²" />&nbsp;&nbsp;
+    <img src="assets/protocols/gool.svg" width="30" height="30" alt="Gool" />&nbsp;&nbsp;
+    <img src="assets/protocols/bypass.svg" width="30" height="30" alt="Bypass" />&nbsp;&nbsp;
+    <img src="assets/protocols/cbypass.svg" width="30" height="30" alt="CBypass" />&nbsp;&nbsp;
+    <img src="assets/protocols/dns.svg" width="30" height="30" alt="Direct DNS" />&nbsp;&nbsp;
+    <img src="assets/protocols/fox.svg" width="30" height="30" alt="Fox" />&nbsp;&nbsp;
+    <img src="assets/protocols/towix.svg" width="30" height="30" alt="Towix" />&nbsp;&nbsp;
+    <img src="assets/protocols/astral.svg" width="30" height="30" alt="Astral" />&nbsp;&nbsp;
+    <img src="assets/protocols/vpngate.svg" width="30" height="30" alt="VPNGate" />&nbsp;&nbsp;
+    <img src="assets/protocols/xray.svg" width="30" height="30" alt="Xray" />
   </p>
 </div>
 
@@ -28,7 +31,7 @@
 
 ## Purpose
 
-**OryvexVirtualVP** is the official public failover mirror for **OryvexVPN** (`oryvex.top`). Whenever a user's ISP filters primary endpoints, OryvexVPN clients on Windows and Android seamlessly fall back to this repository via **GitHub Raw** and **jsDelivr CDN** to fetch verified updates, exit directories, relay worker templates, changelogs, and split-tunnel bypass lists.
+**OryvexVirtualVP** is the official public failover mirror for **OryvexVPN** (`oryvex.top`). Whenever primary endpoints face ISP filtering, `oryvex.top` Cloudflare Workers and OryvexVPN clients fail over seamlessly to this repository via **GitHub Raw** and **jsDelivr CDN** to fetch signed releases, Towix &amp; VPNGate exit directories, relay worker templates, changelogs, and split-tunnel bypass lists.
 
 ---
 
@@ -44,9 +47,14 @@
   </thead>
   <tbody>
     <tr>
-      <td><strong>Verified Exit Directory</strong></td>
+      <td><strong>Towix Exit Directory</strong></td>
       <td><code>mirror/tor-exits-cities.json</code></td>
       <td>Unlimited scan of all ~2,847 live exit relays across 52 countries, 155+ regions, and 200+ cities, refreshed automatically every 6 hours via GitHub Actions.</td>
+    </tr>
+    <tr>
+      <td><strong>VPNGate Relay Directory &amp; OVPN Map</strong></td>
+      <td><code>mirror/vpngate-nodes.json</code><br/><code>mirror/vpngate-ovpn.json</code></td>
+      <td>Live volunteer OpenVPN relays enriched with real countries, regions, cities, ping, speed, and base64 <code>.ovpn</code> profiles, refreshed automatically every 6 hours.</td>
     </tr>
     <tr>
       <td><strong>Official Releases</strong></td>
@@ -64,9 +72,9 @@
       <td>Per-route split-tunnel domain and service bypass lists for Windows and Android clients.</td>
     </tr>
     <tr>
-      <td><strong>Release Changelogs</strong></td>
-      <td><code>mirror/changelogs/changelog.txt</code></td>
-      <td>Structured in-app release notes kept in sync with <code>oryvex.top</code>.</td>
+      <td><strong>Release Changelogs &amp; Icons</strong></td>
+      <td><code>mirror/changelogs/changelog.txt</code><br/><code>assets/protocols/*.svg</code></td>
+      <td>Structured in-app release notes and all 13 unified glossy 48&times;48 protocol SVG icons kept in sync with <code>oryvex.top</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -78,6 +86,8 @@
 | Feed | Primary (`oryvex.top`) | GitHub Raw Mirror | jsDelivr CDN Mirror |
 | :--- | :--- | :--- | :--- |
 | **Towix Exit Cities JSON** | `https://oryvex.top/api/towix/exits` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/tor-exits-cities.json` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/tor-exits-cities.json` |
+| **VPNGate Nodes JSON** | `https://oryvex.top/api/vpngate/nodes` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/vpngate-nodes.json` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/vpngate-nodes.json` |
+| **VPNGate OVPN Map** | `https://oryvex.top/api/vpngate/ovpn?ip=<ip>` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/vpngate-ovpn.json` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/vpngate-ovpn.json` |
 | **Fox Relay Worker** | `https://oryvex.top/api/relay/fox-worker.js` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/fox-relay-worker.js` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/fox-relay-worker.js` |
 | **Towix Relay Worker** | `https://oryvex.top/api/relay/towix-worker.js` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/towix-relay-worker.js` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/towix-relay-worker.js` |
 | **VPNGate Relay Worker** | `https://oryvex.top/api/relay/vpngate-worker.js` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/vpngate-relay-worker.js` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/vpngate-relay-worker.js` |
