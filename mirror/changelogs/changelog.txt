@@ -1,17 +1,1 @@
-[v1.1.57] 2026-11-20
-+ Migrated live notices, changelogs, maintenance status, Bypass Lists, and release update checks to dedicated Cloudflare Edge endpoints
-+ Added real-time Admin Console sync so updates appear immediately in the app
-* Improved live data reliability and loading speed across restricted networks on Windows and Android
-- Fixed Windows Cloudflare Relay store crash when loading or saving local relay configurations
 
-[v1.1.53] 2026-11-20
-+ Added live maintenance screen that disconnects active VPN sessions during scheduled maintenance
-+ Added dedicated Changelog navigation tab (Ctrl 4) with automatic Persian RTL / English LTR support
-+ Switched all live app updates, notices, changelogs, and Bypass Lists to Cloudflare Edge
-* Upgraded the Connect button with electric-blue shimmer wave and smooth connecting animation
-- Fixed local Fox relay storage reliability on Windows with automatic fallback persistence
-
-[v1.1.49] 2026-11-19
-+ Added live announcement notices with automatic polling and session-only dismissal
-+ Added live per-route Bypass List sync with service icons
-* Focused builds cleanly on Windows (x64) and Android (ARM64, ARMv7, Universal APK)
