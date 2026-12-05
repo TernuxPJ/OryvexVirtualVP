@@ -55,7 +55,7 @@
     </tr>
     <tr>
       <td><strong>Cloudflare Relay Templates</strong></td>
-      <td><code>mirror/fox-relay-worker.js</code><br/><code>mirror/towix-relay-worker.js</code></td>
+      <td><code>mirror/fox-relay-worker.js</code><br/><code>mirror/towix-relay-worker.js</code><br/><code>mirror/vpngate-relay-worker.js</code></td>
       <td>Ready-to-deploy Cloudflare Worker relay templates for Fox and Towix routes.</td>
     </tr>
     <tr>
@@ -80,3 +80,4 @@
 | **Towix Exit Cities JSON** | `https://oryvex.top/api/towix/exits` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/tor-exits-cities.json` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/tor-exits-cities.json` |
 | **Fox Relay Worker** | `https://oryvex.top/api/relay/fox-worker.js` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/fox-relay-worker.js` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/fox-relay-worker.js` |
 | **Towix Relay Worker** | `https://oryvex.top/api/relay/towix-worker.js` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/towix-relay-worker.js` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/towix-relay-worker.js` |
+| **VPNGate Relay Worker** | `https://oryvex.top/api/relay/vpngate-worker.js` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/vpngate-relay-worker.js` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/vpngate-relay-worker.js` |
