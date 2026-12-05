@@ -1,10 +1,82 @@
-# OryvexVirtualVP — Official Public Mirror
+<div align="center">
+  <img src="assets/oryvexcore-256.png" width="96" height="96" alt="OryvexVPN Logo" />
+  <h1>OryvexVirtualVP</h1>
+  <p><strong>Official Public Mirror, Release Distribution &amp; Edge Failover CDN for OryvexVPN</strong></p>
 
-Public CDN and failover mirror for **OryvexVPN** (`oryvex.top`).
+  <p>
+    <a href="https://oryvex.top"><img src="https://img.shields.io/badge/Main%20Site-oryvex.top-2563EB?style=for-the-badge&labelColor=0A101D" alt="Website" /></a>
+    <img src="https://img.shields.io/badge/Auto%20Sync-Every%206%20Hours-22C55E?style=for-the-badge&labelColor=0A101D" alt="6h Sync" />
+    <img src="https://img.shields.io/badge/Live%20Directory-52%20Countries%20%C2%B7%202%2C847%20Relays-3B82F6?style=for-the-badge&labelColor=0A101D" alt="Live Directory" />
+    <img src="https://img.shields.io/badge/CDN-GitHub%20Raw%20%7C%20jsDelivr-60A5FA?style=for-the-badge&labelColor=0A101D" alt="CDN" />
+  </p>
 
-## Mirrored Assets
+  <p>
+    <img src="assets/protocols/auto.svg" width="28" height="28" alt="Auto" />&nbsp;&nbsp;
+    <img src="assets/protocols/wg.svg" width="28" height="28" alt="WireGuard" />&nbsp;&nbsp;
+    <img src="assets/protocols/masque.svg" width="28" height="28" alt="MASQUE" />&nbsp;&nbsp;
+    <img src="assets/protocols/mim.svg" width="28" height="28" alt="MASQUE²" />&nbsp;&nbsp;
+    <img src="assets/protocols/gool.svg" width="28" height="28" alt="Gool" />&nbsp;&nbsp;
+    <img src="assets/protocols/bypass.svg" width="28" height="28" alt="Bypass" />&nbsp;&nbsp;
+    <img src="assets/protocols/fox.svg" width="28" height="28" alt="Fox" />&nbsp;&nbsp;
+    <img src="assets/protocols/towix.svg" width="28" height="28" alt="Towix" />&nbsp;&nbsp;
+    <img src="assets/protocols/astral.svg" width="28" height="28" alt="Astral" />&nbsp;&nbsp;
+    <img src="assets/protocols/xray.svg" width="28" height="28" alt="Xray" />
+  </p>
+</div>
 
-- **Releases:** Official Windows installer (`.exe`), Android APKs (`.apk`), and `.sha256` checksums synced automatically on every release.
-- **`mirror/tor-exits-cities.json`:** Complete, verified Towix exit directory (52 countries, 155+ regions, 200+ cities, 2,800+ live relays), refreshed automatically every 6 hours by GitHub Actions.
-- **`mirror/fox-relay-worker.js` & `mirror/towix-relay-worker.js`:** Cloudflare Worker relay templates.
-- **`mirror/bypasslist/` & `mirror/changelogs/`:** Split-tunnel bypass lists and release changelogs.
+---
+
+## Purpose
+
+**OryvexVirtualVP** is the official public failover mirror for **OryvexVPN** (`oryvex.top`). Whenever a user's ISP filters primary endpoints, OryvexVPN clients on Windows and Android seamlessly fall back to this repository via **GitHub Raw** and **jsDelivr CDN** to fetch verified updates, exit directories, relay worker templates, changelogs, and split-tunnel bypass lists.
+
+---
+
+## Mirrored Assets & Live Feeds
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Resource</th>
+      <th align="left">Repository Path</th>
+      <th align="left">Refresh Policy &amp; Contents</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Verified Exit Directory</strong></td>
+      <td><code>mirror/tor-exits-cities.json</code></td>
+      <td>Unlimited scan of all ~2,847 live exit relays across 52 countries, 155+ regions, and 200+ cities, refreshed automatically every 6 hours via GitHub Actions.</td>
+    </tr>
+    <tr>
+      <td><strong>Official Releases</strong></td>
+      <td>GitHub Releases</td>
+      <td>Signed Windows installers (<code>.exe</code>), Android APKs (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>universal</code>), and <code>.sha256</code> verification files mirrored automatically on every tag release.</td>
+    </tr>
+    <tr>
+      <td><strong>Cloudflare Relay Templates</strong></td>
+      <td><code>mirror/fox-relay-worker.js</code><br/><code>mirror/towix-relay-worker.js</code></td>
+      <td>Ready-to-deploy Cloudflare Worker relay templates for Fox and Towix routes.</td>
+    </tr>
+    <tr>
+      <td><strong>Split-Tunnel Bypass Lists</strong></td>
+      <td><code>mirror/bypasslist/*/bypass.txt</code></td>
+      <td>Per-route split-tunnel domain and service bypass lists for Windows and Android clients.</td>
+    </tr>
+    <tr>
+      <td><strong>Release Changelogs</strong></td>
+      <td><code>mirror/changelogs/changelog.txt</code></td>
+      <td>Structured in-app release notes kept in sync with <code>oryvex.top</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Direct Failover Endpoints
+
+| Feed | Primary (`oryvex.top`) | GitHub Raw Mirror | jsDelivr CDN Mirror |
+| :--- | :--- | :--- | :--- |
+| **Towix Exit Cities JSON** | `https://oryvex.top/api/towix/exits` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/tor-exits-cities.json` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/tor-exits-cities.json` |
+| **Fox Relay Worker** | `https://oryvex.top/api/relay/fox-worker.js` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/fox-relay-worker.js` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/fox-relay-worker.js` |
+| **Towix Relay Worker** | `https://oryvex.top/api/relay/towix-worker.js` | `https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/towix-relay-worker.js` | `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/towix-relay-worker.js` |
