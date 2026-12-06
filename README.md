@@ -47,7 +47,6 @@
       <td>Unlimited scan of all ~2,847 live exit relays across 52 countries, 155+ regions, and 200+ cities, refreshed automatically every 6 hours via GitHub Actions.</td>
     </tr>
     <tr>
-      <td>Live volunteer OpenVPN relays enriched with real countries, regions, cities, ping, speed, and base64 <code>.ovpn</code> profiles, refreshed automatically every 6 hours.</td>
     </tr>
     <tr>
       <td><strong>Official Releases</strong></td>
