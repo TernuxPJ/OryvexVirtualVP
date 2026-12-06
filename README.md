@@ -5,7 +5,7 @@
 
   <p>
     <a href="https://oryvex.top"><img src="https://img.shields.io/badge/Main%20Site-oryvex.top-2563EB?style=for-the-badge&labelColor=0A101D" alt="Website" /></a>
-    <img src="https://img.shields.io/badge/Connections-12%20Engines-3B82F6?style=for-the-badge&labelColor=0A101D" alt="12 Engines" />
+    <img src="https://img.shields.io/badge/Connections-12%20Engines-3B82F6?style=for-the-badge&labelColor=0A101D" alt="9 Engines" />
     <img src="https://img.shields.io/badge/Auto%20Sync-Every%206%20Hours-22C55E?style=for-the-badge&labelColor=0A101D" alt="6h Sync" />
     <img src="https://img.shields.io/badge/CDN-GitHub%20Raw%20%7C%20jsDelivr-60A5FA?style=for-the-badge&labelColor=0A101D" alt="CDN" />
   </p>
