@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const THEME_KEY = 'oryvex-site-theme';
+  const THEME_KEY = 'oryvex-site-theme-v2';
   const BOOT_CACHE_KEY = 'oryvex-boot-v5';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -977,23 +977,6 @@
         document.documentElement.setAttribute('data-motion', 'reduced');
       }
     } catch {}
-
-    const mBtn = document.getElementById('ox-motion-btn');
-    const syncMotionLabel = () => {
-      if (!mBtn) return;
-      const red = document.documentElement.getAttribute('data-motion') === 'reduced';
-      mBtn.textContent = red ? 'Motion: Reduced' : 'Motion: Smooth';
-      mBtn.setAttribute('aria-pressed', String(red));
-    };
-    syncMotionLabel();
-    mBtn?.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-motion') === 'reduced' ? 'smooth' : 'reduced';
-      if (next === 'reduced') document.documentElement.setAttribute('data-motion', 'reduced');
-      else document.documentElement.removeAttribute('data-motion');
-      try { localStorage.setItem('oryvex-motion', next); } catch {}
-      syncMotionLabel();
-      announce(next === 'reduced' ? 'Reduced motion enabled' : 'Smooth motion enabled');
-    });
 
     const header = document.querySelector('.site-header');
     const sentinel = document.getElementById('ox-top-sentinel');
