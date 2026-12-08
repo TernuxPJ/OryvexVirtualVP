@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: "22"
       - name: Build multi-page site
-        working-directory: site
+        working-directory: site/gh-pages-src
         run: |
           npm run build
           rm -rf public/admin public/myip public/_headers public/admin.css public/admin.js public/admin-ui.js
@@ -31,7 +31,7 @@ jobs:
           touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site/public
+          path: site/gh-pages-src/public
 
   deploy:
     environment:
