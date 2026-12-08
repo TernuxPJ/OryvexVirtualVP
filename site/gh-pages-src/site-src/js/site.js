@@ -1143,6 +1143,37 @@
     });
   }
 
+  // 15. Smooth App-Style Page Transitions & Progress Bar
+  function initSmoothTransitions() {
+    if (isReducedMotion()) return;
+    let bar = document.getElementById('ox-nav-progress');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'ox-nav-progress';
+      bar.className = 'ox-nav-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+    }
+    window.addEventListener('pageshow', () => {
+      document.documentElement.classList.remove('ox-leaving');
+      bar.removeAttribute('data-active');
+    });
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      let u;
+      try { u = new URL(a.href, location.href); } catch { return; }
+      if (u.origin !== location.origin) return;
+      if (u.pathname === location.pathname && u.search === location.search) return;
+      if (u.pathname.startsWith('/download/') || u.pathname.startsWith('/api/')) return;
+      e.preventDefault();
+      bar.setAttribute('data-active', 'true');
+      document.documentElement.classList.add('ox-leaving');
+      setTimeout(() => { location.href = u.href; }, 165);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initDrawer();
@@ -1160,5 +1191,6 @@
     initProtocolShowcase();
     initMapRegions();
     initPointerTilt();
+    initSmoothTransitions();
   });
 })();
