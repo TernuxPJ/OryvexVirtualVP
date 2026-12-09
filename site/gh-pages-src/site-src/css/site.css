@@ -1,4 +1,4 @@
-/* === OryvexVPN Night-Screening Room — Pure Modular CSS (Zero Tailwind, Zero Gradients) === */
+/* === OryvexVPN Night-Screening Room — Pure Modular CSS (Zero , Zero Gradients) === */
 *, *::before, *::after { box-sizing: border-box; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2559,7 +2559,26 @@ dialog,
 }
 
 /* Force all sections & cards immediately visible with zero transform/opacity hiding */
-[data-reveal], .tw-reveal, .tw-stagger {
+[data-reveal] {
   opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Strict Zero-Motion Lock (Pure Static CSS Styling) */
+.card:hover,
+.card-link:hover,
+.card-tilt:hover,
+.pv-bento-card:hover,
+.pv-plat-btn:hover,
+.pv-plat-btn[aria-pressed="true"],
+.pv-trust-item:hover,
+.pv-glass-pill:hover,
+.faq-item:hover,
+.btn:hover,
+.btn:active,
+.icon-btn:hover,
+.nav-menu a:hover,
+.nav-menu a:active,
+.showcase-tab:hover {
   transform: none !important;
 }

@@ -32,7 +32,7 @@
       document.body.appendChild(el);
     }
     el.textContent = '';
-    requestAnimationFrame(() => { el.textContent = String(msg || ''); });
+    { el.textContent = String(msg || ''); };
   }
 
   function iconSvg(type, size = 20) {
