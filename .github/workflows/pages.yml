@@ -25,6 +25,7 @@ jobs:
       - name: Build multi-page site
         working-directory: site/gh-pages-src
         run: |
+          npm install --no-audit --no-fund
           npm run build
           rm -rf public/admin public/myip public/_headers public/admin.css public/admin.js public/admin-ui.js
           echo "oryvex.top" > public/CNAME

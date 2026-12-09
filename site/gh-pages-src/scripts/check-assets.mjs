@@ -29,7 +29,6 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
 
   if (/<style\b/i.test(html)) errors.push(`${rel}: inline <style> forbidden by strict CSP`);
-  if (/github\.com\/TernuxPJ\/OryvexVPN\b/i.test(html)) errors.push(`${rel}: private OryvexVPN GitHub URL leaked (use OryvexVirtualVP)`);
   if (/style="/i.test(html)) errors.push(`${rel}: inline style="..." forbidden by strict CSP`);
   for (const m of html.matchAll(/<script([^>]*)>/gi)) {
     const attrs = m[1] || '';

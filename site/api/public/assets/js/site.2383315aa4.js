@@ -1633,13 +1633,61 @@
         header.setAttribute('data-scrolled', String(!entries[0].isIntersecting));
       }).observe(sentinel);
     }
-    document.querySelectorAll('[data-reveal]').forEach((el) => {
-      el.setAttribute('data-reveal', 'visible');
-    });
-    document.querySelectorAll('[data-count-to]').forEach((el) => {
+
+    const reduced = isReducedMotion();
+    const reveals = [...document.querySelectorAll('[data-reveal]')];
+    if (reduced || !('IntersectionObserver' in window)) {
+      reveals.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+    } else {
+      const revObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute('data-reveal', 'visible');
+              revObs.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+      );
+      reveals.forEach((el) => revObs.observe(el));
+    }
+
+    const counters = [...document.querySelectorAll('[data-count-to]')];
+    const runCount = (el) => {
       const target = Number(el.getAttribute('data-count-to') || 0);
-      if (target) el.textContent = target.toLocaleString();
-    });
+      if (!target) return;
+      if (reduced) {
+        el.textContent = target.toLocaleString();
+        return;
+      }
+      const start = performance.now();
+      const dur = 720;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      counters.forEach(runCount);
+    } else {
+      const cntObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              runCount(entry.target);
+              cntObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+      counters.forEach((el) => cntObs.observe(el));
+    }
   }
 
   // 11. Hero Connection Preview

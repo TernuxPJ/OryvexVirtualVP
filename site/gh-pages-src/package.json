@@ -9,5 +9,8 @@
     "build:check": "node scripts/build-site.mjs --check",
     "check:assets": "node scripts/check-assets.mjs",
     "snapshot": "node scripts/fetch-snapshot.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }
