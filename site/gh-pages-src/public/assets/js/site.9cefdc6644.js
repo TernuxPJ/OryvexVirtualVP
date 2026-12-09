@@ -1578,7 +1578,12 @@
           platBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
           if (platNote) {
             const desc = btn.getAttribute('data-platform-desc') || '';
-            if (desc) platNote.textContent = desc;
+            if (desc) {
+              platNote.textContent = desc;
+              platNote.classList.remove('ox-note-swap');
+              void platNote.offsetWidth;
+              platNote.classList.add('ox-note-swap');
+            }
           }
         });
       });
@@ -1719,34 +1724,74 @@
     if (isReducedMotion() || !('IntersectionObserver' in window)) return;
     document.documentElement.classList.add('js-anim');
 
+    // Ensure every non-hero section participates in smooth scroll reveal
+    document.querySelectorAll('main > section:not(.pv-hero)').forEach((sec) => {
+      if (!sec.hasAttribute('data-reveal')) sec.setAttribute('data-reveal', '');
+    });
+
+    const STAGGER_SELECTOR = [
+      '.pv-bento-card',
+      '.pv-plat-btn',
+      '.pv-acc-item',
+      '.pv-why-media',
+      '.pv-dl-card',
+      '.card',
+      '.cl-card',
+      '.status-card',
+      '.faq-item',
+      '.step-card',
+      '.showcase-tab',
+    ].join(', ');
+
+    const revealSection = (el) => {
+      el.setAttribute('data-reveal', 'visible');
+    };
+
     const io = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((en) => {
           if (!en.isIntersecting) return;
-          en.target.setAttribute('data-reveal', 'visible');
+          revealSection(en.target);
           obs.unobserve(en.target);
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.01, rootMargin: '0px 0px -36px 0px' }
     );
+
     const revealEls = [...document.querySelectorAll('[data-reveal]')];
-    revealEls.forEach((el, idx) => {
-      const siblingIdx = el.parentElement ? [...el.parentElement.children].indexOf(el) : idx;
-      const delay = Math.min(Math.max(0, siblingIdx) * 45, 220);
-      el.style.setProperty('--reveal-delay', `${delay}ms`);
-      io.observe(el);
+    revealEls.forEach((el) => {
+      el.style.setProperty('--reveal-delay', '0ms');
+      // Tag direct cards/items inside each section for crisp staggered cascade
+      const children = [...el.querySelectorAll(STAGGER_SELECTOR)].filter(
+        (child) => child.closest('[data-reveal]') === el
+      );
+      children.forEach((child, cIdx) => {
+        child.classList.add('ox-stagger-item');
+        child.style.setProperty('--stagger-delay', `${Math.min(cIdx * 55, 385)}ms`);
+      });
+
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        revealSection(el);
+      } else {
+        io.observe(el);
+      }
     });
-    // Safety net: ensure nothing above/near the fold ever stays stuck invisible.
-    setTimeout(() => {
+
+    // Continuous scroll + timeout failsafe so tall or fast-scrolled sections never stay invisible
+    const sweepVisible = () => {
+      const vh = window.innerHeight || 900;
       revealEls.forEach((el) => {
-        if (el.getAttribute('data-reveal') !== 'visible') {
-          const r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight * 1.15) {
-            el.setAttribute('data-reveal', 'visible');
-          }
+        if (el.getAttribute('data-reveal') === 'visible') return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 1.08) {
+          revealSection(el);
+          io.unobserve(el);
         }
       });
-    }, 600);
+    };
+    window.addEventListener('scroll', sweepVisible, { passive: true });
+    setTimeout(sweepVisible, 450);
 
     const cio = new IntersectionObserver(
       (entries, obs) => {

@@ -1934,23 +1934,19 @@ html.light .pv-float-ip {
   view-transition-name: site-header;
 }
 #main-content {
+  position: relative;
+  z-index: 1;
   view-transition-name: main-content;
-  animation: ox-page-in 320ms var(--ease-out) both;
-  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  animation: ox-page-in 280ms var(--ease-out);
+  transition: opacity 160ms var(--ease-out);
 }
 html.ox-leaving #main-content {
   opacity: 0;
   transform: translateY(8px);
 }
 @keyframes ox-page-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 ::view-transition-old(main-content) {
   animation: 180ms cubic-bezier(0.4, 0, 1, 1) both ox-vt-out;
@@ -2455,5 +2451,378 @@ html.js-anim [data-reveal="visible"] {
   .btn:hover,
   .icon-btn:hover {
     transform: none !important;
+  }
+}
+
+
+/* ============================================================================
+ * Color Calibration, Stacking/Dropdown Fix & Full-Section Animation System
+ * ============================================================================ */
+
+/* 1. Header & Dropdown Stacking Fix (Zero Hero Text Bleed-Through) */
+.site-header {
+  z-index: 500;
+  background: var(--glass-header-bg);
+  backdrop-filter: var(--glass-blur-floating);
+  -webkit-backdrop-filter: var(--glass-blur-floating);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+}
+.site-header[data-scrolled="true"] {
+  background: var(--glass-header-scrolled);
+  border-bottom-color: var(--glass-border-floating);
+  box-shadow: var(--glass-highlight-floating), var(--glass-shadow-floating);
+}
+.nav-drop {
+  position: relative;
+  z-index: 520;
+}
+.nav-menu {
+  z-index: 600;
+  background: var(--glass-bg-floating);
+  /* Disable nested backdrop-filter inside sticky header (prevents Chromium transparent bleed-through) */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--glass-border-floating);
+  box-shadow: var(--glass-highlight-floating), var(--glass-shadow-floating);
+  border-radius: 18px;
+  padding: 8px;
+  transform: translate3d(0, -8px, 0) scale(0.96);
+  transform-origin: top left;
+  transition: opacity 220ms var(--ease-spring),
+              transform 260ms var(--ease-spring),
+              visibility 0s linear 220ms;
+}
+[dir="rtl"] .nav-menu {
+  transform-origin: top right;
+}
+.nav-drop[data-open="true"] .nav-menu,
+.nav-drop:focus-within .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 220ms var(--ease-spring),
+              transform 260ms var(--ease-spring),
+              visibility 0s linear 0s;
+}
+@media (hover: hover) {
+  .nav-drop:hover .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: opacity 220ms var(--ease-spring),
+                transform 260ms var(--ease-spring),
+                visibility 0s linear 0s;
+  }
+}
+.nav-menu a {
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  transition: background 180ms var(--ease-spring),
+              border-color 180ms var(--ease-spring),
+              transform 180ms var(--ease-spring);
+}
+.nav-menu a strong {
+  color: var(--ink);
+  font-weight: 600;
+  transition: color 180ms var(--ease-spring);
+}
+.nav-menu a small {
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.nav-menu a:hover,
+.nav-menu a[aria-current="page"] {
+  background: var(--brand-wash);
+  border-color: var(--brand-border);
+  transform: translate3d(2px, 0, 0);
+}
+.nav-menu a:hover strong,
+.nav-menu a[aria-current="page"] strong {
+  color: var(--brand-ink);
+}
+.nav-drop-btn svg,
+.nav-drop-btn .chev {
+  transition: transform 240ms var(--ease-spring);
+}
+.nav-drop[data-open="true"] .nav-drop-btn svg,
+.nav-drop:hover .nav-drop-btn svg {
+  transform: rotate(180deg);
+}
+
+/* 2. Color Fixes Across Bento Cards, Platform Buttons & Surfaces */
+.pv-bento-card,
+.pv-bento-dark,
+.pv-bento-light {
+  background: #08080a !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: transform 340ms var(--ease-spring),
+              border-color 280ms var(--ease-spring),
+              box-shadow 340ms var(--ease-spring);
+}
+.pv-bento-card:hover {
+  transform: translate3d(0, -6px, 0);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+.pv-bento-card .pv-bento-bg {
+  transition: transform 620ms var(--ease-spring), filter 420ms var(--ease-spring);
+}
+.pv-bento-card:hover .pv-bento-bg {
+  transform: scale(1.055);
+  filter: brightness(1.06) saturate(1.08);
+}
+.pv-bento-dark .pv-bento-copy h3,
+.pv-bento-light .pv-bento-copy h3 {
+  color: #f8fafc !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+.pv-bento-dark .pv-bento-copy p,
+.pv-bento-light .pv-bento-copy p {
+  color: rgba(241, 245, 249, 0.88) !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.pv-plat-btn {
+  background: var(--glass-bg);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  transition: transform 240ms var(--ease-spring),
+              background 220ms var(--ease-spring),
+              border-color 220ms var(--ease-spring),
+              box-shadow 240ms var(--ease-spring);
+}
+.pv-plat-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translate3d(0, -3px, 0);
+}
+.pv-plat-btn[aria-pressed="true"] {
+  background: var(--brand-wash);
+  border-color: var(--brand);
+  color: var(--ink);
+  box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(96, 165, 250, 0.35);
+  transform: translate3d(0, -2px, 0);
+}
+.pv-plat-note {
+  color: var(--ink-2);
+  transition: opacity 220ms var(--ease-spring), transform 220ms var(--ease-spring);
+}
+.pv-plat-note.ox-note-swap {
+  animation: oxNoteFade 280ms var(--ease-spring) both;
+}
+@keyframes oxNoteFade {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* 3. Hero Entrance Choreography & Ambient Floating Cards */
+@keyframes oxHeroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes oxFloatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+@keyframes oxFloatShield {
+  0%, 100% { transform: translate3d(-50%, 0, 0); }
+  50% { transform: translate3d(-50%, -7px, 0); }
+}
+
+.pv-hero-inner > * {
+  animation: oxHeroRise 620ms var(--ease-spring) both;
+}
+.pv-hero-inner > *:nth-child(1) { animation-delay: 40ms; }
+.pv-hero-inner > *:nth-child(2) { animation-delay: 110ms; }
+.pv-hero-inner > *:nth-child(3) { animation-delay: 180ms; }
+.pv-hero-inner > *:nth-child(4) { animation-delay: 240ms; }
+.pv-hero-inner > *:nth-child(5) { animation-delay: 300ms; }
+
+.pv-trust-row {
+  animation: oxHeroRise 660ms var(--ease-spring) 280ms both;
+}
+.pv-trust-item {
+  transition: transform 260ms var(--ease-spring);
+}
+.pv-trust-item:hover {
+  transform: translate3d(0, -3px, 0);
+}
+.pv-hero-stage {
+  animation: oxHeroRise 740ms var(--ease-spring) 340ms both;
+  border-color: var(--glass-border-floating);
+}
+.pv-float-shield {
+  animation: oxFloatShield 5.6s ease-in-out infinite;
+}
+.pv-float-ip {
+  animation: oxFloatSlow 6.4s ease-in-out 0.8s infinite;
+}
+.pv-glass-pill {
+  transition: transform 280ms var(--ease-spring), border-color 240ms var(--ease-spring), background 240ms var(--ease-spring);
+}
+.pv-glass-pill:hover {
+  transform: translate3d(4px, 0, 0);
+  border-color: var(--brand-border);
+  background: rgba(14, 18, 28, 0.78);
+}
+
+/* 4. Smooth Spring Why-Choose Accordion (.pv-acc-item) */
+.pv-acc-item {
+  border-bottom: 1px solid var(--border);
+  transition: border-color 240ms var(--ease-spring);
+}
+.pv-acc-item[data-open="true"] {
+  border-bottom-color: var(--brand-border);
+}
+.pv-acc-btn {
+  transition: color 220ms var(--ease-spring), padding-inline-start 220ms var(--ease-spring);
+}
+.pv-acc-btn:hover {
+  color: var(--brand-ink);
+}
+.pv-acc-item[data-open="true"] .pv-acc-btn {
+  color: var(--brand-ink);
+}
+.pv-acc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--brand-wash);
+  color: var(--brand-ink);
+  transition: transform 300ms var(--ease-spring), background 220ms var(--ease-spring), color 220ms var(--ease-spring);
+}
+.pv-acc-item[data-open="true"] .pv-acc-icon {
+  background: var(--brand);
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+.pv-acc-panel {
+  overflow: hidden;
+  transition: max-height 340ms var(--ease-spring),
+              opacity 280ms var(--ease-spring),
+              transform 300ms var(--ease-spring),
+              padding-bottom 300ms var(--ease-spring);
+}
+.pv-acc-item[data-open="false"] .pv-acc-panel {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  padding-bottom: 0;
+  transform: translate3d(0, -6px, 0);
+  pointer-events: none;
+}
+.pv-acc-item[data-open="true"] .pv-acc-panel {
+  display: block;
+  max-height: 420px;
+  opacity: 1;
+  padding-bottom: 22px;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+/* 5. Full-Section Scroll Reveal + Automatic Staggered Child Cascade */
+html.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.99);
+  transition: opacity 560ms var(--ease-spring),
+              transform 600ms var(--ease-spring);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.js-anim [data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+html.js-anim [data-reveal] .ox-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.985);
+  transition: opacity 520ms var(--ease-spring),
+              transform 560ms var(--ease-spring);
+  transition-delay: var(--stagger-delay, 0ms);
+}
+html.js-anim [data-reveal="visible"] .ox-stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 6. Interactive Micro-Animations (Buttons, Showcase Tabs, Map Dots, Cards) */
+.btn {
+  transition: transform 200ms var(--ease-spring),
+              background 200ms var(--ease-spring),
+              border-color 200ms var(--ease-spring),
+              box-shadow 240ms var(--ease-spring),
+              color 180ms var(--ease-spring);
+}
+.btn:hover:not(:disabled) {
+  transform: translate3d(0, -2px, 0);
+}
+.btn:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.975);
+}
+.showcase-tab {
+  transition: background 200ms var(--ease-spring),
+              border-color 200ms var(--ease-spring),
+              transform 200ms var(--ease-spring),
+              color 180ms var(--ease-spring);
+}
+.showcase-tab:hover {
+  transform: translate3d(3px, 0, 0);
+}
+.showcase-tab[aria-selected="true"] {
+  background: var(--brand-wash);
+  border-color: var(--brand-border);
+  color: var(--ink);
+}
+.map-marker .map-dot {
+  transition: transform 240ms var(--ease-spring), fill 200ms var(--ease-spring);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.map-marker:hover .map-dot {
+  transform: scale(1.45);
+}
+.pv-why-img {
+  transition: transform 600ms var(--ease-spring);
+}
+.pv-why-media:hover .pv-why-img {
+  transform: scale(1.03);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .pv-hero-inner > *,
+  .pv-trust-row,
+  .pv-hero-stage,
+  .pv-float-shield,
+  .pv-float-ip,
+  .pv-plat-note.ox-note-swap {
+    animation: none !important;
+  }
+  .pv-acc-panel,
+  html.js-anim [data-reveal],
+  html.js-anim [data-reveal] .ox-stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
