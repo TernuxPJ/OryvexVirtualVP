@@ -32,7 +32,7 @@
       document.body.appendChild(el);
     }
     el.textContent = '';
-    requestAnimationFrame(() => { el.textContent = String(msg || ''); });
+    { el.textContent = String(msg || ''); };
   }
 
   function iconSvg(type, size = 20) {
@@ -929,7 +929,7 @@
       if (!faqs.length) {
         fullList.innerHTML = '<div class="card"><p class="t-small">No FAQ entries published yet.</p></div>';
       } else {
-        faqs.forEach((f) => {
+        faqs.forEach((f, idx) => {
           const det = document.createElement('details');
           det.className = 'faq-item';
           det.id = `faq-${f.id}`;
@@ -962,7 +962,7 @@
       if (!preview.length) {
         homeList.innerHTML = '<p class="t-small">No FAQ entries published yet.</p>';
       } else {
-        preview.forEach((f) => {
+        preview.forEach((f, idx) => {
           const det = document.createElement('details');
           det.className = 'faq-item';
           const sum = document.createElement('summary');
@@ -1578,7 +1578,9 @@
           platBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
           if (platNote) {
             const desc = btn.getAttribute('data-platform-desc') || '';
-            if (desc) platNote.textContent = desc;
+            if (desc) {
+              platNote.textContent = desc;
+            }
           }
         });
       });
@@ -1610,104 +1612,20 @@
     );
   }
 
-  // Smooth Apple-Spring FAQ Accordion Animation (delegated for static + live FAQs)
+  // Static FAQ Hash Opener & Header Scroll State (Zero Animations)
   function initFaqAccordions() {
-    const activeAnims = new WeakMap();
-
-    const animateDetails = (det, opening) => {
-      const sum = det.querySelector(':scope > summary');
-      const body = det.querySelector(':scope > .faq-body');
-      if (!sum || !body || typeof det.animate !== 'function' || isReducedMotion()) {
-        det.open = opening;
-        return;
-      }
-
-      const prev = activeAnims.get(det);
-      if (prev) {
-        prev.forEach((a) => { try { a.cancel(); } catch {} });
-      }
-
-      det.setAttribute('data-animating', 'true');
-
-      if (opening) {
-        const startHeight = `${det.offsetHeight}px`;
-        det.open = true;
-        const endHeight = `${det.offsetHeight}px`;
-
-        const detAnim = det.animate(
-          { height: [startHeight, endHeight] },
-          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-        );
-        const bodyAnim = body.animate(
-          {
-            opacity: [0, 1],
-            transform: ['translate3d(0, -6px, 0)', 'translate3d(0, 0, 0)'],
-          },
-          { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-        );
-        activeAnims.set(det, [detAnim, bodyAnim]);
-        detAnim.onfinish = () => {
-          det.removeAttribute('data-animating');
-          activeAnims.delete(det);
-        };
-        detAnim.oncancel = () => {
-          det.removeAttribute('data-animating');
-        };
-      } else {
-        const startHeight = `${det.offsetHeight}px`;
-        const endHeight = `${sum.offsetHeight + 2}px`;
-
-        const detAnim = det.animate(
-          { height: [startHeight, endHeight] },
-          { duration: 230, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-        );
-        const bodyAnim = body.animate(
-          {
-            opacity: [1, 0],
-            transform: ['translate3d(0, 0, 0)', 'translate3d(0, -4px, 0)'],
-          },
-          { duration: 180, easing: 'cubic-bezier(0.4, 0, 1, 1)' }
-        );
-        activeAnims.set(det, [detAnim, bodyAnim]);
-        detAnim.onfinish = () => {
-          det.open = false;
-          det.removeAttribute('data-animating');
-          activeAnims.delete(det);
-        };
-        detAnim.oncancel = () => {
-          det.removeAttribute('data-animating');
-        };
-      }
-    };
-
-    document.addEventListener('click', (e) => {
-      const sum = e.target.closest('details.faq-item > summary');
-      if (!sum) return;
-      const det = sum.parentElement;
-      if (!det || det.tagName !== 'DETAILS') return;
-      if (isReducedMotion() || typeof det.animate !== 'function') return;
-      e.preventDefault();
-      animateDetails(det, !det.open);
-    });
-
     const openFromHash = () => {
       if (!location.hash || !location.hash.startsWith('#faq-')) return;
       const target = document.getElementById(location.hash.slice(1));
-      if (target && target.matches('details.faq-item') && !target.open) {
-        animateDetails(target, true);
+      if (target && target.matches('details.faq-item')) {
+        target.open = true;
       }
     };
     window.addEventListener('hashchange', openFromHash);
-    setTimeout(openFromHash, 120);
+    openFromHash();
   }
 
   function initMotionAndReveal() {
-    try {
-      if (localStorage.getItem('oryvex-motion') === 'reduced') {
-        document.documentElement.setAttribute('data-motion', 'reduced');
-      }
-    } catch {}
-
     const header = document.querySelector('.site-header');
     const sentinel = document.getElementById('ox-top-sentinel');
     if (header && sentinel && 'IntersectionObserver' in window) {
@@ -1716,60 +1634,29 @@
       }).observe(sentinel);
     }
 
-    if (isReducedMotion() || !('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('js-anim');
+    const reduced = isReducedMotion();
+    const reveals = [...document.querySelectorAll('[data-reveal]')];
+    if (reduced || !('IntersectionObserver' in window)) {
+      reveals.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+    } else {
+      const revObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute('data-reveal', 'visible');
+              revObs.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.06 }
+      );
+      reveals.forEach((el) => revObs.observe(el));
+    }
 
-    const io = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          en.target.setAttribute('data-reveal', 'visible');
-          obs.unobserve(en.target);
-        });
-      },
-      { threshold: 0.1 }
-    );
-    const revealEls = [...document.querySelectorAll('[data-reveal]')];
-    revealEls.forEach((el, idx) => {
-      const siblingIdx = el.parentElement ? [...el.parentElement.children].indexOf(el) : idx;
-      const delay = Math.min(Math.max(0, siblingIdx) * 45, 220);
-      el.style.setProperty('--reveal-delay', `${delay}ms`);
-      io.observe(el);
+    document.querySelectorAll('[data-count-to]').forEach((el) => {
+      const target = Number(el.getAttribute('data-count-to') || 0);
+      if (target) el.textContent = target.toLocaleString();
     });
-    // Safety net: ensure nothing above/near the fold ever stays stuck invisible.
-    setTimeout(() => {
-      revealEls.forEach((el) => {
-        if (el.getAttribute('data-reveal') !== 'visible') {
-          const r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight * 1.15) {
-            el.setAttribute('data-reveal', 'visible');
-          }
-        }
-      });
-    }, 600);
-
-    const cio = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const el = en.target;
-          const target = Number(el.getAttribute('data-count-to') || 0);
-          if (!target) return;
-          const t0 = performance.now();
-          const dur = 680;
-          const step = (now) => {
-            const p = Math.min(1, (now - t0) / dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = Math.round(target * eased).toLocaleString();
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-          obs.unobserve(el);
-        });
-      },
-      { threshold: 0.25 }
-    );
-    document.querySelectorAll('[data-count-to]').forEach((el) => cio.observe(el));
   }
 
   // 11. Hero Connection Preview
@@ -1798,11 +1685,7 @@
       paused = !paused;
       apply();
     });
-    setInterval(() => {
-      if (paused || document.visibilityState === 'hidden' || isReducedMotion()) return;
-      idx = (idx + 1) % states.length;
-      apply();
-    }, 3200);
+    // Static mode: auto-cycling disabled
   }
 
   // 12. Protocol Showcase Tabs
@@ -1856,21 +1739,7 @@
 
   // 14. Subtle pointer tilt on desktop
   function initPointerTilt() {
-    if (isReducedMotion() || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
-      card.addEventListener(
-        'pointermove',
-        (e) => {
-          if (isReducedMotion()) return;
-          const r = card.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
-          const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
-          card.style.transform = `perspective(750px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-        },
-        { passive: true }
-      );
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
+    // Animations disabled
   }
 
   // 15. Smooth App-Style Page Transitions & Progress Bar
@@ -1885,7 +1754,7 @@
       document.body.appendChild(bar);
     }
     window.addEventListener('pageshow', () => {
-      document.documentElement.classList.remove('ox-leaving');
+      
       bar.removeAttribute('data-active');
     });
     document.addEventListener('click', (e) => {
@@ -1899,7 +1768,7 @@
       if (u.pathname.startsWith('/download/') || u.pathname.startsWith('/api/')) return;
       e.preventDefault();
       bar.setAttribute('data-active', 'true');
-      document.documentElement.classList.add('ox-leaving');
+      
       setTimeout(() => { location.href = u.href; }, 165);
     });
   }
