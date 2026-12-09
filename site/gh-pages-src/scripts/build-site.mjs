@@ -137,7 +137,7 @@ function renderHeader(currentPath) {
       <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
         <div class="nav-drop relative" data-open="false">
           <button type="button" class="nav-trigger inline-flex min-h-[40px] items-center gap-1.5 rounded-ctrl px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink cursor-pointer" aria-expanded="false" aria-haspopup="true">Product ${svgChevron()}</button>
-          <div class="nav-menu pointer-events-none absolute left-0 top-[calc(100%+10px)] z-50 w-72 origin-top-left -translate-y-1.5 scale-[0.98] rounded-card border border-glass-border bg-glass-floating p-2 opacity-0 shadow-glass-floating backdrop-blur-xl transition-all duration-200 ease-out-expo motion-reduce:transition-none">
+          <div class="nav-menu pointer-events-none absolute left-0 top-[calc(100%+10px)] z-50 w-72 rounded-card border border-line bg-surface-1 p-2 opacity-0 shadow-elev-1 transition-opacity duration-150 motion-reduce:transition-none">
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/protocols/"${curPrefix('/protocols/')}><strong class="text-sm font-semibold text-ink">Protocols</strong><small class="text-xs text-muted">${protocols.length} adaptive routing engines</small></a>
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/locations/"${curPrefix('/locations/')}><strong class="text-sm font-semibold text-ink">Locations</strong><small class="text-xs text-muted">53+ Towix exit countries &amp; Auto routing</small></a>
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/bypass/"${curPrefix('/bypass/')}><strong class="text-sm font-semibold text-ink">Bypass List</strong><small class="text-xs text-muted">Per-engine service compatibility</small></a>
@@ -148,7 +148,7 @@ function renderHeader(currentPath) {
         <a class="nav-link inline-flex min-h-[40px] items-center rounded-ctrl px-3.5 py-2 text-sm font-medium text-ink-2 no-underline transition-colors duration-200 hover:bg-surface-2 hover:text-ink" href="/status/"${cur('/status/')}>Status</a>
         <div class="nav-drop relative" data-open="false">
           <button type="button" class="nav-trigger inline-flex min-h-[40px] items-center gap-1.5 rounded-ctrl px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink cursor-pointer" aria-expanded="false" aria-haspopup="true">More ${svgChevron()}</button>
-          <div class="nav-menu pointer-events-none absolute right-0 top-[calc(100%+10px)] z-50 w-72 origin-top-right -translate-y-1.5 scale-[0.98] rounded-card border border-glass-border bg-glass-floating p-2 opacity-0 shadow-glass-floating backdrop-blur-xl transition-all duration-200 ease-out-expo motion-reduce:transition-none">
+          <div class="nav-menu pointer-events-none absolute right-0 top-[calc(100%+10px)] z-50 w-72 rounded-card border border-line bg-surface-1 p-2 opacity-0 shadow-elev-1 transition-opacity duration-150 motion-reduce:transition-none">
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/about/"${cur('/about/')}><strong class="text-sm font-semibold text-ink">About</strong><small class="text-xs text-muted">Architecture &amp; principles</small></a>
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/faq/"${cur('/faq/')}><strong class="text-sm font-semibold text-ink">FAQ</strong><small class="text-xs text-muted">Common questions</small></a>
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/privacy/"${cur('/privacy/')}><strong class="text-sm font-semibold text-ink">Privacy</strong><small class="text-xs text-muted">Data &amp; retention policy</small></a>
@@ -166,7 +166,7 @@ function renderHeader(currentPath) {
   </header>
 
   <div id="ox-drawer-backdrop" class="drawer-backdrop pointer-events-none fixed inset-0 z-50 bg-black/60 opacity-0 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none" data-open="false"></div>
-  <nav id="ox-drawer" class="mobile-drawer fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] translate-x-full flex-col gap-6 overflow-y-auto border-l border-glass-border bg-glass-floating p-6 shadow-glass-floating backdrop-blur-2xl transition-transform duration-300 ease-out-expo motion-reduce:transition-none" data-open="false" aria-label="Mobile navigation">
+  <nav id="ox-drawer" class="mobile-drawer fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] translate-x-full flex-col gap-6 overflow-y-auto border-l border-line bg-surface-1 p-6 transition-transform duration-200 ease-out motion-reduce:transition-none" data-open="false" aria-label="Mobile navigation">
     <div class="flex items-center justify-between border-b border-ring-subtle pb-4">
       <span class="inline-flex items-center gap-2.5 font-display text-base font-bold text-ink"><img class="h-6 w-6 rounded-md" src="/assets/icons/icon-192.png" alt="" width="24" height="24"><span>Oryvex<span class="text-brand-ink">VPN</span></span></span>
       <button type="button" class="icon-btn text-xl leading-none" id="ox-drawer-close" aria-label="Close menu">×</button>
@@ -208,7 +208,7 @@ function renderBreadcrumbs(crumbs) {
 
 function renderFooter() {
   return `
-  <footer class="mt-16 border-t border-glass-border bg-surface-1 backdrop-blur-md">
+  <footer class="mt-16 border-t border-line bg-surface-1">
     <div class="wrap py-12 sm:py-16">
       <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div class="flex flex-col gap-3">
@@ -243,7 +243,7 @@ function renderFooter() {
             <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="/faq/">FAQ</a></li>
             <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="/api/changelog.xml">Atom Feed</a></li>
             <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="https://myip.oryvex.top" rel="noopener noreferrer">MyIP Diagnostic</a></li>
-            <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="https://github.com/TernuxPJ/OryvexVPN" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="https://github.com/TernuxPJ/OryvexVPN/releases" rel="noopener noreferrer">GitHub Releases</a></li>
           </ul>
         </div>
       </div>
@@ -292,7 +292,7 @@ function renderLayout({ title, description, urlPath, bodyHtml, breadcrumbs = nul
     .join('\n  ');
 
   const stickyBar = stickyDl
-    ? `<div class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-glass-border bg-glass-floating px-4 py-3 backdrop-blur-xl md:hidden"><span class="text-sm text-ink-2">OryvexVPN <strong class="font-mono text-ink" data-live-version>${esc(LIVE_VER)}</strong></span><a class="btn btn-primary btn-sm" href="/downloads/">Download</a></div>`
+    ? `<div class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-surface-1 px-4 py-3 backdrop-blur-xl md:hidden"><span class="text-sm text-ink-2">OryvexVPN <strong class="font-mono text-ink" data-live-version>${esc(LIVE_VER)}</strong></span><a class="btn btn-primary btn-sm" href="/downloads/">Download</a></div>`
     : '';
 
   return `<!doctype html>
@@ -364,7 +364,7 @@ function renderFlowSvg(steps) {
 
 function renderWorldMapShell() {
   return `
-    <div class="rounded-card border border-glass-border bg-glass p-4 sm:p-6 shadow-glass backdrop-blur-md" data-reveal>
+    <div class="rounded-card border border-line bg-surface-1 p-4 sm:p-6" data-reveal>
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Zoom map region">
           <button type="button" class="map-reg-btn" data-map-region="all" aria-pressed="true">All (<span id="ox-map-all-count">…</span>)</button>
@@ -397,30 +397,29 @@ function renderWorldMapShell() {
 function buildHome() {
   const bodyHtml = `
     <section class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20">
-      <div class="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[420px] max-w-4xl rounded-full bg-brand/20 blur-[110px]" aria-hidden="true"></div>
       <div class="wrap relative">
-        <div class="mx-auto flex max-w-3xl flex-col items-center text-center animate-fade-up motion-reduce:animate-none">
+        <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
           <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight leading-[1.06] text-ink text-balance" dir="auto">
             <span data-setting="hero_title">The free VPN to take control of</span>
-            <span class="bg-gradient-to-r from-brand-ink via-brand to-brand-ink bg-clip-text text-transparent" data-setting="hero_accent">your online world</span>
+            <span class="text-brand-ink" data-setting="hero_accent">your online world</span>
           </h1>
           <p class="mt-5 max-w-2xl text-base sm:text-lg lg:text-xl leading-relaxed text-ink-2" data-setting="hero_subtitle" dir="auto">Join users worldwide protecting their privacy and accessing an open internet with ${protocols.length} adaptive engines — fast, private, and 100% free.</p>
 
           <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a id="ox-hero-dl" class="btn btn-primary btn-lg" href="/downloads/">Get Oryvex VPN</a>
-            <a class="inline-flex min-h-[44px] items-center gap-1.5 rounded-pill px-4 py-2 text-sm sm:text-base font-semibold text-brand-ink no-underline transition-all duration-200 hover:bg-brand-wash hover:translate-x-0.5" href="/protocols/">Explore Protocols <span aria-hidden="true">→</span></a>
+            <a class="inline-flex min-h-[44px] items-center gap-1.5 rounded-pill px-4 py-2 text-sm sm:text-base font-semibold text-brand-ink no-underline transition-all duration-200 hover:bg-brand-wash" href="/protocols/">Explore Protocols <span aria-hidden="true">→</span></a>
           </div>
           <p id="ox-hero-os-note" class="mt-4 text-xs sm:text-sm font-medium text-muted">100% Free · Zero Logs · No Account Required · Release <span class="font-mono text-brand-ink" data-live-version>${esc(LIVE_VER)}</span></p>
 
           <div class="mt-10 grid w-full max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3 text-left">
-            <div class="flex items-center gap-3.5 rounded-card border border-glass-border bg-glass px-4 py-3.5 shadow-glass backdrop-blur-md transition-all duration-300 hover:border-brand-border">
+            <div class="flex items-center gap-3.5 rounded-card border border-line bg-surface-1 px-4 py-3.5 transition-all duration-300 hover:border-brand-border">
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-border bg-brand-wash text-center font-mono text-[0.65rem] font-bold leading-tight text-brand-ink" aria-hidden="true">SHA<br>256</div>
               <div class="flex flex-col text-xs leading-snug">
-                <span class="text-muted">Auditable &amp; verifiable</span>
+                <span class="text-muted">Signed &amp; verifiable</span>
                 <strong class="text-sm font-semibold text-ink" data-setting="trust_1">Verified Builds</strong>
               </div>
             </div>
-            <div class="flex items-center gap-3.5 rounded-card border border-glass-border bg-glass px-4 py-3.5 shadow-glass backdrop-blur-md transition-all duration-300 hover:border-brand-border">
+            <div class="flex items-center gap-3.5 rounded-card border border-line bg-surface-1 px-4 py-3.5 transition-all duration-300 hover:border-brand-border">
               <div class="flex flex-wrap gap-1 shrink-0 max-w-[82px]" aria-hidden="true">
                 <span class="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.62rem] font-semibold text-ink-2">WG</span>
                 <span class="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.62rem] font-semibold text-ink-2">MASQUE</span>
@@ -431,7 +430,7 @@ function buildHome() {
                 <span class="text-muted">Built for hostile networks</span>
               </div>
             </div>
-            <div class="flex items-center gap-3.5 rounded-card border border-glass-border bg-glass px-4 py-3.5 shadow-glass backdrop-blur-md transition-all duration-300 hover:border-brand-border">
+            <div class="flex items-center gap-3.5 rounded-card border border-line bg-surface-1 px-4 py-3.5 transition-all duration-300 hover:border-brand-border">
               <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ok-border bg-ok-wash text-center font-mono text-[0.65rem] font-bold leading-tight text-ok-ink" aria-hidden="true">0<br>LOGS</div>
               <div class="flex flex-col text-xs leading-snug">
                 <strong class="text-sm font-semibold text-ink" data-setting="trust_3">Zero Third-Party Trackers</strong>
@@ -441,14 +440,13 @@ function buildHome() {
           </div>
         </div>
 
-        <div class="relative mx-auto mt-12 sm:mt-16 max-w-5xl rounded-hero border border-glass-border bg-surface-1 p-2 sm:p-3 shadow-elev-2" aria-label="OryvexVPN protected connection preview">
+        <div class="relative mx-auto mt-12 sm:mt-16 max-w-5xl rounded-hero border border-line bg-surface-1 p-2 sm:p-3 shadow-elev-2" aria-label="OryvexVPN protected connection preview">
           <div class="relative overflow-hidden rounded-[20px]">
             <img class="block w-full h-auto object-cover" src="/assets/images/hero-showcase.webp" alt="OryvexVPN smartphone protected shield over global network map" width="1600" height="900">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" aria-hidden="true"></div>
           </div>
 
           <div class="mt-3 grid grid-cols-1 gap-3 sm:mt-0 sm:block">
-            <div class="sm:absolute sm:top-6 sm:left-6 z-10 w-full sm:w-72 rounded-card border border-glass-border bg-glass-floating p-4 shadow-glass-floating backdrop-blur-xl sm:animate-float-slow motion-reduce:animate-none">
+            <div class="sm:absolute sm:top-6 sm:left-6 z-10 w-full sm:w-72 rounded-card border border-line bg-surface-1 p-4 shadow-elev-1">
               <div class="flex items-center justify-between gap-2 text-xs font-semibold text-ink-2">
                 <span>Oryvex Shield · Auto Engine</span>
                 <span class="inline-flex items-center gap-1 rounded-pill border border-ok-border bg-ok-wash px-2 py-0.5 text-[0.7rem] font-bold text-ok-ink">On ›</span>
@@ -460,7 +458,7 @@ function buildHome() {
               </div>
             </div>
 
-            <div class="sm:absolute sm:bottom-6 sm:right-6 z-10 flex items-center gap-3 rounded-card border border-brand-border bg-glass-floating px-4 py-3 shadow-glass-floating backdrop-blur-xl">
+            <div class="sm:absolute sm:bottom-6 sm:right-6 z-10 flex items-center gap-3 rounded-card border border-brand-border bg-surface-1 px-4 py-3 shadow-elev-1">
               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand font-mono text-xs font-bold text-white shadow-sm" aria-hidden="true">VPN</div>
               <div class="flex flex-col leading-tight">
                 <strong class="text-sm font-semibold text-ink">Protected Route</strong>
@@ -503,25 +501,25 @@ function buildHome() {
           <p class="t-lead mx-auto mt-3">Shield personal information, dodge deep packet inspection, and explore the internet on your terms.</p>
         </div>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <article class="group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-end overflow-hidden rounded-card border border-glass-border bg-surface-1 p-6 shadow-elev-1 transition-all duration-300 hover:-translate-y-1 hover:border-brand-border">
-            <img class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" src="/assets/images/feature-browse.webp" alt="Private smartphone browsing in low light" width="960" height="1280" loading="lazy">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a] via-[#08080a]/70 to-transparent" aria-hidden="true"></div>
+          <article class="group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-end overflow-hidden rounded-card border border-line bg-surface-1 p-6 shadow-elev-1 transition-colors duration-150 hover:border-line-strong">
+            <img class="absolute inset-0 h-full w-full object-cover" src="/assets/images/feature-browse.webp" alt="Private smartphone browsing in low light" width="960" height="1280" loading="lazy">
+            <div class="pointer-events-none absolute inset-0 bg-[#08080a]/65" aria-hidden="true"></div>
             <div class="relative z-10 flex flex-col gap-2">
               <h3 class="font-display text-xl font-bold text-white">Browse without being watched</h3>
               <p class="text-sm leading-relaxed text-slate-200">Stop trackers, ISPs, and intrusive network filters from following your every move and profiling your traffic.</p>
             </div>
           </article>
-          <article class="group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-end overflow-hidden rounded-card border border-glass-border bg-surface-1 p-6 shadow-elev-1 transition-all duration-300 hover:-translate-y-1 hover:border-brand-border">
-            <img class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" src="/assets/images/feature-security.webp" alt="Translucent royal blue sapphire cryptographic shield" width="960" height="1280" loading="lazy">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a] via-[#08080a]/70 to-transparent" aria-hidden="true"></div>
+          <article class="group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-end overflow-hidden rounded-card border border-line bg-surface-1 p-6 shadow-elev-1 transition-colors duration-150 hover:border-line-strong">
+            <img class="absolute inset-0 h-full w-full object-cover" src="/assets/images/feature-security.webp" alt="Translucent royal blue sapphire cryptographic shield" width="960" height="1280" loading="lazy">
+            <div class="pointer-events-none absolute inset-0 bg-[#08080a]/65" aria-hidden="true"></div>
             <div class="relative z-10 flex flex-col gap-2">
               <h3 class="font-display text-xl font-bold text-white">Stay safe from censorship</h3>
               <p class="text-sm leading-relaxed text-slate-200">Switch seamlessly across ${protocols.length} adaptive engines — including MASQUE HTTP/3, WireGuard, and local C11 DPI Bypass v2.</p>
             </div>
           </article>
-          <article class="group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-end overflow-hidden rounded-card border border-glass-border bg-surface-1 p-6 shadow-elev-1 transition-all duration-300 hover:-translate-y-1 hover:border-brand-border">
-            <img class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" src="/assets/images/feature-access.webp" alt="Traveler connecting securely on a laptop in an evening lounge" width="960" height="1280" loading="lazy">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a] via-[#08080a]/70 to-transparent" aria-hidden="true"></div>
+          <article class="group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-end overflow-hidden rounded-card border border-line bg-surface-1 p-6 shadow-elev-1 transition-colors duration-150 hover:border-line-strong">
+            <img class="absolute inset-0 h-full w-full object-cover" src="/assets/images/feature-access.webp" alt="Traveler connecting securely on a laptop in an evening lounge" width="960" height="1280" loading="lazy">
+            <div class="pointer-events-none absolute inset-0 bg-[#08080a]/65" aria-hidden="true"></div>
             <div class="relative z-10 flex flex-col gap-2">
               <h3 class="font-display text-xl font-bold text-white">Access the open web anywhere</h3>
               <p class="text-sm leading-relaxed text-slate-200">Connect through 53+ Towix exit countries with Auto fastest-exit selection, global .ir whitelisting, and mirror-backed updates that keep working even when domains are throttled.</p>
@@ -568,10 +566,10 @@ function buildHome() {
             </div>
           </div>
 
-          <div class="relative overflow-hidden rounded-hero border border-glass-border bg-surface-1 p-2 shadow-elev-2">
+          <div class="relative overflow-hidden rounded-hero border border-line bg-surface-1 p-2 shadow-elev-2">
             <img class="block w-full h-auto rounded-[20px] object-cover" src="/assets/images/why-privacy.webp" alt="Nine adaptive glass routing conduits converging into a royal blue optical core" width="1200" height="900" loading="lazy">
             <div class="absolute bottom-5 left-5 right-5 flex flex-wrap gap-3" aria-hidden="true">
-              <div class="flex items-center gap-3 rounded-card border border-glass-border bg-glass-floating px-4 py-2.5 shadow-glass-floating backdrop-blur-xl">
+              <div class="flex items-center gap-3 rounded-card border border-line bg-surface-1 px-4 py-2.5 shadow-elev-1">
                 <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-wash text-brand-ink border border-brand-border">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </div>
@@ -580,7 +578,7 @@ function buildHome() {
                   <span class="text-xs text-muted">Adaptive DPI Bypass</span>
                 </div>
               </div>
-              <div class="flex items-center gap-3 rounded-card border border-glass-border bg-glass-floating px-4 py-2.5 shadow-glass-floating backdrop-blur-xl">
+              <div class="flex items-center gap-3 rounded-card border border-line bg-surface-1 px-4 py-2.5 shadow-elev-1">
                 <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-ok-wash text-ok-ink border border-ok-border">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14"/></svg>
                 </div>
@@ -616,7 +614,7 @@ function buildHome() {
           <a class="btn btn-ghost btn-sm" href="/protocols/">Full protocol index</a>
         </div>
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-[290px_minmax(0,1fr)] items-start">
-          <div class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible rounded-card border border-glass-border bg-glass p-2 shadow-glass" role="tablist" aria-label="Protocol showcase">
+          <div class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible rounded-card border border-line bg-surface-1 p-2" role="tablist" aria-label="Protocol showcase">
             ${protocols
               .map(
                 (p, idx) =>
@@ -701,9 +699,9 @@ function buildHome() {
       <div class="wrap">
         <div class="mb-8 flex flex-col gap-2"><span class="t-cap">Architecture</span><h2 class="t-h2" data-setting="about_title" dir="auto">Engineered for hostile networks</h2></div>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <article class="card hover:-translate-y-1 hover:border-brand-border" data-tilt><h3 class="t-h3" data-setting="about_card1_title" dir="auto">Multi-Engine Resilience</h3><p class="t-small" data-setting="about_card1_body" dir="auto">Instead of betting on one transport, OryvexVPN ships ${protocols.length} engines ranging from local C11 DPI desync to HTTP/3 MASQUE and onion routing.</p></article>
-          <article class="card hover:-translate-y-1 hover:border-brand-border" data-tilt><h3 class="t-h3" data-setting="about_card2_title" dir="auto">Mirror-Backed Delivery</h3><p class="t-small" data-setting="about_card2_body" dir="auto">Updates, notices, and exit directories fail over automatically to public mirrors if the primary domain is blocked or throttled.</p></article>
-          <article class="card hover:-translate-y-1 hover:border-brand-border" data-tilt><h3 class="t-h3" data-setting="about_card3_title" dir="auto">Verifiable &amp; Open</h3><p class="t-small" data-setting="about_card3_body" dir="auto">Every release publishes SHA-256 checksums, transparent changelogs, and zero third-party analytics SDKs.</p></article>
+          <article class="card hover:border-line-strong" data-tilt><h3 class="t-h3" data-setting="about_card1_title" dir="auto">Multi-Engine Resilience</h3><p class="t-small" data-setting="about_card1_body" dir="auto">Instead of betting on one transport, OryvexVPN ships ${protocols.length} engines ranging from local C11 DPI desync to HTTP/3 MASQUE and onion routing.</p></article>
+          <article class="card hover:border-line-strong" data-tilt><h3 class="t-h3" data-setting="about_card2_title" dir="auto">Mirror-Backed Delivery</h3><p class="t-small" data-setting="about_card2_body" dir="auto">Updates, notices, and exit directories fail over automatically to public mirrors if the primary domain is blocked or throttled.</p></article>
+          <article class="card hover:border-line-strong" data-tilt><h3 class="t-h3" data-setting="about_card3_title" dir="auto">Verifiable &amp; Transparent</h3><p class="t-small" data-setting="about_card3_body" dir="auto">Every release publishes SHA-256 checksums, transparent changelogs, and zero third-party analytics SDKs.</p></article>
         </div>
       </div>
     </section>
@@ -727,7 +725,7 @@ function buildHome() {
         <div class="card p-7 sm:p-10">
           <span class="t-cap">Creator</span>
           <h2 class="t-h2" data-setting="creator_name" dir="auto">Built by Muvixo</h2>
-          <p class="t-lead" data-setting="creator_bio" dir="auto">Independent privacy engineering focused on reliable, inspectable tools for users behind restrictive firewalls.</p>
+          <p class="t-lead" data-setting="creator_bio" dir="auto">Independent privacy engineering focused on reliable, privacy-first tools for users behind restrictive firewalls.</p>
           <div class="pt-2"><a class="btn btn-secondary btn-sm" href="/about/">Read the story</a></div>
         </div>
       </div>
@@ -747,7 +745,7 @@ function buildHome() {
 
     <section class="py-12 sm:py-20">
       <div class="wrap">
-        <div class="relative overflow-hidden rounded-hero border border-brand-border bg-gradient-to-br from-brand-wash via-surface-1 to-surface-2 p-8 sm:p-12 shadow-elev-2">
+        <div class="relative overflow-hidden rounded-hero border border-line bg-surface-1 p-8 sm:p-12">
           <div class="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div class="flex flex-col gap-2.5">
               <h2 class="t-h2 sm:text-4xl" data-setting="cta_title" dir="auto">Ready to connect without friction?</h2>
@@ -1346,13 +1344,13 @@ function buildAbout() {
       <div class="wrap">
         <div class="mb-10 flex flex-col gap-3">
           <span class="t-cap">About OryvexVPN</span>
-          <h1 class="t-h1">Resilient access, built in the open</h1>
+          <h1 class="t-h1">Resilient access, engineered for reliability</h1>
           <p class="t-lead">OryvexVPN combines ${protocols.length} adaptive routing engines into a single Windows and Android client with mirror-backed delivery and verifiable builds.</p>
         </div>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <article class="card hover:-translate-y-1 hover:border-brand-border"><h2 class="t-h3">No single point of failure</h2><p class="t-small">When one transport is throttled, users switch cleanly between WireGuard, MASQUE, MASQUE², Gool, DPI Bypass v2, Fox, Towix Core, and Xray.</p></article>
-          <article class="card hover:-translate-y-1 hover:border-brand-border"><h2 class="t-h3">Honest engineering</h2><p class="t-small">We publish real component health, real checksums, and candid descriptions of protocol trade-offs instead of synthetic benchmarks.</p></article>
-          <article class="card hover:-translate-y-1 hover:border-brand-border"><h2 class="t-h3">Offline-first design</h2><p class="t-small">Both the client and this website bundle their own fonts and icons with zero third-party CDNs or tracking SDKs.</p></article>
+          <article class="card hover:border-line-strong"><h2 class="t-h3">No single point of failure</h2><p class="t-small">When one transport is throttled, users switch cleanly between WireGuard, MASQUE, MASQUE², Gool, DPI Bypass v2, Fox, Towix Core, and Xray.</p></article>
+          <article class="card hover:border-line-strong"><h2 class="t-h3">Honest engineering</h2><p class="t-small">We publish real component health, real checksums, and candid descriptions of protocol trade-offs instead of synthetic benchmarks.</p></article>
+          <article class="card hover:border-line-strong"><h2 class="t-h3">Offline-first design</h2><p class="t-small">Both the client and this website bundle their own fonts and icons with zero third-party CDNs or tracking SDKs.</p></article>
         </div>
       </div>
     </section>
@@ -1361,9 +1359,9 @@ function buildAbout() {
         <div class="card p-7 sm:p-10">
           <span class="t-cap">Creator</span>
           <h2 class="t-h2" data-setting="creator_name" dir="auto">Built by Muvixo</h2>
-          <p class="t-lead" data-setting="creator_bio" dir="auto">Independent privacy engineering focused on reliable, inspectable tools for users behind restrictive firewalls.</p>
+          <p class="t-lead" data-setting="creator_bio" dir="auto">Independent privacy engineering focused on reliable, privacy-first tools for users behind restrictive firewalls.</p>
           <div class="mt-2 flex flex-wrap gap-3">
-            <a class="btn btn-primary" href="https://github.com/TernuxPJ/OryvexVPN" rel="noopener noreferrer">View Source on GitHub</a>
+            <a class="btn btn-primary" href="https://github.com/TernuxPJ/OryvexVPN/releases" rel="noopener noreferrer">GitHub Releases</a>
             <a class="btn btn-ghost" href="/downloads/">Download Client</a>
           </div>
         </div>
@@ -1392,7 +1390,7 @@ function buildMyIp() {
           <h1 class="t-h1">MyIP Edge Diagnostic</h1>
           <p class="t-lead">Instant edge diagnostic for your public IP address, country, city, ISP/ASN, Cloudflare edge colo, and timezone.</p>
         </div>
-        <div class="card items-start gap-5 border-brand-border bg-gradient-to-br from-brand-wash via-surface-1 to-surface-1 p-7 sm:p-10">
+        <div class="card items-start gap-5 border-line bg-surface-1 p-7 sm:p-10">
           <span class="t-cap">Public IP Address</span>
           <div id="myip-value" class="font-mono text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink break-all">Checking…</div>
           <div class="flex flex-wrap items-center gap-3 pt-1">

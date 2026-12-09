@@ -1314,41 +1314,10 @@
       reveals.forEach((el) => revObs.observe(el));
     }
 
-    const counters = [...document.querySelectorAll('[data-count-to]')];
-    const runCount = (el) => {
+    document.querySelectorAll('[data-count-to]').forEach((el) => {
       const target = Number(el.getAttribute('data-count-to') || 0);
-      if (!target) return;
-      if (reduced) {
-        el.textContent = target.toLocaleString();
-        return;
-      }
-      const start = performance.now();
-      const dur = 720;
-      const tick = (now) => {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased).toLocaleString();
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    if (reduced || !('IntersectionObserver' in window)) {
-      counters.forEach(runCount);
-    } else {
-      const cntObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              runCount(entry.target);
-              cntObs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.3 }
-      );
-      counters.forEach((el) => cntObs.observe(el));
-    }
+      if (target) el.textContent = target.toLocaleString();
+    });
   }
 
   // 11. Hero Connection Preview

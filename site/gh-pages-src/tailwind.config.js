@@ -20,7 +20,7 @@ export default {
         'ink-2': 'var(--ink-2)',
         muted: 'var(--muted)',
         brand: {
-          DEFAULT: 'rgb(var(--brand-rgb) / <alpha-value>)',
+          DEFAULT: 'var(--brand)',
           hover: 'var(--brand-hover)',
           ink: 'var(--brand-ink)',
           deep: 'var(--brand-deep)',
@@ -77,42 +77,14 @@ export default {
       maxWidth: {
         container: '1200px',
       },
-      transitionTimingFunction: {
-        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
-        spring: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      },
       keyframes: {
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(18px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
         'fade-in': {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
-        'float-slow': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-6px)' },
-        },
-        'pulse-dot': {
-          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-          '50%': { opacity: '0.55', transform: 'scale(0.88)' },
-        },
         marquee: {
           '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
-        'flow-dash': {
-          '0%': { strokeDashoffset: '24' },
-          '100%': { strokeDashoffset: '0' },
-        },
-        'toast-in': {
-          '0%': { opacity: '0', transform: 'translateY(12px) scale(0.96)' },
-          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
         'spin-slow': {
           '0%': { transform: 'rotate(0deg)' },
@@ -120,14 +92,8 @@ export default {
         },
       },
       animation: {
-        'fade-up': 'fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both',
-        'fade-in': 'fade-in 0.45s ease-out both',
-        'float-slow': 'float-slow 5.5s ease-in-out infinite',
-        'pulse-dot': 'pulse-dot 2.2s ease-in-out infinite',
-        marquee: 'marquee 38s linear infinite',
-        shimmer: 'shimmer 1.6s linear infinite',
-        'flow-dash': 'flow-dash 1.2s linear infinite',
-        'toast-in': 'toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'fade-in': 'fade-in 0.2s ease-out both',
+        marquee: 'marquee 45s linear infinite',
         'spin-slow': 'spin-slow 1s linear infinite',
       },
     },
