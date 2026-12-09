@@ -592,8 +592,9 @@
       } else {
         faqs.forEach((f, idx) => {
           const det = document.createElement('details');
-          det.className = 'faq-item ox-faq-enter';
-          det.style.setProperty('--faq-delay', `${Math.min(idx * 45, 360)}ms`);
+          det.className = 'faq-item tw-animate-fade-up';
+          det.setAttribute('data-tw-open', 'false');
+          det.style.setProperty('--tw-delay', `${Math.min(idx * 45, 360)}ms`);
           det.id = `faq-${f.id}`;
           det.setAttribute('data-faq-card', '');
           det.setAttribute('data-search', `${f.question || ''} ${f.answer || ''}`);
@@ -626,8 +627,9 @@
       } else {
         preview.forEach((f, idx) => {
           const det = document.createElement('details');
-          det.className = 'faq-item ox-faq-enter';
-          det.style.setProperty('--faq-delay', `${Math.min(idx * 55, 275)}ms`);
+          det.className = 'faq-item tw-animate-fade-up';
+          det.setAttribute('data-tw-open', 'false');
+          det.style.setProperty('--tw-delay', `${Math.min(idx * 55, 275)}ms`);
           const sum = document.createElement('summary');
           sum.setAttribute('dir', 'auto');
           sum.textContent = String(f.question || '');
@@ -1243,9 +1245,9 @@
             const desc = btn.getAttribute('data-platform-desc') || '';
             if (desc) {
               platNote.textContent = desc;
-              platNote.classList.remove('ox-note-swap');
+              platNote.classList.remove('tw-animate-fade-up-sm');
               void platNote.offsetWidth;
-              platNote.classList.add('ox-note-swap');
+              platNote.classList.add('tw-animate-fade-up-sm');
             }
           }
         });
@@ -1278,7 +1280,7 @@
     );
   }
 
-  // Smooth Apple-Spring FAQ Accordion Animation (delegated for static + live FAQs, zero text flash)
+  // Unified Tailwind Motion Engine: FAQ Accordion + Section Scroll Reveal + Counters + Header Sentinel
   function initFaqAccordions() {
     const activeAnims = new WeakMap();
 
@@ -1288,12 +1290,13 @@
       return sum.getBoundingClientRect().height + borderY;
     };
 
-    const animateDetails = (det, opening) => {
+    const toggleDetails = (det, opening) => {
       const sum = det.querySelector(':scope > summary');
       const body = det.querySelector(':scope > .faq-body');
+      det.setAttribute('data-tw-open', String(opening));
+
       if (!sum || !body || typeof det.animate !== 'function' || isReducedMotion()) {
         det.open = opening;
-        det.setAttribute('data-expanded', String(opening));
         return;
       }
 
@@ -1303,10 +1306,6 @@
         activeAnims.delete(det);
       }
 
-      det.setAttribute('data-animating', 'true');
-      // Update visual state immediately so +/x icon and title color respond on frame 0
-      det.setAttribute('data-expanded', String(opening));
-
       if (opening) {
         const startH = det.getBoundingClientRect().height;
         det.open = true;
@@ -1314,24 +1313,17 @@
 
         const detAnim = det.animate(
           { height: [`${startH}px`, `${endH}px`] },
-          { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
         );
         const bodyAnim = body.animate(
-          {
-            opacity: [0, 1],
-            transform: ['translate3d(0, -8px, 0)', 'translate3d(0, 0, 0)'],
-          },
-          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          { opacity: [0, 1], transform: ['translate3d(0, -8px, 0)', 'translate3d(0, 0, 0)'] },
+          { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
         );
         activeAnims.set(det, [detAnim, bodyAnim]);
         detAnim.onfinish = () => {
           detAnim.cancel();
           bodyAnim.cancel();
-          det.removeAttribute('data-animating');
           activeAnims.delete(det);
-        };
-        detAnim.oncancel = () => {
-          det.removeAttribute('data-animating');
         };
       } else {
         const startH = det.getBoundingClientRect().height;
@@ -1339,28 +1331,25 @@
 
         const detAnim = det.animate(
           { height: [`${startH}px`, `${endH}px`] },
-          { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+          { duration: 250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
         );
         const bodyAnim = body.animate(
-          {
-            opacity: [1, 0],
-            transform: ['translate3d(0, 0, 0)', 'translate3d(0, -6px, 0)'],
-          },
-          { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+          { opacity: [1, 0], transform: ['translate3d(0, 0, 0)', 'translate3d(0, -6px, 0)'] },
+          { duration: 190, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
         );
         activeAnims.set(det, [detAnim, bodyAnim]);
         detAnim.onfinish = () => {
           det.open = false;
           detAnim.cancel();
           bodyAnim.cancel();
-          det.removeAttribute('data-animating');
           activeAnims.delete(det);
-        };
-        detAnim.oncancel = () => {
-          det.removeAttribute('data-animating');
         };
       }
     };
+
+    document.querySelectorAll('details.faq-item').forEach((det) => {
+      det.setAttribute('data-tw-open', String(Boolean(det.open)));
+    });
 
     document.addEventListener('click', (e) => {
       const sum = e.target.closest('details.faq-item > summary');
@@ -1369,15 +1358,15 @@
       if (!det || det.tagName !== 'DETAILS') return;
       if (isReducedMotion() || typeof det.animate !== 'function') return;
       e.preventDefault();
-      const currentlyExpanded = det.getAttribute('data-expanded') === 'true' || (det.open && det.getAttribute('data-expanded') !== 'false');
-      animateDetails(det, !currentlyExpanded);
+      const isOpen = det.getAttribute('data-tw-open') === 'true' || (det.open && det.getAttribute('data-tw-open') !== 'false');
+      toggleDetails(det, !isOpen);
     });
 
     const openFromHash = () => {
       if (!location.hash || !location.hash.startsWith('#faq-')) return;
       const target = document.getElementById(location.hash.slice(1));
       if (target && target.matches('details.faq-item') && !target.open) {
-        animateDetails(target, true);
+        toggleDetails(target, true);
       }
     };
     window.addEventListener('hashchange', openFromHash);
@@ -1400,77 +1389,65 @@
     }
 
     if (isReducedMotion() || !('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('js-anim');
+    document.documentElement.classList.add('tw-motion-ready');
 
-    // Ensure every non-hero section participates in smooth scroll reveal
-    document.querySelectorAll('main > section:not(.pv-hero)').forEach((sec) => {
-      if (!sec.hasAttribute('data-reveal')) sec.setAttribute('data-reveal', '');
-    });
+    // Attach Tailwind reveal classes to every non-hero section & all [data-reveal] nodes
+    const sections = new Set([
+      ...document.querySelectorAll('main > section:not(.pv-hero)'),
+      ...document.querySelectorAll('[data-reveal]'),
+    ]);
 
-    const STAGGER_SELECTOR = [
-      '.pv-bento-card',
-      '.pv-plat-btn',
-      '.pv-acc-item',
-      '.pv-why-media',
-      '.pv-dl-card',
-      '.card',
-      '.cl-card',
-      '.status-card',
-      '.faq-item',
-      '.step-card',
-      '.showcase-tab',
+    const STAGGER_SEL = [
+      '.pv-bento-card', '.pv-plat-btn', '.pv-acc-item', '.pv-why-media',
+      '.pv-dl-card', '.card', '.cl-card', '.status-card',
+      '.faq-item', '.step-card', '.showcase-tab',
     ].join(', ');
 
-    const revealSection = (el) => {
-      el.setAttribute('data-reveal', 'visible');
-    };
+    const revealEls = [...sections];
+    const markVisible = (el) => el.classList.add('tw-reveal-in');
 
     const io = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((en) => {
           if (!en.isIntersecting) return;
-          revealSection(en.target);
+          markVisible(en.target);
           obs.unobserve(en.target);
         });
       },
-      { threshold: 0.01, rootMargin: '0px 0px -36px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -24px 0px' }
     );
 
-    const revealEls = [...document.querySelectorAll('[data-reveal]')];
     revealEls.forEach((el) => {
-      el.style.setProperty('--reveal-delay', '0ms');
-      // Tag direct cards/items inside each section for crisp staggered cascade
-      const children = [...el.querySelectorAll(STAGGER_SELECTOR)].filter(
-        (child) => child.closest('[data-reveal]') === el
+      el.classList.add('tw-reveal');
+      const items = [...el.querySelectorAll(STAGGER_SEL)].filter(
+        (child) => child.closest('.tw-reveal') === el
       );
-      children.forEach((child, cIdx) => {
-        child.classList.add('ox-stagger-item');
-        child.style.setProperty('--stagger-delay', `${Math.min(cIdx * 55, 385)}ms`);
+      items.forEach((child, idx) => {
+        child.classList.add('tw-stagger');
+        child.style.setProperty('--tw-stagger-delay', `${Math.min(idx * 50, 350)}ms`);
       });
 
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96) {
-        revealSection(el);
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+        markVisible(el);
       } else {
         io.observe(el);
       }
     });
 
-    // Continuous scroll + timeout failsafe so tall or fast-scrolled sections never stay invisible
-    const sweepVisible = () => {
+    const sweep = () => {
       const vh = window.innerHeight || 900;
       revealEls.forEach((el) => {
-        if (el.getAttribute('data-reveal') === 'visible') return;
-        const r = el.getBoundingClientRect();
-        if (r.top < vh * 1.08) {
-          revealSection(el);
+        if (el.classList.contains('tw-reveal-in')) return;
+        if (el.getBoundingClientRect().top < vh * 1.08) {
+          markVisible(el);
           io.unobserve(el);
         }
       });
     };
-    window.addEventListener('scroll', sweepVisible, { passive: true });
-    setTimeout(sweepVisible, 450);
+    window.addEventListener('scroll', sweep, { passive: true });
+    setTimeout(sweep, 400);
 
+    // Smooth number counter animation
     const cio = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((en) => {
@@ -1608,7 +1585,7 @@
       document.body.appendChild(bar);
     }
     window.addEventListener('pageshow', () => {
-      document.documentElement.classList.remove('ox-leaving');
+      document.documentElement.classList.remove('tw-leaving');
       bar.removeAttribute('data-active');
     });
     document.addEventListener('click', (e) => {
@@ -1622,7 +1599,7 @@
       if (u.pathname.startsWith('/download/') || u.pathname.startsWith('/api/')) return;
       e.preventDefault();
       bar.setAttribute('data-active', 'true');
-      document.documentElement.classList.add('ox-leaving');
+      document.documentElement.classList.add('tw-leaving');
       setTimeout(() => { location.href = u.href; }, 165);
     });
   }
