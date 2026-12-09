@@ -1329,11 +1329,7 @@
       paused = !paused;
       apply();
     });
-    setInterval(() => {
-      if (paused || document.visibilityState === 'hidden' || isReducedMotion()) return;
-      idx = (idx + 1) % states.length;
-      apply();
-    }, 3200);
+    // Static mode: auto-cycling disabled
   }
 
   // 12. Protocol Showcase Tabs
