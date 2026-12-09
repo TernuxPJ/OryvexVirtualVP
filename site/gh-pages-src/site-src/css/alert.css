@@ -34,17 +34,12 @@
   box-shadow: var(--elev-2);
   color: var(--ink, #f4f5f8);
   overflow: hidden;
-  animation: oxToastIn 240ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  
   touch-action: pan-y;
 }
-.ox-toast-item[data-exit="true"] { animation: oxToastOut 160ms ease forwards; }
-@keyframes oxToastIn {
-  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.98); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
-@keyframes oxToastOut {
-  to { opacity: 0; transform: translate3d(14px, 0, 0) scale(0.96); }
-}
+.ox-toast-item[data-exit="true"] {  }
+
+
 
 .ox-toast-ic {
   width: 38px;
@@ -118,7 +113,7 @@
   max-height: min(84dvh, 640px);
   box-shadow: var(--elev-2);
   overflow: hidden;
-  animation: oxModalIn 220ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  
 }
 .ox-modal[data-size="sm"] { width: min(92vw, 360px); }
 .ox-modal[data-size="lg"] { width: min(92vw, 560px); }
@@ -130,10 +125,7 @@
 html.light .ox-modal::backdrop, html[data-theme="light"] .ox-modal::backdrop {
   background: rgba(14, 17, 26, 0.36);
 }
-@keyframes oxModalIn {
-  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-}
+
 @media (max-width: 559px) {
   .ox-modal {
     margin: auto 0 0 0;
@@ -186,12 +178,12 @@ html.light .ox-modal::backdrop, html[data-theme="light"] .ox-modal::backdrop {
 .ox-glyph-path {
   stroke-dasharray: 64;
   stroke-dashoffset: 64;
-  animation: oxGlyphDraw 380ms var(--ease-out, ease-out) 60ms forwards;
+  
 }
-@keyframes oxGlyphDraw { to { stroke-dashoffset: 0; } }
-.ox-spin { animation: oxSpin 850ms linear infinite; }
-@keyframes oxSpin { to { transform: rotate(360deg); } }
+
+.ox-spin {  }
+
 
 @media (prefers-reduced-motion: reduce) {
-  .ox-toast-item, .ox-modal, .ox-glyph-path, .ox-spin { animation: none !important; stroke-dashoffset: 0; }
+  .ox-toast-item, .ox-modal, .ox-glyph-path, .ox-spin {  stroke-dashoffset: 0; }
 }

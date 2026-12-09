@@ -592,9 +592,7 @@
       } else {
         faqs.forEach((f, idx) => {
           const det = document.createElement('details');
-          det.className = 'faq-item tw-animate-fade-up';
-          det.setAttribute('data-tw-open', 'false');
-          det.style.setProperty('--tw-delay', `${Math.min(idx * 45, 360)}ms`);
+          det.className = 'faq-item';
           det.id = `faq-${f.id}`;
           det.setAttribute('data-faq-card', '');
           det.setAttribute('data-search', `${f.question || ''} ${f.answer || ''}`);
@@ -627,9 +625,7 @@
       } else {
         preview.forEach((f, idx) => {
           const det = document.createElement('details');
-          det.className = 'faq-item tw-animate-fade-up';
-          det.setAttribute('data-tw-open', 'false');
-          det.style.setProperty('--tw-delay', `${Math.min(idx * 55, 275)}ms`);
+          det.className = 'faq-item';
           const sum = document.createElement('summary');
           sum.setAttribute('dir', 'auto');
           sum.textContent = String(f.question || '');
@@ -1245,9 +1241,6 @@
             const desc = btn.getAttribute('data-platform-desc') || '';
             if (desc) {
               platNote.textContent = desc;
-              platNote.classList.remove('tw-animate-fade-up-sm');
-              void platNote.offsetWidth;
-              platNote.classList.add('tw-animate-fade-up-sm');
             }
           }
         });
@@ -1280,106 +1273,20 @@
     );
   }
 
-  // Unified Tailwind Motion Engine: FAQ Accordion + Section Scroll Reveal + Counters + Header Sentinel
+  // Static FAQ Hash Opener & Header Scroll State (Zero Animations)
   function initFaqAccordions() {
-    const activeAnims = new WeakMap();
-
-    const getCollapsedHeight = (det, sum) => {
-      const cs = getComputedStyle(det);
-      const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
-      return sum.getBoundingClientRect().height + borderY;
-    };
-
-    const toggleDetails = (det, opening) => {
-      const sum = det.querySelector(':scope > summary');
-      const body = det.querySelector(':scope > .faq-body');
-      det.setAttribute('data-tw-open', String(opening));
-
-      if (!sum || !body || typeof det.animate !== 'function' || isReducedMotion()) {
-        det.open = opening;
-        return;
-      }
-
-      const prev = activeAnims.get(det);
-      if (prev) {
-        prev.forEach((a) => { try { a.cancel(); } catch {} });
-        activeAnims.delete(det);
-      }
-
-      if (opening) {
-        const startH = det.getBoundingClientRect().height;
-        det.open = true;
-        const endH = det.getBoundingClientRect().height;
-
-        const detAnim = det.animate(
-          { height: [`${startH}px`, `${endH}px`] },
-          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-        );
-        const bodyAnim = body.animate(
-          { opacity: [0, 1], transform: ['translate3d(0, -8px, 0)', 'translate3d(0, 0, 0)'] },
-          { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-        );
-        activeAnims.set(det, [detAnim, bodyAnim]);
-        detAnim.onfinish = () => {
-          detAnim.cancel();
-          bodyAnim.cancel();
-          activeAnims.delete(det);
-        };
-      } else {
-        const startH = det.getBoundingClientRect().height;
-        const endH = getCollapsedHeight(det, sum);
-
-        const detAnim = det.animate(
-          { height: [`${startH}px`, `${endH}px`] },
-          { duration: 250, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-        );
-        const bodyAnim = body.animate(
-          { opacity: [1, 0], transform: ['translate3d(0, 0, 0)', 'translate3d(0, -6px, 0)'] },
-          { duration: 190, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
-        );
-        activeAnims.set(det, [detAnim, bodyAnim]);
-        detAnim.onfinish = () => {
-          det.open = false;
-          detAnim.cancel();
-          bodyAnim.cancel();
-          activeAnims.delete(det);
-        };
-      }
-    };
-
-    document.querySelectorAll('details.faq-item').forEach((det) => {
-      det.setAttribute('data-tw-open', String(Boolean(det.open)));
-    });
-
-    document.addEventListener('click', (e) => {
-      const sum = e.target.closest('details.faq-item > summary');
-      if (!sum) return;
-      const det = sum.parentElement;
-      if (!det || det.tagName !== 'DETAILS') return;
-      if (isReducedMotion() || typeof det.animate !== 'function') return;
-      e.preventDefault();
-      const isOpen = det.getAttribute('data-tw-open') === 'true' || (det.open && det.getAttribute('data-tw-open') !== 'false');
-      toggleDetails(det, !isOpen);
-    });
-
     const openFromHash = () => {
       if (!location.hash || !location.hash.startsWith('#faq-')) return;
       const target = document.getElementById(location.hash.slice(1));
-      if (target && target.matches('details.faq-item') && !target.open) {
-        toggleDetails(target, true);
+      if (target && target.matches('details.faq-item')) {
+        target.open = true;
       }
     };
     window.addEventListener('hashchange', openFromHash);
-    setTimeout(openFromHash, 120);
+    openFromHash();
   }
 
   function initMotionAndReveal() {
-    try {
-      if (localStorage.getItem('oryvex-motion') === 'reduced') {
-        document.documentElement.setAttribute('data-motion', 'reduced');
-      }
-    } catch {}
-
     const header = document.querySelector('.site-header');
     const sentinel = document.getElementById('ox-top-sentinel');
     if (header && sentinel && 'IntersectionObserver' in window) {
@@ -1387,89 +1294,13 @@
         header.setAttribute('data-scrolled', String(!entries[0].isIntersecting));
       }).observe(sentinel);
     }
-
-    if (isReducedMotion() || !('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('tw-motion-ready');
-
-    // Attach Tailwind reveal classes to every non-hero section & all [data-reveal] nodes
-    const sections = new Set([
-      ...document.querySelectorAll('main > section:not(.pv-hero)'),
-      ...document.querySelectorAll('[data-reveal]'),
-    ]);
-
-    const STAGGER_SEL = [
-      '.pv-bento-card', '.pv-plat-btn', '.pv-acc-item', '.pv-why-media',
-      '.pv-dl-card', '.card', '.cl-card', '.status-card',
-      '.faq-item', '.step-card', '.showcase-tab',
-    ].join(', ');
-
-    const revealEls = [...sections];
-    const markVisible = (el) => el.classList.add('tw-reveal-in');
-
-    const io = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          markVisible(en.target);
-          obs.unobserve(en.target);
-        });
-      },
-      { threshold: 0.01, rootMargin: '0px 0px -24px 0px' }
-    );
-
-    revealEls.forEach((el) => {
-      el.classList.add('tw-reveal');
-      const items = [...el.querySelectorAll(STAGGER_SEL)].filter(
-        (child) => child.closest('.tw-reveal') === el
-      );
-      items.forEach((child, idx) => {
-        child.classList.add('tw-stagger');
-        child.style.setProperty('--tw-stagger-delay', `${Math.min(idx * 50, 350)}ms`);
-      });
-
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
-        markVisible(el);
-      } else {
-        io.observe(el);
-      }
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      el.setAttribute('data-reveal', 'visible');
     });
-
-    const sweep = () => {
-      const vh = window.innerHeight || 900;
-      revealEls.forEach((el) => {
-        if (el.classList.contains('tw-reveal-in')) return;
-        if (el.getBoundingClientRect().top < vh * 1.08) {
-          markVisible(el);
-          io.unobserve(el);
-        }
-      });
-    };
-    window.addEventListener('scroll', sweep, { passive: true });
-    setTimeout(sweep, 400);
-
-    // Smooth number counter animation
-    const cio = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const el = en.target;
-          const target = Number(el.getAttribute('data-count-to') || 0);
-          if (!target) return;
-          const t0 = performance.now();
-          const dur = 680;
-          const step = (now) => {
-            const p = Math.min(1, (now - t0) / dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = Math.round(target * eased).toLocaleString();
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-          obs.unobserve(el);
-        });
-      },
-      { threshold: 0.25 }
-    );
-    document.querySelectorAll('[data-count-to]').forEach((el) => cio.observe(el));
+    document.querySelectorAll('[data-count-to]').forEach((el) => {
+      const target = Number(el.getAttribute('data-count-to') || 0);
+      if (target) el.textContent = target.toLocaleString();
+    });
   }
 
   // 11. Hero Connection Preview
@@ -1556,21 +1387,7 @@
 
   // 14. Subtle pointer tilt on desktop
   function initPointerTilt() {
-    if (isReducedMotion() || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
-      card.addEventListener(
-        'pointermove',
-        (e) => {
-          if (isReducedMotion()) return;
-          const r = card.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
-          const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
-          card.style.transform = `perspective(750px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-        },
-        { passive: true }
-      );
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
+    // Animations disabled
   }
 
   // 15. Smooth App-Style Page Transitions & Progress Bar
@@ -1585,7 +1402,7 @@
       document.body.appendChild(bar);
     }
     window.addEventListener('pageshow', () => {
-      document.documentElement.classList.remove('tw-leaving');
+      
       bar.removeAttribute('data-active');
     });
     document.addEventListener('click', (e) => {
@@ -1599,7 +1416,7 @@
       if (u.pathname.startsWith('/download/') || u.pathname.startsWith('/api/')) return;
       e.preventDefault();
       bar.setAttribute('data-active', 'true');
-      document.documentElement.classList.add('tw-leaving');
+      
       setTimeout(() => { location.href = u.href; }, 165);
     });
   }
