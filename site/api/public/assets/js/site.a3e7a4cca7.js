@@ -929,9 +929,10 @@
       if (!faqs.length) {
         fullList.innerHTML = '<div class="card"><p class="t-small">No FAQ entries published yet.</p></div>';
       } else {
-        faqs.forEach((f) => {
+        faqs.forEach((f, idx) => {
           const det = document.createElement('details');
-          det.className = 'faq-item';
+          det.className = 'faq-item ox-faq-enter';
+          det.style.setProperty('--faq-delay', `${Math.min(idx * 45, 360)}ms`);
           det.id = `faq-${f.id}`;
           det.setAttribute('data-faq-card', '');
           det.setAttribute('data-search', `${f.question || ''} ${f.answer || ''}`);
@@ -962,9 +963,10 @@
       if (!preview.length) {
         homeList.innerHTML = '<p class="t-small">No FAQ entries published yet.</p>';
       } else {
-        preview.forEach((f) => {
+        preview.forEach((f, idx) => {
           const det = document.createElement('details');
-          det.className = 'faq-item';
+          det.className = 'faq-item ox-faq-enter';
+          det.style.setProperty('--faq-delay', `${Math.min(idx * 55, 275)}ms`);
           const sum = document.createElement('summary');
           sum.setAttribute('dir', 'auto');
           sum.textContent = String(f.question || '');
@@ -1615,43 +1617,55 @@
     );
   }
 
-  // Smooth Apple-Spring FAQ Accordion Animation (delegated for static + live FAQs)
+  // Smooth Apple-Spring FAQ Accordion Animation (delegated for static + live FAQs, zero text flash)
   function initFaqAccordions() {
     const activeAnims = new WeakMap();
+
+    const getCollapsedHeight = (det, sum) => {
+      const cs = getComputedStyle(det);
+      const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      return sum.getBoundingClientRect().height + borderY;
+    };
 
     const animateDetails = (det, opening) => {
       const sum = det.querySelector(':scope > summary');
       const body = det.querySelector(':scope > .faq-body');
       if (!sum || !body || typeof det.animate !== 'function' || isReducedMotion()) {
         det.open = opening;
+        det.setAttribute('data-expanded', String(opening));
         return;
       }
 
       const prev = activeAnims.get(det);
       if (prev) {
         prev.forEach((a) => { try { a.cancel(); } catch {} });
+        activeAnims.delete(det);
       }
 
       det.setAttribute('data-animating', 'true');
+      // Update visual state immediately so +/x icon and title color respond on frame 0
+      det.setAttribute('data-expanded', String(opening));
 
       if (opening) {
-        const startHeight = `${det.offsetHeight}px`;
+        const startH = det.getBoundingClientRect().height;
         det.open = true;
-        const endHeight = `${det.offsetHeight}px`;
+        const endH = det.getBoundingClientRect().height;
 
         const detAnim = det.animate(
-          { height: [startHeight, endHeight] },
-          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          { height: [`${startH}px`, `${endH}px`] },
+          { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
         );
         const bodyAnim = body.animate(
           {
             opacity: [0, 1],
-            transform: ['translate3d(0, -6px, 0)', 'translate3d(0, 0, 0)'],
+            transform: ['translate3d(0, -8px, 0)', 'translate3d(0, 0, 0)'],
           },
-          { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
         );
         activeAnims.set(det, [detAnim, bodyAnim]);
         detAnim.onfinish = () => {
+          detAnim.cancel();
+          bodyAnim.cancel();
           det.removeAttribute('data-animating');
           activeAnims.delete(det);
         };
@@ -1659,23 +1673,25 @@
           det.removeAttribute('data-animating');
         };
       } else {
-        const startHeight = `${det.offsetHeight}px`;
-        const endHeight = `${sum.offsetHeight + 2}px`;
+        const startH = det.getBoundingClientRect().height;
+        const endH = getCollapsedHeight(det, sum);
 
         const detAnim = det.animate(
-          { height: [startHeight, endHeight] },
-          { duration: 230, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          { height: [`${startH}px`, `${endH}px`] },
+          { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
         );
         const bodyAnim = body.animate(
           {
             opacity: [1, 0],
-            transform: ['translate3d(0, 0, 0)', 'translate3d(0, -4px, 0)'],
+            transform: ['translate3d(0, 0, 0)', 'translate3d(0, -6px, 0)'],
           },
-          { duration: 180, easing: 'cubic-bezier(0.4, 0, 1, 1)' }
+          { duration: 200, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
         );
         activeAnims.set(det, [detAnim, bodyAnim]);
         detAnim.onfinish = () => {
           det.open = false;
+          detAnim.cancel();
+          bodyAnim.cancel();
           det.removeAttribute('data-animating');
           activeAnims.delete(det);
         };
@@ -1692,7 +1708,8 @@
       if (!det || det.tagName !== 'DETAILS') return;
       if (isReducedMotion() || typeof det.animate !== 'function') return;
       e.preventDefault();
-      animateDetails(det, !det.open);
+      const currentlyExpanded = det.getAttribute('data-expanded') === 'true' || (det.open && det.getAttribute('data-expanded') !== 'false');
+      animateDetails(det, !currentlyExpanded);
     });
 
     const openFromHash = () => {

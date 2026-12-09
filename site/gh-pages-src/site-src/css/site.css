@@ -2826,3 +2826,126 @@ html.js-anim [data-reveal="visible"] .ox-stagger-item {
     transition: none !important;
   }
 }
+
+
+/* ============================================================================
+ * FAQ / Common Questions — 60fps Spring Text & Accordion Polish
+ * ============================================================================ */
+@keyframes oxFaqItemIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.faq-list .faq-item {
+  background: var(--glass-bg);
+  /* Remove backdrop-filter on height-animated accordion for tear-free 60/120fps motion */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  transition: background 220ms var(--ease-spring),
+              border-color 220ms var(--ease-spring),
+              box-shadow 240ms var(--ease-spring),
+              transform 220ms var(--ease-spring);
+  will-change: auto;
+}
+.faq-list .faq-item.ox-faq-enter {
+  animation: oxFaqItemIn 440ms var(--ease-spring) var(--faq-delay, 0ms) both;
+}
+.faq-list .faq-item:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translate3d(0, -1px, 0);
+}
+.faq-list .faq-item[open],
+.faq-list .faq-item[data-expanded="true"] {
+  background: var(--glass-bg-hover);
+  border-color: var(--brand-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+}
+.faq-list .faq-item[data-expanded="false"] {
+  border-color: var(--glass-border);
+}
+
+.faq-list .faq-item summary {
+  padding-block: 19px;
+  padding-inline: 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  transition: color 200ms var(--ease-spring);
+}
+.faq-list .faq-item:hover summary,
+.faq-list .faq-item[data-expanded="true"] summary {
+  color: var(--brand-ink);
+}
+.faq-list .faq-item[data-expanded="false"] summary {
+  color: var(--ink);
+}
+
+.faq-list .faq-item summary::after {
+  content: '+';
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--brand-wash);
+  border: 1px solid var(--brand-border);
+  color: var(--brand-ink);
+  transform: rotate(0deg);
+  transition: transform 280ms var(--ease-spring),
+              background 220ms var(--ease-spring),
+              border-color 220ms var(--ease-spring),
+              color 220ms var(--ease-spring);
+}
+.faq-list .faq-item[open] summary::after,
+.faq-list .faq-item[data-expanded="true"] summary::after {
+  content: '+';
+  transform: rotate(45deg);
+  background: var(--brand);
+  border-color: transparent;
+  color: #ffffff;
+}
+.faq-list .faq-item[data-expanded="false"] summary::after {
+  content: '+';
+  transform: rotate(0deg);
+  background: var(--brand-wash);
+  border-color: var(--brand-border);
+  color: var(--brand-ink);
+}
+
+.faq-list .faq-body {
+  padding-block: 16px 22px;
+  padding-inline: 22px;
+  border-top: 1px solid var(--glass-border);
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform-origin: top center;
+}
+.faq-list .faq-body p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--ink-2);
+  white-space: pre-line;
+}
+.faq-list .faq-body .t-cap a {
+  color: var(--brand-ink);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-list .faq-item.ox-faq-enter {
+    animation: none !important;
+  }
+}
