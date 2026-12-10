@@ -1,3 +1,9 @@
+[v3.0.67] 2026-12-10
+* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* **Verification:** `SHA256SUMS.txt` & `release-manifest.json`
+* Primary site: https://oryvex.top/downloads
+
 [v3.0.59] 2026-12-09
 * **Windows 10/11 (x64):** Setup Installer (`.exe`)
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
@@ -66,11 +72,6 @@
 * Primary site: https://oryvex.top/downloads
 
 [v3.0.13] 2026-12-06
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads
-
-[v2.0.117] 2026-12-05
 * **Windows 10/11 (x64):** Setup Installer (`.exe`)
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
 * Primary site: https://oryvex.top/downloads
