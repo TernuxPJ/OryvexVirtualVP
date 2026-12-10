@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="branding/banner.svg" alt="OryvexVirtualVP Banner" width="100%" />
+<img src="branding/banner.jpg" alt="OryvexVirtualVP Banner" width="100%" />
 
 <br />
 
-<img src="branding/icon.svg" alt="OryvexVirtualVP Icon" width="92" height="92" />
+<img src="branding/oryvexcore-256.png" alt="OryvexVirtualVP Icon" width="92" height="92" />
 
 # OryvexVirtualVP
 
@@ -30,7 +30,7 @@
 
 | Path | Refresh Cadence | Description |
 | :--- | :--- | :--- |
-| `mirror/astral-countries.json` | Every 12 hours | Live **Astral Core** country directory (25+ exit regions with ISO codes & active node counts) |
+| `mirror/astral-countries.json` | Every 12 hours | Live **Astral Core** country directory (45+ exit regions with ISO codes & active node counts) |
 | `mirror/astral-servers.dat` | Every 12 hours | Signed compressed **Astral Core** server list consumed by OryvexVPN |
 | `Releases` | Every build | Official Windows `.exe` installers, Android `.apk` builds & standalone `.sha256` checksum manifests |
 
