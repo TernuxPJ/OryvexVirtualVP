@@ -341,8 +341,8 @@
   'use strict';
 
   const THEME_KEY = 'oryvex-site-theme-v2';
-  const BOOT_CACHE_KEY = 'oryvex-boot-v8';
-  const BOOT_CACHE_TTL_MS = 30 * 60 * 1000;
+  const BOOT_CACHE_KEY = 'oryvex-boot-v10';
+  const BOOT_CACHE_TTL_MS = 5 * 60 * 1000;
   const BYPASS_CACHE_PREFIX = 'oryvex-bypass-v1:';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -522,23 +522,36 @@
   }
 
   async function fetchMirrorRelease() {
-    let data = await fetchMirrorJson([
+    const raw = await fetchMirrorJson([
+      `${GH_RELEASES_API}?per_page=10`,
       `${GH_RELEASES_API}/latest`,
-      `${GH_RELEASES_API}?per_page=1`,
       `${MIRROR_BASES[0]}/latest-release.json`,
       `${MIRROR_BASES[1]}/latest-release.json`,
     ]);
-    if (Array.isArray(data)) data = data[0] || null;
+    let data = null;
+    if (Array.isArray(raw)) {
+      const valid = raw.filter((r) => r && !r.draft && (r.tag_name || r.tag));
+      data =
+        valid.find((r) => Array.isArray(r.assets) && r.assets.some((a) => /\.(exe|msi|apk)$/i.test(a?.name || ''))) ||
+        valid.find((r) => !r.prerelease) ||
+        valid[0] ||
+        null;
+    } else {
+      data = raw;
+    }
     if (!data) return null;
-    if (data.tag && Array.isArray(data.assets)) return data;
     const assets = Array.isArray(data.assets)
-      ? data.assets.map((a) => ({
-          name: a.name || '',
-          size: Number(a.size || 0),
-          url: a.browser_download_url || a.downloadUrl || a.download_url || a.url || '',
-          downloadUrl: a.browser_download_url || a.downloadUrl || a.download_url || a.url || '',
-          browser_download_url: a.browser_download_url || a.downloadUrl || a.download_url || a.url || '',
-        }))
+      ? data.assets.map((a) => {
+          const u = a.browser_download_url || a.downloadUrl || a.download_url || a.url || '';
+          return {
+            name: a.name || '',
+            size: Number(a.size || 0),
+            url: u,
+            downloadUrl: u,
+            download_url: u,
+            browser_download_url: u,
+          };
+        })
       : [];
     return {
       tag: String(data.tag_name || data.tag || ''),
@@ -1298,25 +1311,27 @@
     const rel = boot?.release;
     if (!rel) return;
     const tag = rel.tag ? (rel.tag.startsWith('v') ? rel.tag : `v${rel.tag}`) : '';
-    if (tag) {
-      document.querySelectorAll('[data-live-version]').forEach((el) => { el.textContent = tag; });
-    }
+    const relPageUrl = 'https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest';
+    document.querySelectorAll('[data-live-version]').forEach((el) => {
+      el.textContent = tag || 'Latest';
+    });
     const pubDate = String(rel.publishedAt || rel.published_at || '').slice(0, 10);
     if (pubDate) {
       document.querySelectorAll('[data-live-release-date]').forEach((el) => { el.textContent = ` · ${pubDate}`; });
     }
     const { win, android, checksums } = pickDownloadAssets(rel.assets);
     const os = detectOS();
+    const assetHref = (a) => safeHref(a?.downloadUrl || a?.download_url || a?.browser_download_url || a?.url);
 
     const heroBtn = document.getElementById('ox-hero-dl');
     const heroNote = document.getElementById('ox-hero-os-note');
     if (heroBtn) {
-      if (os === 'windows' && win) {
-        const href = safeHref(win.downloadUrl || win.download_url || win.browser_download_url || win.url);
-        if (href) { heroBtn.href = href; heroBtn.textContent = `Download for Windows ${tag ? `(${tag})` : ''}`.trim(); }
-      } else if (os === 'android' && android) {
-        const href = safeHref(android.downloadUrl || android.download_url || android.browser_download_url || android.url);
-        if (href) { heroBtn.href = href; heroBtn.textContent = `Download for Android ${tag ? `(${tag})` : ''}`.trim(); }
+      if (os === 'windows' && win && assetHref(win)) {
+        heroBtn.href = assetHref(win);
+        heroBtn.textContent = `Download for Windows ${tag ? `(${tag})` : ''}`.trim();
+      } else if (os === 'android' && android && assetHref(android)) {
+        heroBtn.href = assetHref(android);
+        heroBtn.textContent = `Download for Android ${tag ? `(${tag})` : ''}`.trim();
       } else {
         heroBtn.href = '/downloads/';
         heroBtn.textContent = 'Download OryvexVPN';
@@ -1329,26 +1344,33 @@
 
     const winBtn = document.getElementById('ox-dl-win');
     const winMeta = document.getElementById('ox-dl-win-meta');
-    if (winBtn && win) {
-      const href = safeHref(win.downloadUrl || win.download_url || win.browser_download_url || win.url);
-      if (href) { winBtn.href = href; winBtn.textContent = `Download ${win.name}`; }
-      if (winMeta) winMeta.textContent = [tag, fmtBytes(win.size)].filter(Boolean).join(' · ');
+    if (winBtn) {
+      winBtn.href = assetHref(win) || relPageUrl;
+      winBtn.textContent = win ? `Download ${win.name}` : `Download Windows Installer (${tag || 'Latest'})`;
     }
+    if (winMeta) {
+      winMeta.textContent = win
+        ? [tag, fmtBytes(win.size)].filter(Boolean).join(' · ')
+        : [tag, 'Windows x64 installer'].filter(Boolean).join(' · ');
+    }
+
     const andBtn = document.getElementById('ox-dl-android');
     const andMeta = document.getElementById('ox-dl-android-meta');
-    if (andBtn && android) {
-      const href = safeHref(android.downloadUrl || android.download_url || android.browser_download_url || android.url);
-      if (href) { andBtn.href = href; andBtn.textContent = `Download ${android.name}`; }
-      if (andMeta) andMeta.textContent = [tag, fmtBytes(android.size)].filter(Boolean).join(' · ');
+    if (andBtn) {
+      andBtn.href = assetHref(android) || relPageUrl;
+      andBtn.textContent = android ? `Download ${android.name}` : `Download Android APK (${tag || 'Latest'})`;
     }
-    if (winMeta && !win) winMeta.textContent = [tag, 'Windows x64 installer'].filter(Boolean).join(' · ');
-    if (andMeta && !android) andMeta.textContent = [tag, 'Android ARM64 / universal APK'].filter(Boolean).join(' · ');
+    if (andMeta) {
+      andMeta.textContent = android
+        ? [tag, fmtBytes(android.size)].filter(Boolean).join(' · ')
+        : [tag, 'Android ARM64 / universal APK'].filter(Boolean).join(' · ');
+    }
 
     const chkList = document.getElementById('ox-checksum-list');
     if (chkList && checksums.length) {
       chkList.innerHTML = '';
       checksums.forEach((c) => {
-        const href = safeHref(c.downloadUrl || c.download_url || c.browser_download_url || c.url);
+        const href = assetHref(c);
         if (!href) return;
         const a = document.createElement('a');
         a.className = 'btn btn-ghost btn-sm';
@@ -1371,18 +1393,27 @@
 
   async function hydrateBoot() {
     const cachedBoot = readCachedJson(BOOT_CACHE_KEY, BOOT_CACHE_TTL_MS);
-    if (cachedBoot && Array.isArray(cachedBoot?.release?.assets) && cachedBoot.release.assets.length > 0) {
+    if (cachedBoot && cachedBoot?.release?.tag) {
       applyBootPayload(cachedBoot);
+      fetchMirrorRelease()
+        .then((liveRel) => {
+          if (liveRel && liveRel.tag && liveRel.tag !== cachedBoot?.release?.tag) {
+            const updated = { ...cachedBoot, release: liveRel };
+            writeCachedJson(BOOT_CACHE_KEY, updated);
+            applyBootPayload(updated);
+          }
+        })
+        .catch(() => {});
       return;
     }
     try {
-      const res = await fetchJson('/api/boot', { bust: false });
-      const data = await readJsonStrict(res);
-      if (!data?.release?.assets || !data.release.assets.length) {
-        const liveRel = await fetchMirrorRelease().catch(() => null);
-        if (liveRel && Array.isArray(liveRel.assets) && liveRel.assets.length) {
-          data.release = liveRel;
-        }
+      const [bootRes, liveRel] = await Promise.all([
+        fetchJson('/api/boot', { bust: false }).then(readJsonStrict),
+        fetchMirrorRelease().catch(() => null),
+      ]);
+      const data = bootRes || {};
+      if (liveRel && liveRel.tag) {
+        data.release = liveRel;
       }
       writeCachedJson(BOOT_CACHE_KEY, data);
       applyBootPayload(data);
@@ -1501,26 +1532,37 @@
       }
 
       try {
-        const [exitsP, releaseP] = await Promise.all([
+        const [exitsP, astralP, releaseP] = await Promise.all([
           probeUrl(`${MIRROR_BASES[0]}/tor-exits-cities.json`, true),
+          probeUrl(`${MIRROR_BASES[0]}/astral-countries.json`, true),
           probeUrl(`${GH_RELEASES_API}/latest`, true),
         ]);
-        const bypassP = { ok: true, latencyMs: exitsP.latencyMs || 0 };
+        const primaryOk = primaryStatus >= 200 && primaryStatus < 400;
         const relayCount = exitsP.data?.total_relays || exitsP.data?.countries?.length || 0;
+        const astralCountries = Array.isArray(astralP.data?.countries) ? astralP.data.countries.length : 0;
+        const astralServers = astralP.data?.total_servers || 0;
         const relTag = releaseP.data?.tag_name || releaseP.data?.tag || 'Latest';
-        const fallbackList = [
+        const liveList = [
           {
-            name: 'Primary Edge API (oryvex.top)',
-            status: 'degraded',
-            statusLabel: 'Mirror Active',
-            description: 'Primary Cloudflare Worker is temporarily rate-limited or offloaded; traffic is seamlessly served via Mirror CDN.',
-            detail: primaryStatus ? `Primary HTTP ${primaryStatus} · Automatic failover` : 'Automatic mirror failover',
+            name: 'Primary Edge & Static API (oryvex.top)',
+            status: primaryOk ? 'operational' : 'degraded',
+            statusLabel: primaryOk ? 'Operational' : 'Degraded',
+            description: 'Static web frontend, manifests, notices, and changelogs served via GitHub Pages & Cloudflare Edge.',
+            detail: primaryOk ? `HTTP ${primaryStatus} · Edge CDN live` : 'Edge probe failed',
+          },
+          {
+            name: 'Astral Core Directory (jsDelivr Mirror)',
+            status: astralP.ok ? 'operational' : 'degraded',
+            statusLabel: astralP.ok ? 'Operational' : 'Degraded',
+            description: 'Automated 12-hour Astral Core country & server directory mirrored on OryvexVirtualVP.',
+            detail: astralP.ok && astralCountries ? `${astralCountries} countries · ${astralServers} servers` : 'Mirror feed',
+            latencyMs: astralP.ms,
           },
           {
             name: 'Towix Exit Directory (jsDelivr Mirror)',
             status: exitsP.ok ? 'operational' : 'degraded',
             statusLabel: exitsP.ok ? 'Operational' : 'Degraded',
-            description: 'Global Tor/Towix exit node directory served directly from jsDelivr CDN.',
+            description: 'Global Towix exit node directory served directly from jsDelivr CDN.',
             detail: exitsP.ok && relayCount ? `${relayCount} relays synced` : 'Mirror feed',
             latencyMs: exitsP.ms,
           },
@@ -1532,20 +1574,12 @@
             detail: releaseP.ok ? `Release ${relTag}` : 'GitHub Releases API',
             latencyMs: releaseP.ms,
           },
-          {
-            name: 'Bypass & Changelog Mirror (jsDelivr)',
-            status: bypassP.ok ? 'operational' : 'degraded',
-            statusLabel: bypassP.ok ? 'Operational' : 'Degraded',
-            description: 'Route bypass lists and changelog feeds mirrored on OryvexVirtualVP.',
-            detail: bypassP.ok ? 'CDN edge cache live' : 'Mirror check failed',
-            latencyMs: bypassP.ms,
-          },
         ];
-        const mirrorsOk = exitsP.ok && releaseP.ok && bypassP.ok;
+        const allOk = primaryOk && exitsP.ok && astralP.ok && releaseP.ok;
         renderStatusCards(
-          fallbackList,
-          mirrorsOk ? 'Mirror Fallback Operational' : 'Partial Mirror Degradation',
-          mirrorsOk ? 'pill pill-ok' : 'pill pill-warn'
+          liveList,
+          allOk ? 'All monitored systems operational' : 'Some mirror feeds are syncing',
+          allOk ? 'pill pill-ok' : 'pill pill-warn'
         );
       } catch (err) {
         console.error('[status:mirror]', err);
@@ -1662,7 +1696,7 @@
     const toggleBtn = document.getElementById('ox-demo-toggle');
     const states = [
       { id: 'connected', title: 'Connected · MASQUE HTTP/3', sub: 'Encrypted tunnel active (interactive preview)' },
-      { id: 'disconnected', title: 'Ready · Auto Engine', sub: 'Tap to race 9 adaptive routes (preview)' },
+      { id: 'disconnected', title: 'Ready · Auto Engine', sub: 'Tap to race 11 adaptive routes (preview)' },
       { id: 'connecting', title: 'Probing fastest route…', sub: 'Racing WireGuard, MASQUE, Gool (preview)' },
     ];
     let idx = 0;
