@@ -1,3 +1,27 @@
+[v3.0.92] 2026-12-10
+* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
+* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
+- Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape).
+- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
++ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
+- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup="false"`).
+* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* **Verification:** `SHA256SUMS.txt` & `release-manifest.json`
+* Primary site: https://oryvex.top/downloads
+
+[v3.0.90] 2026-12-10
+* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
+* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
+- Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape).
+- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
++ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
+- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup="false"`).
+* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* **Verification:** `SHA256SUMS.txt` & `release-manifest.json`
+* Primary site: https://oryvex.top/downloads
+
 [v3.0.86] 2026-12-10
 * **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
 * **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
@@ -97,16 +121,6 @@
 * Primary site: https://oryvex.top/downloads
 
 [v3.0.43] 2026-12-07
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads
-
-[v3.0.39] 2026-12-07
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads
-
-[v3.0.37] 2026-12-06
 * **Windows 10/11 (x64):** Setup Installer (`.exe`)
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
 * Primary site: https://oryvex.top/downloads
