@@ -402,14 +402,24 @@
       }
     }
 
-    setTimeout(checkSiteUpdate, 800);
+    checkSiteUpdate();
+    window.addEventListener('pageshow', (ev) => {
+      if (ev.persisted) window.location.reload();
+      else checkSiteUpdate();
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') checkSiteUpdate();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href*="myip.oryvex.top"]').forEach((a) => {
+        a.setAttribute('href', '/myip/');
+        a.removeAttribute('rel');
+      });
     });
   })();
 
 
-  const BOOT_CACHE_TTL_MS = 5 * 60 * 1000;
+  const BOOT_CACHE_TTL_MS = 0;
   const BYPASS_CACHE_PREFIX = 'oryvex-bypass-v1:';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 

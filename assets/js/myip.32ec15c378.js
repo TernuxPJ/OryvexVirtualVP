@@ -208,6 +208,7 @@
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 5500) : null;
     return fetch(url, {
       method: 'GET',
+      cache: 'no-store',
       headers: { 'Accept': 'application/json' },
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
@@ -262,6 +263,7 @@
     var name = reversePtrName(ip);
     if (!name) return Promise.resolve(null);
     return fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(name) + '&type=PTR', {
+      cache: 'no-store',
       headers: { 'Accept': 'application/dns-json' }
     }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
