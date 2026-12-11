@@ -341,7 +341,7 @@
   'use strict';
 
   const THEME_KEY = 'oryvex-site-theme-v2';
-  const BOOT_CACHE_KEY = 'oryvex-boot-v10';
+  const BOOT_CACHE_KEY = 'oryvex-boot-v11';
   const BOOT_CACHE_TTL_MS = 5 * 60 * 1000;
   const BYPASS_CACHE_PREFIX = 'oryvex-bypass-v1:';
   const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1531,30 +1531,74 @@
         console.debug('[status:primary]', err);
       }
 
+      const probeFirst = async (urls, expectJson = false) => {
+        let last = { ok: false, ms: 0, status: 0 };
+        for (const u of urls) {
+          const r = await probeUrl(u, expectJson);
+          if (r.ok) return r;
+          last = r;
+        }
+        return last;
+      };
+
+      const semverKey = (tag) => {
+        const m = String(tag || '').match(/(\d+)\.(\d+)\.(\d+)/);
+        return m ? (+m[1] * 1e6 + +m[2] * 1e3 + +m[3]) : 0;
+      };
+
+      const probeLatestRelease = async () => {
+        const endpoints = [
+          'https://api.github.com/repos/TernuxPJ/OryvexVPN/releases?per_page=1',
+          `${GH_RELEASES_API}?per_page=1`,
+          `${GH_RELEASES_API}/latest`,
+        ];
+        const results = await Promise.all(endpoints.map((u) => probeUrl(u, true)));
+        let best = null;
+        for (const r of results) {
+          if (!r.ok) continue;
+          const item = Array.isArray(r.data) ? r.data[0] : r.data;
+          const tag = item?.tag_name || item?.tag || '';
+          if (!best || semverKey(tag) > semverKey(best.tag)) {
+            best = { ok: true, ms: r.ms, tag: tag || 'Latest' };
+          }
+        }
+        return best || { ok: false, ms: results[0]?.ms || 0, tag: '' };
+      };
+
       try {
-        const [exitsP, astralP, releaseP] = await Promise.all([
-          probeUrl(`${MIRROR_BASES[0]}/tor-exits-cities.json`, true),
-          probeUrl(`${MIRROR_BASES[0]}/astral-countries.json`, true),
-          probeUrl(`${GH_RELEASES_API}/latest`, true),
+        const [exitsP, astralP, releaseP, homeP] = await Promise.all([
+          probeFirst([
+            `${MIRROR_BASES[0]}/tor-exits-cities.json`,
+            `${MIRROR_BASES[1]}/tor-exits-cities.json`,
+            'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVPN@main/mirror/tor-exits-cities.json',
+          ], true),
+          probeFirst([
+            `${MIRROR_BASES[0]}/astral-countries.json`,
+            `${MIRROR_BASES[1]}/astral-countries.json`,
+            'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVPN@main/mirror/astral-countries.json',
+            'https://raw.githubusercontent.com/TernuxPJ/OryvexVPN/main/mirror/astral-countries.json',
+          ], true),
+          probeLatestRelease(),
+          primaryStatus >= 200 && primaryStatus < 400 ? Promise.resolve({ ok: true, ms: 0 }) : probeUrl('/api/status', true),
         ]);
-        const primaryOk = primaryStatus >= 200 && primaryStatus < 400;
+        const primaryOk = (primaryStatus >= 200 && primaryStatus < 400) || homeP.ok;
         const relayCount = exitsP.data?.total_relays || exitsP.data?.countries?.length || 0;
         const astralCountries = Array.isArray(astralP.data?.countries) ? astralP.data.countries.length : 0;
         const astralServers = astralP.data?.total_servers || 0;
-        const relTag = releaseP.data?.tag_name || releaseP.data?.tag || 'Latest';
+        const relTag = releaseP.tag || 'Latest';
         const liveList = [
           {
             name: 'Primary Edge & Static API (oryvex.top)',
             status: primaryOk ? 'operational' : 'degraded',
             statusLabel: primaryOk ? 'Operational' : 'Degraded',
             description: 'Static web frontend, manifests, notices, and changelogs served via GitHub Pages & Cloudflare Edge.',
-            detail: primaryOk ? `HTTP ${primaryStatus} · Edge CDN live` : 'Edge probe failed',
+            detail: primaryOk ? `HTTP ${primaryStatus || 200} · Edge CDN live` : 'Edge probe failed',
           },
           {
             name: 'Astral Core Directory (jsDelivr Mirror)',
             status: astralP.ok ? 'operational' : 'degraded',
             statusLabel: astralP.ok ? 'Operational' : 'Degraded',
-            description: 'Automated 12-hour Astral Core country & server directory mirrored on OryvexVirtualVP.',
+            description: 'Automated 12-hour Astral Core country & server directory mirrored across jsDelivr & GitHub CDN.',
             detail: astralP.ok && astralCountries ? `${astralCountries} countries · ${astralServers} servers` : 'Mirror feed',
             latencyMs: astralP.ms,
           },
@@ -1562,7 +1606,7 @@
             name: 'Towix Exit Directory (jsDelivr Mirror)',
             status: exitsP.ok ? 'operational' : 'degraded',
             statusLabel: exitsP.ok ? 'Operational' : 'Degraded',
-            description: 'Global Towix exit node directory served directly from jsDelivr CDN.',
+            description: 'Global Towix exit node directory served directly from jsDelivr CDN with GitHub fallback.',
             detail: exitsP.ok && relayCount ? `${relayCount} relays synced` : 'Mirror feed',
             latencyMs: exitsP.ms,
           },
