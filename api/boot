@@ -364,24 +364,6 @@
           "text": "Primary site: https://oryvex.top/downloads"
         }
       ]
-    },
-    {
-      "version": "2.0.100",
-      "date": "2026-12-05",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
     }
   ],
   "release": {
