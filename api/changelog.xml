@@ -5,162 +5,9 @@
     <link>https://oryvex.top/changelog/</link>
     <description>Release history for OryvexVPN</description>
     <item>
-      <title>OryvexVPN v3.0.97</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.97</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.94</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.94</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.92</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.92</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.90</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.90</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.86</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.86</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.83</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.83</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.82</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.82</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.81</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.81</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.73</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.73</guid>
-      <description>* **Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync.
-* **Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists).
-- Fixed Windows installer &amp; in-app updater closing immediately on launch (interactive wizard + Job Object escape).
-- Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback).
-+ Added **Before Connect: Test Real Connection (ON / OFF)** toggle.
-- Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=&quot;false&quot;`).
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
       <title>OryvexVPN v3.0.67</title>
       <link>https://oryvex.top/changelog/</link>
       <guid isPermaLink="false">oryvex-v3.0.67</guid>
-      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.59</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.59</guid>
-      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v3.0.58</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v3.0.58</guid>
       <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
 * **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
@@ -186,6 +33,126 @@
       <title>OryvexVPN v3.0.50</title>
       <link>https://oryvex.top/changelog/</link>
       <guid isPermaLink="false">oryvex-v3.0.50</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.44</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.44</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.43</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.43</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.39</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.39</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.37</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.37</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.36</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.36</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.32</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.32</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.26</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.26</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.23</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.23</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v3.0.13</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v3.0.13</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v2.0.117</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v2.0.117</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v2.0.116</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v2.0.116</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v2.0.113</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v2.0.113</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v2.0.108</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v2.0.108</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v2.0.101</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v2.0.101</guid>
+      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
+      <title>OryvexVPN v2.0.100</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v2.0.100</guid>
       <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
 * Primary site: https://oryvex.top/downloads</description>

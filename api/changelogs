@@ -3,466 +3,8 @@
   "source": "github-pages",
   "entries": [
     {
-      "version": "3.0.97",
-      "date": "2026-12-11",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.94",
-      "date": "2026-12-11",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.92",
-      "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.90",
-      "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.86",
-      "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.83",
-      "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.82",
-      "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.81",
-      "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.73",
-      "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
-        },
-        {
-          "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
       "version": "3.0.67",
       "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.59",
-      "date": "2026-12-09",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
-        }
-      ]
-    },
-    {
-      "version": "3.0.58",
-      "date": "2026-12-09",
       "items": [
         {
           "prefix": "*",
@@ -521,6 +63,276 @@
     {
       "version": "3.0.50",
       "date": "2026-12-08",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.44",
+      "date": "2026-12-08",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.43",
+      "date": "2026-12-07",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.39",
+      "date": "2026-12-07",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.37",
+      "date": "2026-12-06",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.36",
+      "date": "2026-12-06",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.32",
+      "date": "2026-12-06",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.26",
+      "date": "2026-12-06",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.23",
+      "date": "2026-12-06",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.13",
+      "date": "2026-12-06",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "2.0.117",
+      "date": "2026-12-05",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "2.0.116",
+      "date": "2026-12-05",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "2.0.113",
+      "date": "2026-12-05",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "2.0.108",
+      "date": "2026-12-05",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "2.0.101",
+      "date": "2026-12-05",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "2.0.100",
+      "date": "2026-12-05",
       "items": [
         {
           "prefix": "*",
