@@ -3,180 +3,80 @@
   "service": "WhatIsMyIPAddress",
   "domain": "https://oryvex.top",
   "myip_domain": "https://myip.oryvex.top",
-  "hosting": "GitHub Pages (Zero Worker, Zero Server Logging)",
-  "creator": {
-    "name": "Muvixo",
-    "account": "@TernuxPJ",
-    "license": "MIT"
-  },
-  "routes": [
-    {
-      "route": "/myip/",
-      "type": "Dashboard",
-      "description": "Full interactive My IP, RDAP, DoH, JSON API, WebRTC & Latency suite"
-    },
-    {
-      "route": "/myip/api/",
-      "type": "Interactive JSON",
-      "description": "Live normalized JSON viewer for visitor IP (dual-stack, GeoIP, ASN, RDAP, Risk)"
-    },
-    {
-      "route": "/myip/api/?format=raw",
-      "type": "Raw Browser JSON",
-      "description": "Full-screen raw JSON output with zero UI chrome"
-    },
-    {
-      "route": "/myip/api/?ip=1.1.1.1",
-      "type": "Parameterized",
-      "description": "Normalized JSON report for any arbitrary IPv4 or IPv6 address"
-    },
-    {
-      "route": "/myip/api/providers.json",
-      "type": "Static JSON (cURL-ready)",
-      "description": "Machine-readable JSON catalog of all zero-key HTTPS CORS providers"
-    }
-  ],
+  "hosting": "GitHub Pages (zero Cloudflare Worker)",
+  "flags_base_url": "https://oryvex.top/assets/flags/",
   "providers": [
     {
       "id": "seeip",
       "name": "SeeIP GeoIP",
+      "host": "api.seeip.org",
+      "path": "/geoip",
       "url": "https://api.seeip.org/geoip",
-      "lookup_template": "https://api.seeip.org/geoip/{ip}",
       "cors": true,
-      "auth": "none",
-      "features": [
-        "ipv4",
-        "ipv6",
-        "geoip",
-        "asn"
-      ]
+      "key_required": false
     },
     {
       "id": "ipquery",
-      "name": "IPQuery (Geo & Risk)",
+      "name": "IPQuery",
+      "host": "api.ipquery.io",
+      "path": "/?format=json",
       "url": "https://api.ipquery.io/?format=json",
-      "lookup_template": "https://api.ipquery.io/{ip}?format=json",
       "cors": true,
-      "auth": "none",
-      "features": [
-        "geoip",
-        "asn",
-        "risk",
-        "vpn_detect"
-      ]
+      "key_required": false
     },
     {
-      "id": "ipwho",
+      "id": "ipwhois",
       "name": "ipwho.is",
+      "host": "ipwho.is",
+      "path": "/",
       "url": "https://ipwho.is/",
-      "lookup_template": "https://ipwho.is/{ip}",
       "cors": true,
-      "auth": "none",
-      "features": [
-        "geoip",
-        "asn",
-        "timezone"
-      ]
+      "key_required": false
     },
     {
       "id": "freeipapi",
       "name": "FreeIPAPI",
+      "host": "freeipapi.com",
+      "path": "/api/json",
       "url": "https://freeipapi.com/api/json",
-      "lookup_template": "https://freeipapi.com/api/json/{ip}",
       "cors": true,
-      "auth": "none",
-      "features": [
-        "geoip",
-        "proxy_detect"
-      ]
+      "key_required": false
     },
     {
       "id": "geojs",
       "name": "GeoJS",
+      "host": "get.geojs.io",
+      "path": "/v1/ip/geo.json",
       "url": "https://get.geojs.io/v1/ip/geo.json",
-      "lookup_template": "https://get.geojs.io/v1/ip/geo/{ip}.json",
       "cors": true,
-      "auth": "none",
-      "features": [
-        "geoip",
-        "asn"
-      ]
+      "key_required": false
     },
     {
       "id": "ipsb",
       "name": "IP.SB",
+      "host": "api.ip.sb",
+      "path": "/geoip",
       "url": "https://api.ip.sb/geoip",
       "cors": true,
-      "auth": "none",
-      "features": [
-        "geoip",
-        "asn"
-      ]
+      "key_required": false
     },
     {
-      "id": "countryis",
-      "name": "Country.is",
-      "url": "https://api.country.is/",
-      "cors": true,
-      "auth": "none",
-      "features": [
-        "country"
-      ]
-    },
-    {
-      "id": "ipify_v4",
+      "id": "ipify4",
       "name": "ipify IPv4",
-      "url": "https://api4.ipify.org?format=json",
+      "host": "api.ipify.org",
+      "path": "/?format=json",
+      "url": "https://api.ipify.org?format=json",
       "cors": true,
-      "auth": "none",
-      "features": [
-        "ipv4"
-      ]
+      "key_required": false
     },
     {
-      "id": "ipify_v6",
+      "id": "ipify6",
       "name": "ipify IPv6",
+      "host": "api6.ipify.org",
+      "path": "/?format=json",
       "url": "https://api6.ipify.org?format=json",
       "cors": true,
-      "auth": "none",
-      "features": [
-        "ipv6"
-      ]
-    },
-    {
-      "id": "rdap",
-      "name": "RDAP Bootstrap",
-      "url": "https://rdap.org/ip/{ip}",
-      "cors": true,
-      "auth": "none",
-      "features": [
-        "rdap",
-        "cidr",
-        "registry"
-      ]
-    },
-    {
-      "id": "cf_doh",
-      "name": "Cloudflare DoH",
-      "url": "https://cloudflare-dns.com/dns-query",
-      "cors": true,
-      "auth": "none",
-      "features": [
-        "doh",
-        "ptr",
-        "dns"
-      ]
-    },
-    {
-      "id": "google_doh",
-      "name": "Google DoH",
-      "url": "https://dns.google/resolve",
-      "cors": true,
-      "auth": "none",
-      "features": [
-        "doh",
-        "dns"
-      ]
+      "key_required": false
     }
   ]
 }
