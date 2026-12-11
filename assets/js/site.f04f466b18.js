@@ -899,6 +899,66 @@
     });
   }
 
+  function appendFormattedInline(parent, rawText) {
+    const text = String(rawText ?? '');
+    if (!text) return;
+    const tokenRe = /\*\*(.+?)\*\*|__(.+?)__|`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>\[\]()]+)|~~(.+?)~~|\*([^*\s][^*]*?)\*|(?<![A-Za-z0-9_])_([^_\s][^_]*?)_(?![A-Za-z0-9_])/g;
+    let cursor = 0;
+    let match;
+    while ((match = tokenRe.exec(text)) !== null) {
+      if (match.index > cursor) {
+        parent.appendChild(document.createTextNode(text.slice(cursor, match.index)));
+      }
+      if (match[1] !== undefined || match[2] !== undefined) {
+        const strong = document.createElement('strong');
+        appendFormattedInline(strong, match[1] ?? match[2]);
+        parent.appendChild(strong);
+      } else if (match[3] !== undefined) {
+        const code = document.createElement('code');
+        code.className = 'ox-inline-code';
+        code.textContent = match[3];
+        parent.appendChild(code);
+      } else if (match[4] !== undefined && match[5] !== undefined) {
+        const a = document.createElement('a');
+        a.href = match[5];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'ox-inline-link';
+        a.textContent = match[4];
+        parent.appendChild(a);
+      } else if (match[6] !== undefined) {
+        let rawUrl = match[6];
+        let trailing = '';
+        while (rawUrl.length > 0 && /[.,;:!?]/.test(rawUrl[rawUrl.length - 1])) {
+          trailing = rawUrl[rawUrl.length - 1] + trailing;
+          rawUrl = rawUrl.slice(0, -1);
+        }
+        if (rawUrl) {
+          const a = document.createElement('a');
+          a.href = rawUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'ox-inline-link';
+          a.textContent = rawUrl;
+          parent.appendChild(a);
+        }
+        if (trailing) parent.appendChild(document.createTextNode(trailing));
+      } else if (match[7] !== undefined) {
+        const del = document.createElement('del');
+        appendFormattedInline(del, match[7]);
+        parent.appendChild(del);
+      } else if (match[8] !== undefined || match[9] !== undefined) {
+        const em = document.createElement('em');
+        appendFormattedInline(em, match[8] ?? match[9]);
+        parent.appendChild(em);
+      }
+      cursor = tokenRe.lastIndex;
+    }
+    if (cursor < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(cursor)));
+    }
+  }
+
   function renderChangelogEntries(timeline, list) {
     if (!timeline) return;
     timeline.innerHTML = '';
@@ -922,7 +982,8 @@
       const a = document.createElement('a');
       a.href = `#${anchor}`;
       a.textContent = ver;
-      h2.append(a, document.createTextNode(` — ${entry.title || 'Release'}`));
+      h2.append(a, document.createTextNode(' — '));
+      appendFormattedInline(h2, entry.title || 'Release');
       const meta = document.createElement('div');
       if (idx === 0) {
         const lat = document.createElement('span');
@@ -949,7 +1010,8 @@
         b.className = cls;
         b.textContent = lbl;
         const tx = document.createElement('span');
-        tx.textContent = String(it.text || '');
+        tx.className = 'cl-item-text';
+        appendFormattedInline(tx, String(it.text || ''));
         li.append(b, tx);
         ul.appendChild(li);
       });
