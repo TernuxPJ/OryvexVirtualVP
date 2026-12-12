@@ -74,43 +74,59 @@
       "items": [
         {
           "prefix": "*",
-          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
+          "text": "Cumulative stability, connectivity hardening, relay infrastructure, and UI/UX release for Windows (x64) and Android (ARM64 / ARMv7)."
         },
         {
           "prefix": "*",
-          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
+          "text": "Replaced the legacy connect orb with a **Machined Obsidian Squircle Core** button featuring an anodized dark metallic chassis, precision chamfer hairline, clipped diagonal glass sheen, and spring-physics press feedback."
         },
         {
-          "prefix": "-",
-          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
+          "prefix": "*",
+          "text": "**3-State Orbital Rim & Animated Oryvex Emblem**:"
         },
         {
-          "prefix": "-",
-          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
+          "prefix": "*",
+          "text": "**Disconnected**: Recessed unlit metallic rim groove with the open Oryvex ring and floating dot."
+        },
+        {
+          "prefix": "*",
+          "text": "**Connecting / Reconnecting**: Sweeping electric-blue comet around the squircle inner rim while the emblem rotates, pulls the dot inward, and displays the live rolling percentage badge."
+        },
+        {
+          "prefix": "*",
+          "text": "**Connected**: Full continuous illuminated royal-blue inner rim with specular filament, subtle breathing core glow, one-shot expanding squircle lock-in ripple, and the sealed ring with the dot locked dead-center."
         },
         {
           "prefix": "+",
-          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
-        },
-        {
-          "prefix": "-",
-          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
+          "text": "Added a `· TCP-only` indicator for **Fox** and **Towix** routes on the home screen."
         },
         {
           "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+          "text": "**Universal Tunnel Stall Watchdog**: Active stall monitoring now protects **all** protocols, triggering up to 3 automatic reconnects after 3 consecutive ping failures, with Auto failover and Xray Auto re-selection."
         },
         {
           "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+          "text": "**Per-Network Failure Memory**: Added 30-minute per-network route demotion (`network_memory.dart`) so Auto mode avoids recently failed protocols on the current Wi-Fi/cellular network and clears stale route hints after 2 failures."
         },
         {
           "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
+          "text": "**Active Network-Change Recovery**: Automatically detects Wi-Fi/subnet switches on Desktop (12s check) and Android (`watchCoreNetwork` attached to core and Astral carrier processes) to verify and recover tunnels immediately."
         },
         {
           "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
+          "text": "**Astral Core Reliability**:"
+        },
+        {
+          "prefix": "*",
+          "text": "Isolated per-run BoltDB storage (`store-run-$run` / `db-<pid>-<attempt>`) to eliminate database lock conflicts on rapid reconnects."
+        },
+        {
+          "prefix": "*",
+          "text": "Fast 2-second carrier rotation on mid-session carrier drops."
+        },
+        {
+          "prefix": "*",
+          "text": "**Android & Desktop Engine Fixes**: Hardened `OryvexVpnService.kt`, Rust `bridges.rs`, `android_backend.dart`, `desktop_backend.dart`, `xray_engine.dart`, and `controller.dart`."
         }
       ]
     },
