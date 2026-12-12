@@ -125,29 +125,5 @@
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
 * Primary site: https://oryvex.top/downloads</description>
     </item>
-    <item>
-      <title>OryvexVPN v2.0.113</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v2.0.113</guid>
-      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v2.0.108</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v2.0.108</guid>
-      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
-    <item>
-      <title>OryvexVPN v2.0.101</title>
-      <link>https://oryvex.top/changelog/</link>
-      <guid isPermaLink="false">oryvex-v2.0.101</guid>
-      <description>* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads</description>
-    </item>
   </channel>
 </rss>
