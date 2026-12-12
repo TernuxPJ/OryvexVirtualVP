@@ -3,64 +3,6 @@
   "source": "github-pages",
   "entries": [
     {
-      "version": "4.0.9",
-      "date": "2026-12-12",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Astral Core**: Multi-carrier tunnel engine (`Auto`, `MASQUE`, `WireGuard`, `Gool`, `MIM`) with country selection, reliable startup readiness verification, and automatic carrier rotation."
-        },
-        {
-          "prefix": "*",
-          "text": "**Xray Core**: Built-in support for `VLESS`, `VMess`, `Trojan`, `Shadowsocks`, and subscription links with unified routing and `.ir` whitelisting."
-        },
-        {
-          "prefix": "*",
-          "text": "**Towix Core**: Multi-hop onion routing across **53+ exit countries** and **192 cities** with automatic fastest-exit selection and pre-seeded bootstrap cache."
-        },
-        {
-          "prefix": "*",
-          "text": "**Dynamic Network Configuration (`mirror/network-config.json`)**: WireGuard & MASQUE IP ranges, gateways, ports, SNIs, WARP API front addresses, DoH/ODoH servers, Anti-Sanction DNS presets, Veylo filter lists, Auto/Astral routing order, and connectivity probes are now fetched from the mirror first, with automatic disk caching and full compiled-in built-in fallback when offline or blocked."
-        },
-        {
-          "prefix": "*",
-          "text": "**Self-Healing Sync**: If the mirror is unreachable before connecting, OryvexVPN connects using built-in endpoints and automatically refreshes the mirror configuration through the active VPN tunnel."
-        },
-        {
-          "prefix": "*",
-          "text": "**Mirror Test Tool**: New **Mirror Test** button in the Quick Tools bar (alongside *Network Doctor* and *Share on LAN*) to probe every mirror endpoint and `myip.oryvex.top` live with latency, active source status (*Mirror / Cache / Built-in*), and one-click manual sync."
-        },
-        {
-          "prefix": "*",
-          "text": "**Auto & Manual WARP Identity Reset**: Automatically recovers from stale WARP identities and adds a one-click **Regenerate** control under *Settings → Tunnel Engines*."
-        },
-        {
-          "prefix": "*",
-          "text": "**Instant Connect Feedback**: Eliminated button click lag and duplicate triggers during Auto/Astral startup; improved live connection step labels and extended Astral/Towix startup timeouts."
-        },
-        {
-          "prefix": "*",
-          "text": "**Unified Dark Toast System**: Replaced remaining native snackbars with the dark Ink Obsidian `OxToast` notification style across all screens."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows Tray Stability**: Bundled Inter & JetBrains Mono fonts for the native Windows tray popup and moved tray menu handling off the UI thread."
-        },
-        {
-          "prefix": "*",
-          "text": "**Website & Diagnostics**: Updated [[oryvex.top](https://oryvex.top/)](https://oryvex.top) for all 11 engines, published full FAQ entries, and routed IP checks through `myip.oryvex.top`."
-        },
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64)**: Native installer & portable package with WinTUN, Rust core, and C11 DPI Bypass v2."
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+**: ARM64, ARMv7, and Universal APKs with per-app split tunneling and mirror-backed core configuration."
-        }
-      ]
-    },
-    {
       "version": "3.0.67",
       "date": "2026-12-10",
       "items": [
