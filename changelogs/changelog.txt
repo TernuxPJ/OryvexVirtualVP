@@ -1,3 +1,12 @@
+[v4.1.27] 2026-12-13
+* **Connection & Routing Stability:** Improved tunnel reliability, faster server switching, and general stability fixes across Windows x64 and Android builds.
+* **11 Routing Engines & Astral Core:** Includes all 11 built-in adaptive routing engines with 45+ exit countries and automated 12-hour server directory sync.
+* **Version & Update Synchronization:** Updated version metadata across all installers, APKs, in-app update checks, and the public release mirror.
+* **Windows x64:** Installer (`OryvexVPN-Setup-4.1.27-x64.exe`) & Portable (`OryvexVPN-windows-x64.zip`)
+* **Android:** ARM64 (`arm64-v8a`), ARMv7 (`armeabi-v7a`), and Universal APK
+* **SHA-256 Verification:** Checksum manifest included alongside every binary
+* *Official Website:** https://oryvex.top/downloads/
+
 [v4.1.26] 2026-12-13
 * **Stable Latest Release Channel:** Fixed automated release publishing so builds publish directly to the **Stable Latest** channel instead of Pre-release.
 * **Full Version & Tag Synchronization:** Synchronized version metadata across Windows x64, Android APK, in-app update checks, and the public release mirror so update detection always matches the published tag.
@@ -88,11 +97,6 @@
 * Primary site: https://oryvex.top/downloads
 
 [v3.0.43] 2026-12-07
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads
-
-[v3.0.39] 2026-12-07
 * **Windows 10/11 (x64):** Setup Installer (`.exe`)
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
 * Primary site: https://oryvex.top/downloads
