@@ -95,8 +95,3 @@
 * **Windows 10/11 (x64):** Setup Installer (`.exe`)
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
 * Primary site: https://oryvex.top/downloads
-
-[v3.0.43] 2026-12-07
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads
