@@ -5,10 +5,10 @@
     "icon": "auto.svg",
     "category": "Adaptive",
     "tagline": "Smart multi-engine race and automatic failover",
-    "description": "Probes WireGuard, MASQUE, MASQUE², and Gool in parallel and locks onto the fastest reachable route for your current network.",
+    "description": "Probes WireGuard, MASQUE, MASQUE\u00b2, and Gool in parallel and locks onto the fastest reachable route for your current network.",
     "speedRating": "Very High",
     "stealthRating": "High",
-    "hop": "Adaptive",
+    "hop": "Smart Failover",
     "topology": [
       "Device",
       "Parallel Probe",
@@ -36,7 +36,7 @@
     "faqs": [
       {
         "q": "Which engines does Auto race?",
-        "a": "Auto probes WireGuard, MASQUE, MASQUE², and Gool and connects using the first healthy tunnel."
+        "a": "Auto probes WireGuard, MASQUE, MASQUE\u00b2, and Gool and connects using the first healthy tunnel."
       }
     ]
   },
@@ -122,7 +122,7 @@
   },
   {
     "id": "masque2",
-    "name": "MASQUE²",
+    "name": "MASQUE\u00b2",
     "icon": "mim.svg",
     "category": "Stealth",
     "tagline": "Nested double-hop MASQUE-in-MASQUE HTTP/3 tunnel",
@@ -154,7 +154,7 @@
     ],
     "faqs": [
       {
-        "q": "Does MASQUE² add latency?",
+        "q": "Does MASQUE\u00b2 add latency?",
         "a": "Slightly, because packets traverse two hops instead of one, in exchange for stronger resilience against edge throttling."
       }
     ]
@@ -212,7 +212,7 @@
       "Device",
       "Local C11 Desync",
       "Encrypted DoH",
-      "Direct Destination"
+      "Direct Target"
     ],
     "bestFor": [
       "Maximum speed when you only need SNI/DPI unblocking without changing your IP",
@@ -236,6 +236,51 @@
       {
         "q": "Does DPI Bypass v2 hide my IP address?",
         "a": "No. DPI Bypass v2 circumvents local ISP inspection directly from your device without routing through a remote exit IP."
+      }
+    ]
+  },
+  {
+    "id": "veylo",
+    "name": "Veylo",
+    "icon": "veylo.svg",
+    "category": "Local Shield",
+    "tagline": "Serverless local shield with Per-App Firewall, Live Monitor, Encrypted DNS & Blocklists",
+    "description": "Runs 100% locally with zero remote VPN server. Combines an Android Per-App Firewall, real-time Live Network Monitor with 1-click domain blocking, Encrypted DNS (DoH, DoT, ODoH, DNSCrypt), curated Pi-hole style offline blocklists, and local DPI packet desync.",
+    "speedRating": "Very High",
+    "stealthRating": "High",
+    "hop": "Zero-Server Local",
+    "topology": [
+      "Device & Firewall",
+      "Encrypted DNS",
+      "Blocklists & DPI",
+      "Direct Target"
+    ],
+    "bestFor": [
+      "Zero-server privacy: ad/tracker/malware blocking and encrypted DNS at full ISP speed",
+      "Per-app firewall rules and live real-time connection monitoring with 1-click blocking"
+    ],
+    "notIdealFor": [
+      "Hiding your IP address or bypassing IP-based geo-blocks (use WireGuard, MASQUE, Towix, or Xray instead)"
+    ],
+    "appSettings": [
+      "Per-App Firewall (Block / Bypass / Metered / Background / Screen-Off)",
+      "Live Network Monitor with 1-click Block & Allow",
+      "Encrypted DNS selector: DoH, DoT, ODoH, DNSCrypt",
+      "Curated offline blocklists (OISD, HaGeZi, Malware, Telemetry, Social)"
+    ],
+    "related": [
+      "bypass",
+      "auto",
+      "wireguard"
+    ],
+    "faqs": [
+      {
+        "q": "Does Veylo need a VPN server or account?",
+        "a": "No. Veylo is completely serverless and runs locally on your device without any VPS, subscription, or remote proxy."
+      },
+      {
+        "q": "Which encrypted DNS protocols does Veylo support?",
+        "a": "Veylo supports DNS-over-HTTPS (DoH), DNS-over-TLS (DoT), Oblivious DoH (ODoH) with custom relay support, and DNSCrypt."
       }
     ]
   },
@@ -331,7 +376,7 @@
     "hop": "VLESS / Reality",
     "topology": [
       "Device",
-      "TLS Fragment / Reality",
+      "TLS / Reality",
       "Your Xray Server",
       "Internet"
     ],
@@ -356,6 +401,86 @@
       {
         "q": "Does OryvexVPN provide built-in Xray servers?",
         "a": "Xray mode is designed for your own VLESS, VMess, Trojan, or Reality links. For built-in zero-config access, use Auto, MASQUE, Gool, or Towix."
+      }
+    ]
+  },
+  {
+    "id": "astral",
+    "name": "Astral",
+    "icon": "astral.svg",
+    "category": "Multi-Carrier",
+    "tagline": "Gool \u00b7 MIM \u00b7 WireGuard \u00b7 MASQUE + Astral Core 25+ exit countries",
+    "description": "Pair your choice of MASQUE, WireGuard, Gool, or MIM carrier with Astral Core country routing, live mirror server sync, custom MASQUE SNI, TLS ClientHello fragmentation, and CDN fronting.",
+    "speedRating": "High",
+    "stealthRating": "Very High",
+    "hop": "Carrier + Astral Core",
+    "topology": [
+      "Device",
+      "Carrier (MASQUE / WG / Gool / MIM)",
+      "Astral Core",
+      "Exit Country"
+    ],
+    "bestFor": [
+      "Choosing a specific exit country across 25+ regions with flags",
+      "Strict DPI networks needing TLS fragmentation, custom SNI, and CDN fronting"
+    ],
+    "notIdealFor": [
+      "Ultra-low-latency local gaming (use WireGuard or Bypass)"
+    ],
+    "appSettings": [
+      "Carrier switcher (MASQUE / WireGuard / Gool / MIM)",
+      "Astral Core 25+ country picker with live mirror sync",
+      "MASQUE SNI, TLS fragment, scan, obfuscation & CDN sets"
+    ],
+    "related": [
+      "masque",
+      "gool",
+      "towix"
+    ],
+    "faqs": [
+      {
+        "q": "How does Astral Core keep its country list updated?",
+        "a": "OryvexVPN automatically syncs the signed Astral Core server directory from the public mirror every 6 hours, and you can refresh it anytime inside the Astral connection card."
+      }
+    ]
+  },
+  {
+    "id": "snispoof",
+    "name": "SNI Spoofing",
+    "icon": "snispoof.svg",
+    "category": "Packet DPI",
+    "tagline": "Fake TLS ClientHello SNI injection \u00b7 Mirror/Built-in SNI pool + Xray chain",
+    "description": "Packet-level TLS ClientHello SNI spoofing engine powered by a native Rust core with WinDivert/raw-socket injection on desktop, non-root TLS fragmentation on Android, 50-domain Mirror + Built-in clean SNI pool, and optional Xray (VLESS/VMess/Trojan) chaining.",
+    "speedRating": "Very High",
+    "stealthRating": "Very High",
+    "hop": "Local Packet Spoof (+ optional Xray)",
+    "topology": [
+      "Device",
+      "SNI Spoofing Engine",
+      "DPI Firewall (sees Fake SNI)",
+      "Upstream Target / Xray"
+    ],
+    "bestFor": [
+      "Bypassing SNI-based DPI firewalls without changing your upstream server",
+      "Chaining VLESS, VMess, or Trojan Xray servers behind a spoofed TLS ClientHello"
+    ],
+    "notIdealFor": [
+      "Networks that block destination IPs directly without inspecting SNI"
+    ],
+    "appSettings": [
+      "SNI Proxy & SNI + Xray All-in-One modes",
+      "Fake SNI picker with 50 Mirror + Built-in clean SNIs & Auto-SNI",
+      "Full target, listen port, buffer size, timeouts & keepalive tuning"
+    ],
+    "related": [
+      "xray",
+      "bypass",
+      "masque"
+    ],
+    "faqs": [
+      {
+        "q": "What happens if the Mirror is unreachable when picking a Fake SNI?",
+        "a": "OryvexVPN includes the complete 50-domain clean SNI pool and defaults built directly into the app, so SNI Spoofing works offline immediately without requiring mirror access."
       }
     ]
   }

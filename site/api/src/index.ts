@@ -20,10 +20,14 @@ const ROUTE_MAP: Record<string, string> = {
   masque2: 'MASQUE2',
   mim: 'MASQUE2',
   gool: 'Gool',
+  astral: 'Astral',
   bypass: 'Bypass',
   fox: 'Fox',
   towix: 'Towix',
   xray: 'Xray',
+  veylo: 'Veylo',
+  snispoof: 'SNI Spoofing',
+  'sni-spoof': 'SNI Spoofing',
 };
 function sanitizeLegacyText(val: string): string {
   return (val || '')
@@ -513,7 +517,7 @@ async function readChangelogs(env: Env, bypassCache = false): Promise<ChangelogE
   }
   // Fallback to public mirror changelog.txt ONLY when D1 is unavailable/errored
   try {
-    const mRes = await fetch('https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror/changelogs/changelog.txt', {
+    const mRes = await fetch('https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/changelogs/changelog.txt', {
       cf: { cacheTtl: 300, cacheEverything: true } as any,
     });
     if (mRes.ok) {
@@ -648,8 +652,11 @@ const CANONICAL_PROTOCOLS = [
   { id: 'gool', name: 'Gool', icon: 'gool.svg', speedRating: 'High', stealthRating: 'Very High', hop: 'Dual-edge', desc: 'Chained dual-edge carrier designed to recover from ISP edge blackholing.' },
   { id: 'bypass', name: 'DPI Bypass v2', icon: 'bypass.svg', speedRating: 'Very High', stealthRating: 'High', hop: 'Local Desync', desc: 'Local C11 engine with per-network learned strategy cache, Auto-TTL decoys, TLS padding, and encrypted DoH.' },
   { id: 'fox', name: 'Fox', icon: 'fox.svg', speedRating: 'High', stealthRating: 'High', hop: 'Relay + WG', desc: 'Firefox Account VPN bridge with optional personal Cloudflare Worker relay.' },
+  { id: 'astral', name: 'Astral Core', icon: 'astral.svg', speedRating: 'High', stealthRating: 'Very High', hop: 'Multi-Carrier', desc: 'Resilient multi-carrier tunnel with regional routing and CDN-backed transport recovery.' },
   { id: 'towix', name: 'Towix Core', icon: 'towix.svg', speedRating: 'Medium', stealthRating: 'Very High', hop: 'Multi-hop Onion', desc: 'Obfuscated multi-hop routing with live GeoIP city targeting, strict mode, and warm bridge cache.' },
   { id: 'xray', name: 'Xray', icon: 'xray.svg', speedRating: 'High', stealthRating: 'Very High', hop: 'VLESS / Reality', desc: 'Custom VLESS, VMess, Trojan, and Reality URI importer with TLS ClientHello fragmentation.' },
+  { id: 'veylo', name: 'Veylo', icon: 'veylo.svg', speedRating: 'Very High', stealthRating: 'High', hop: 'DNS + Firewall', desc: 'Encrypted DNS filtering, ad/tracker/malware blocklists, and per-app firewall rules.' },
+  { id: 'snispoof', name: 'SNI Spoofing', icon: 'snispoof.svg', speedRating: 'Very High', stealthRating: 'High', hop: 'TLS Fake SNI', desc: 'TCP/TLS fake ClientHello SNI injection and Xray chaining to bypass SNI-based DPI filtering.' },
 ];
 
 const KNOWN_SERVICE_ICONS: string[] = ['Amazon.svg', 'Apple.svg', 'Binance.svg', 'ChatGPT.svg', 'Claude.svg', 'Cloudflare.svg', 'Discord.svg', 'Dropbox.svg', 'EpicGames.svg', 'Facebook.svg', 'Figma.svg', 'Gemini.svg', 'GitHub.svg', 'GitLab.svg', 'Gmail.svg', 'Google.svg', 'GooglePlay.svg', 'Instagram.svg', 'LinkedIn.svg', 'Medium.svg', 'Microsoft.svg', 'Netflix.svg', 'Notion.svg', 'Patreon.svg', 'PayPal.svg', 'Pinterest.svg', 'PlayStation.svg', 'Reddit.svg', 'RiotGames.svg', 'Roblox.svg', 'Signal.svg', 'Slack.svg', 'Snapchat.svg', 'SoundCloud.svg', 'Spotify.svg', 'StackOverflow.svg', 'Steam.svg', 'Telegram.svg', 'TikTok.svg', 'Twitch.svg', 'Vimeo.svg', 'WhatsApp.svg', 'Wikipedia.svg', 'X.svg', 'Xbox.svg', 'YouTube.svg', 'Zoom.svg'];

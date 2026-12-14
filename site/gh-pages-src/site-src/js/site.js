@@ -2,8 +2,79 @@
   'use strict';
 
   const THEME_KEY = 'oryvex-site-theme-v2';
-  const BOOT_CACHE_KEY = 'oryvex-boot-v6';
-  const BOOT_CACHE_TTL_MS = 30 * 60 * 1000;
+  const BOOT_CACHE_KEY = 'oryvex-boot-v12';
+
+  // Auto-update: detect new GitHub Pages deploys without requiring Ctrl+Shift+R
+  (function initAutoSiteUpdate() {
+    try {
+      const u = new URL(window.location.href);
+      if (u.searchParams.has('_v')) {
+        u.searchParams.delete('_v');
+        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (_) {}
+
+    const metaEl = document.querySelector('meta[name="ox-build"]');
+    const currentBuild = metaEl ? String(metaEl.getAttribute('content') || '').trim() : '';
+    if (!currentBuild) return;
+
+    let checking = false;
+    async function checkSiteUpdate() {
+      if (checking) return;
+      checking = true;
+      try {
+        const res = await fetch(`/version.json?_=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const info = await res.json();
+        const remoteBuild = String(info?.build || '').trim();
+        if (!remoteBuild || remoteBuild === currentBuild) return;
+
+        // Guard against reload loop for the same build
+        const reloadKey = `oryvex-reloaded-${remoteBuild}`;
+        if (sessionStorage.getItem(reloadKey) === '1') return;
+        sessionStorage.setItem(reloadKey, '1');
+
+        // Purge stale boot caches, Cache Storage & legacy Service Workers
+        try {
+          Object.keys(localStorage).forEach((k) => {
+            if (k.startsWith('oryvex-boot-')) localStorage.removeItem(k);
+          });
+        } catch (_) {}
+        if ('caches' in window && caches.keys) {
+          try {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          } catch (_) {}
+        }
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          try {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((r) => r.unregister()));
+          } catch (_) {}
+        }
+
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('_v', remoteBuild);
+        window.location.replace(nextUrl.toString());
+      } catch (_) {
+        // Offline or transient network error — stay silent
+      } finally {
+        checking = false;
+      }
+    }
+
+    checkSiteUpdate();
+    window.addEventListener('pageshow', (ev) => {
+      if (ev.persisted) window.location.reload();
+      else checkSiteUpdate();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkSiteUpdate();
+    });
+  })();
+
+
+  const BOOT_CACHE_TTL_MS = 0;
   const BYPASS_CACHE_PREFIX = 'oryvex-bypass-v1:';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -32,10 +103,15 @@
   const MIRROR_BASES = [
     'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror',
     'https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main/mirror',
-    'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVPN@main',
-    'https://raw.githubusercontent.com/TernuxPJ/OryvexVPN/main',
+    'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main',
+    'https://raw.githubusercontent.com/TernuxPJ/OryvexVirtualVP/main',
   ];
-  const GH_RELEASES_API = 'https://api.github.com/repos/TernuxPJ/OryvexVPN/releases';
+  const GH_RELEASES_API = 'https://api.github.com/repos/TernuxPJ/OryvexVirtualVP/releases';
+  const GH_MAIN_RELEASES_API = 'https://api.github.com/repos/TernuxPJ/OryvexVPN/releases';
+  function releaseSemverKey(tag) {
+    const m = String(tag || '').match(/(\d+)\.(\d+)\.(\d+)/);
+    return m ? Number(m[1]) * 1e8 + Number(m[2]) * 1e4 + Number(m[3]) : 0;
+  }
 
   function readCachedJson(key, ttlMs) {
     try {
@@ -95,11 +171,19 @@
 
   async function fetchMirrorJson(urls) {
     for (const u of urls) {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
       try {
-        const res = await fetch(u, { headers: { Accept: 'application/json' }, cache: 'no-cache' });
+        const res = await fetch(u, {
+          headers: { Accept: 'application/json' },
+          cache: 'no-cache',
+          signal: ctrl ? ctrl.signal : undefined,
+        });
         const data = await readJsonStrict(res);
         if (data) return data;
-      } catch {}
+      } catch {} finally {
+        if (timer) clearTimeout(timer);
+      }
     }
     return null;
   }
@@ -157,57 +241,138 @@
     return [{ id: 'mirror-notice', title: 'Notice', message: text, kind: 'info' }];
   }
 
+  function isStableRelease(r) {
+    if (!r || r.draft === true || r.prerelease === true) return false;
+    if (typeof r.prerelease === 'boolean' && r.prerelease !== false) return false;
+    const t = String(r.tag_name || r.tag || '').trim();
+    return Boolean(t) && !/-(alpha|beta|rc|pre|dev|nightly|canary|snapshot)/i.test(t);
+  }
+
   async function fetchMirrorChangelogs() {
+    // Strictly query GitHub Releases API first so pre-releases are NEVER shown
+    const gh = await fetchMirrorJson([`${GH_RELEASES_API}?per_page=30`]);
+    if (Array.isArray(gh)) {
+      const stable = gh.filter((r) => r && r.draft === false && r.prerelease === false && isStableRelease(r));
+      if (stable.length) {
+        return stable.map((rel) => {
+          const bodyLines = String(rel.body || '')
+            .split(/\r?\n/)
+            .map((l) => l.trim().replace(/^[-*•]\s*/, ''))
+            .filter((l) => l && !l.startsWith('#') && !l.startsWith('**Full Changelog'));
+          const items = (bodyLines.length ? bodyLines.slice(0, 12) : ['Published on GitHub Releases.']).map((line) => {
+            const lower = line.toLowerCase();
+            const prefix = /^(add|new|feat)/.test(lower) ? '+' : /^(fix|bug|patch|resolv)/.test(lower) ? '-' : '*';
+            return { prefix, text: line };
+          });
+          return {
+            version: String(rel.tag_name || 'v4.0.0'),
+            title: String(rel.name || rel.tag_name || 'Release'),
+            date: String(rel.published_at || '').slice(0, 10),
+            items,
+          };
+        });
+      }
+      return [];
+    }
     const txt = await fetchMirrorText('changelogs/changelog.txt');
-    const parsed = parseChangelogTxt(txt || '');
-    if (parsed.length) return parsed;
-    const gh = await fetchMirrorJson([`${GH_RELEASES_API}?per_page=15`]);
-    if (!Array.isArray(gh) || !gh.length) return [];
-    return gh.map((rel) => {
-      const bodyLines = String(rel.body || '')
-        .split(/\r?\n/)
-        .map((l) => l.trim().replace(/^[-*•]\s*/, ''))
-        .filter((l) => l && !l.startsWith('#') && !l.startsWith('**Full Changelog'));
-      const items = (bodyLines.length ? bodyLines.slice(0, 12) : ['Published on GitHub Releases.']).map((line) => {
-        const lower = line.toLowerCase();
-        const prefix = /^(add|new|feat)/.test(lower) ? '+' : /^(fix|bug|patch|resolv)/.test(lower) ? '-' : '*';
-        return { prefix, text: line };
-      });
-      return {
-        version: String(rel.tag_name || 'v1.0.0'),
-        title: String(rel.name || rel.tag_name || 'Release'),
-        date: String(rel.published_at || '').slice(0, 10),
-        items,
-      };
-    });
+    return parseChangelogTxt(txt || '').filter((e) => !/-(alpha|beta|rc|pre|dev|nightly|canary|snapshot)/i.test(String(e.version || '')));
   }
 
   async function fetchMirrorRelease() {
-    const data = await fetchMirrorJson([
-      `${MIRROR_BASES[0]}/latest-release.json`,
-      `${MIRROR_BASES[1]}/latest-release.json`,
+    // Query static site release metadata + live GitHub Releases in parallel and pick highest stable semver.
+    const endpoints = [
+      `/api/release?_=${Date.now()}`,
+      `/version.json?_=${Date.now()}`,
       `${GH_RELEASES_API}/latest`,
+      `${GH_RELEASES_API}?per_page=15`,
+      `${GH_MAIN_RELEASES_API}/latest`,
+      `${GH_MAIN_RELEASES_API}?per_page=15`,
+    ];
+    const settled = await Promise.allSettled(
+      endpoints.map(async (u) => {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+        try {
+          const isGh = u.startsWith('https://api.github.com/');
+          const res = await fetch(u, {
+            headers: isGh ? { Accept: 'application/vnd.github+json' } : { Accept: 'application/json' },
+            cache: 'no-store',
+            signal: ctrl ? ctrl.signal : undefined,
+          });
+          if (!res.ok) return null;
+          return await res.json();
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      })
+    );
+    const candidates = [];
+    for (const s of settled) {
+      if (s.status !== 'fulfilled' || !s.value) continue;
+      const raw = s.value;
+      if (Array.isArray(raw)) {
+        for (const r of raw) {
+          if (r && r.draft === false && r.prerelease === false && isStableRelease(r)) candidates.push(r);
+        }
+      } else if (raw && typeof raw === 'object') {
+        const normalizedTag = String(raw.tag_name || raw.tag || raw.release || '').trim();
+        const isLocalStatic = !('draft' in raw) && !('prerelease' in raw) && Boolean(normalizedTag);
+        if (isLocalStatic && isStableRelease({ tag_name: normalizedTag, draft: false, prerelease: false })) {
+          candidates.push({
+            tag_name: normalizedTag,
+            published_at: raw.published_at || raw.publishedAt || '',
+            assets: Array.isArray(raw.assets) ? raw.assets : [],
+          });
+        } else if (raw.draft === false && raw.prerelease === false && isStableRelease(raw)) {
+          candidates.push(raw);
+        }
+      }
+    }
+    candidates.sort((a, b) => {
+      const diff = releaseSemverKey(b.tag_name || b.tag) - releaseSemverKey(a.tag_name || a.tag);
+      if (diff !== 0) return diff;
+      const aHas = Array.isArray(a.assets) && a.assets.some((x) => /\.(exe|msi|apk)$/i.test(x?.name || '')) ? 1 : 0;
+      const bHas = Array.isArray(b.assets) && b.assets.some((x) => /\.(exe|msi|apk)$/i.test(x?.name || '')) ? 1 : 0;
+      return bHas - aHas;
+    });
+    const data = candidates[0] || null;
+    if (data) {
+      const assets = Array.isArray(data.assets)
+        ? data.assets.map((a) => {
+            const u = a.browser_download_url || a.downloadUrl || a.download_url || a.url || '';
+            return {
+              name: a.name || '',
+              size: Number(a.size || 0),
+              url: u,
+              downloadUrl: u,
+              download_url: u,
+              browser_download_url: u,
+            };
+          })
+        : [];
+      return {
+        tag: String(data.tag_name || data.tag || ''),
+        publishedAt: String(data.published_at || data.publishedAt || ''),
+        assets,
+      };
+    }
+    // Fallback if GitHub API is rate-limited in browser: read /api/release or CDN version.json
+    const fallback = await fetchMirrorJson([
+      `/api/release?_=${Date.now()}`,
+      `https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@gh-pages/api/release`,
+      `/version.json?_=${Date.now()}`,
     ]);
-    if (!data) return null;
-    if (data.tag && Array.isArray(data.assets)) return data;
-    const assets = Array.isArray(data.assets)
-      ? data.assets.map((a) => ({
-          name: a.name || '',
-          size: Number(a.size || 0),
-          url: a.browser_download_url || a.url || '',
-        }))
-      : [];
-    return {
-      tag: String(data.tag_name || data.tag || ''),
-      publishedAt: String(data.published_at || data.publishedAt || ''),
-      assets,
-    };
-  }
-
-  async function fetchMirrorBypass(route) {
-    const safeRoute = String(route || 'Auto').replace(/[^a-zA-Z0-9_-]/g, '');
-    const txt = await fetchMirrorText(`bypasslist/${encodeURIComponent(safeRoute)}/bypass.txt`);
-    return parseBypassTxt(txt || '');
+    if (fallback) {
+      const fTag = String(fallback.tag_name || fallback.tag || fallback.release || '').trim();
+      if (fTag && fTag !== '…' && isStableRelease({ tag_name: fTag, draft: false, prerelease: false })) {
+        return {
+          tag: fTag,
+          publishedAt: String(fallback.published_at || fallback.publishedAt || ''),
+          assets: Array.isArray(fallback.assets) ? fallback.assets : [],
+        };
+      }
+    }
+    return null;
   }
 
   function detectOS() {
@@ -234,7 +399,7 @@
 
   function pickDownloadAssets(assets) {
     const list = Array.isArray(assets) ? assets : [];
-    const valid = list.filter((a) => a && a.name && safeHref(a.downloadUrl || a.download_url));
+    const valid = list.filter((a) => a && a.name && safeHref(a.downloadUrl || a.download_url || a.browser_download_url || a.url));
     const downloads = valid.filter((a) => !isChecksumOrSource(a.name) && /\.(exe|msi|apk)$/i.test(a.name));
     const checksums = valid.filter((a) => /\.(sha256|sha512|sig|asc)$/i.test(a.name));
     const win = downloads.find((a) => /\.(exe|msi)$/i.test(a.name)) || null;
@@ -462,6 +627,66 @@
     });
   }
 
+  function appendFormattedInline(parent, rawText) {
+    const text = String(rawText ?? '');
+    if (!text) return;
+    const tokenRe = /\*\*(.+?)\*\*|__(.+?)__|`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>\[\]()]+)|~~(.+?)~~|\*([^*\s][^*]*?)\*|(?<![A-Za-z0-9_])_([^_\s][^_]*?)_(?![A-Za-z0-9_])/g;
+    let cursor = 0;
+    let match;
+    while ((match = tokenRe.exec(text)) !== null) {
+      if (match.index > cursor) {
+        parent.appendChild(document.createTextNode(text.slice(cursor, match.index)));
+      }
+      if (match[1] !== undefined || match[2] !== undefined) {
+        const strong = document.createElement('strong');
+        appendFormattedInline(strong, match[1] ?? match[2]);
+        parent.appendChild(strong);
+      } else if (match[3] !== undefined) {
+        const code = document.createElement('code');
+        code.className = 'ox-inline-code';
+        code.textContent = match[3];
+        parent.appendChild(code);
+      } else if (match[4] !== undefined && match[5] !== undefined) {
+        const a = document.createElement('a');
+        a.href = match[5];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'ox-inline-link';
+        a.textContent = match[4];
+        parent.appendChild(a);
+      } else if (match[6] !== undefined) {
+        let rawUrl = match[6];
+        let trailing = '';
+        while (rawUrl.length > 0 && /[.,;:!?]/.test(rawUrl[rawUrl.length - 1])) {
+          trailing = rawUrl[rawUrl.length - 1] + trailing;
+          rawUrl = rawUrl.slice(0, -1);
+        }
+        if (rawUrl) {
+          const a = document.createElement('a');
+          a.href = rawUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'ox-inline-link';
+          a.textContent = rawUrl;
+          parent.appendChild(a);
+        }
+        if (trailing) parent.appendChild(document.createTextNode(trailing));
+      } else if (match[7] !== undefined) {
+        const del = document.createElement('del');
+        appendFormattedInline(del, match[7]);
+        parent.appendChild(del);
+      } else if (match[8] !== undefined || match[9] !== undefined) {
+        const em = document.createElement('em');
+        appendFormattedInline(em, match[8] ?? match[9]);
+        parent.appendChild(em);
+      }
+      cursor = tokenRe.lastIndex;
+    }
+    if (cursor < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(cursor)));
+    }
+  }
+
   function renderChangelogEntries(timeline, list) {
     if (!timeline) return;
     timeline.innerHTML = '';
@@ -485,7 +710,8 @@
       const a = document.createElement('a');
       a.href = `#${anchor}`;
       a.textContent = ver;
-      h2.append(a, document.createTextNode(` — ${entry.title || 'Release'}`));
+      h2.append(a, document.createTextNode(' — '));
+      appendFormattedInline(h2, entry.title || 'Release');
       const meta = document.createElement('div');
       if (idx === 0) {
         const lat = document.createElement('span');
@@ -512,7 +738,8 @@
         b.className = cls;
         b.textContent = lbl;
         const tx = document.createElement('span');
-        tx.textContent = String(it.text || '');
+        tx.className = 'cl-item-text';
+        appendFormattedInline(tx, String(it.text || ''));
         li.append(b, tx);
         ul.appendChild(li);
       });
@@ -582,8 +809,17 @@
     return av;
   }
 
+  const DEFAULT_FAQS = [
+    { id: 1, question: 'Why does OryvexVPN include 11 routing engines instead of just one?', answer: 'Different ISPs and firewalls block different protocols. By bundling Auto, WireGuard, MASQUE (HTTP/3), MASQUE² (MIM), Gool, Astral Core, Towix Core, DPI Bypass v2, Veylo, Fox, and Xray in one client, OryvexVPN adapts automatically when a single transport is throttled or blocked.' },
+    { id: 2, question: 'Do I need an account, email, or subscription to use OryvexVPN?', answer: 'No. OryvexVPN requires zero accounts, zero email addresses, and zero subscriptions. All configuration stays strictly local on your Windows or Android device with zero third-party analytics or tracking SDKs.' },
+    { id: 3, question: 'What happens if oryvex.top is blocked on my network?', answer: 'OryvexVPN uses a Mirror-First architecture with automatic failover to the public OryvexVirtualVP mirror and a complete compiled-in built-in fallback. Even if both domains are unreachable before connecting, the app connects using built-in endpoints and automatically syncs fresh mirror configs through the active tunnel.' },
+    { id: 4, question: 'How can I verify that my Windows installer or Android APK is authentic?', answer: 'Every official release publishes a signed SHA-256 checksum on the Downloads page and GitHub Releases. You can compare the hash locally before installing to confirm the binary has not been modified.' },
+    { id: 5, question: 'When should I use Auto vs. Astral Core or Towix Core?', answer: 'Start with Auto for fast daily browsing—it races WireGuard, MASQUE, MASQUE², and Gool to lock onto the best route. Choose Astral Core when standard Cloudflare routes are heavily restricted, or Towix Core when you need to select a specific exit country across 53+ locations.' }
+  ];
+
   function applyLiveFaqs(boot) {
-    const faqs = Array.isArray(boot?.faqs) ? boot.faqs : [];
+    const rawFaqs = Array.isArray(boot?.faqs) ? boot.faqs : [];
+    const faqs = rawFaqs.length ? rawFaqs : DEFAULT_FAQS;
     const fullList = document.getElementById('ox-faq-list');
     if (fullList) {
       fullList.innerHTML = '';
@@ -683,27 +919,15 @@
   async function initLiveBypassPage() {
     const grid = document.getElementById('ox-bypass-grid');
     if (!grid) return;
+    // Website-only static bypass list: if prerendered cards are already in the DOM, keep them directly.
+    if (grid.querySelector('[data-bypass-card]')) return;
     const route = grid.getAttribute('data-bypass-route') || 'Auto';
     try {
       const cachedBoot = readCachedJson(BOOT_CACHE_KEY, BOOT_CACHE_TTL_MS);
-      const cachedRoute = readCachedJson(`${BYPASS_CACHE_PREFIX}${route}`, BOOT_CACHE_TTL_MS);
-      let services = [];
-      if (Array.isArray(cachedRoute) && cachedRoute.length) {
-        services = cachedRoute;
-      } else if (route.toLowerCase() === 'auto' && Array.isArray(cachedBoot?.bypassServices) && cachedBoot.bypassServices.length) {
-        services = cachedBoot.bypassServices;
-      } else {
-        try {
-          const res = await fetchJson(`/api/bypasslist?route=${encodeURIComponent(route)}`, { bust: false });
-          const data = await readJsonStrict(res);
-          services = Array.isArray(data?.services) ? data.services : [];
-          if (services.length) writeCachedJson(`${BYPASS_CACHE_PREFIX}${route}`, services);
-        } catch (primaryErr) {
-          console.debug('[site:bypass:primary]', primaryErr);
-          services = await fetchMirrorBypass(route);
-          if (services.length) writeCachedJson(`${BYPASS_CACHE_PREFIX}${route}`, services);
-        }
-      }
+      const services =
+        route.toLowerCase() === 'auto' && Array.isArray(cachedBoot?.bypassServices)
+          ? cachedBoot.bypassServices
+          : [];
       let knownSet = null;
       if (Array.isArray(cachedBoot?.serviceIcons)) knownSet = new Set(cachedBoot.serviceIcons);
       grid.innerHTML = '';
@@ -973,55 +1197,75 @@
     const rel = boot?.release;
     if (!rel) return;
     const tag = rel.tag ? (rel.tag.startsWith('v') ? rel.tag : `v${rel.tag}`) : '';
-    if (tag) {
-      document.querySelectorAll('[data-live-version]').forEach((el) => { el.textContent = tag; });
-    }
+    const relPageUrl = 'https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest';
+    document.querySelectorAll('[data-live-version]').forEach((el) => {
+      const cur = String(el.textContent || '').trim();
+      if (!tag) return;
+      if (!cur || cur === '…' || releaseSemverKey(tag) >= releaseSemverKey(cur)) {
+        el.textContent = tag;
+      }
+    });
     const pubDate = String(rel.publishedAt || rel.published_at || '').slice(0, 10);
     if (pubDate) {
       document.querySelectorAll('[data-live-release-date]').forEach((el) => { el.textContent = ` · ${pubDate}`; });
     }
     const { win, android, checksums } = pickDownloadAssets(rel.assets);
     const os = detectOS();
+    const assetHref = (a) => safeHref(a?.downloadUrl || a?.download_url || a?.browser_download_url || a?.url);
 
     const heroBtn = document.getElementById('ox-hero-dl');
     const heroNote = document.getElementById('ox-hero-os-note');
     if (heroBtn) {
-      if (os === 'windows' && win) {
-        const href = safeHref(win.downloadUrl || win.download_url);
-        if (href) { heroBtn.href = href; heroBtn.textContent = `Download for Windows ${tag ? `(${tag})` : ''}`.trim(); }
-      } else if (os === 'android' && android) {
-        const href = safeHref(android.downloadUrl || android.download_url);
-        if (href) { heroBtn.href = href; heroBtn.textContent = `Download for Android ${tag ? `(${tag})` : ''}`.trim(); }
+      if (os === 'windows' && win && assetHref(win)) {
+        heroBtn.href = assetHref(win);
+        heroBtn.textContent = `Download for Windows ${tag ? `(${tag})` : ''}`.trim();
+      } else if (os === 'android' && android && assetHref(android)) {
+        heroBtn.href = assetHref(android);
+        heroBtn.textContent = `Download for Android ${tag ? `(${tag})` : ''}`.trim();
       } else {
         heroBtn.href = '/downloads/';
         heroBtn.textContent = 'Download OryvexVPN';
         if (heroNote) {
           heroNote.hidden = false;
-          heroNote.textContent = 'Official builds are available for Windows 10/11 x64 and Android 7.0+.';
+          const verSpan = heroNote.querySelector('[data-live-version]');
+          if (verSpan) {
+            verSpan.textContent = tag || 'Latest';
+          } else {
+            heroNote.textContent = `Official builds for Windows 10/11 x64 & Android 7.0+${tag ? ` · Release ${tag}` : ''}`;
+          }
         }
       }
     }
 
     const winBtn = document.getElementById('ox-dl-win');
     const winMeta = document.getElementById('ox-dl-win-meta');
-    if (winBtn && win) {
-      const href = safeHref(win.downloadUrl || win.download_url);
-      if (href) { winBtn.href = href; winBtn.textContent = `Download ${win.name}`; }
-      if (winMeta) winMeta.textContent = [tag, fmtBytes(win.size)].filter(Boolean).join(' · ');
+    if (winBtn) {
+      winBtn.href = assetHref(win) || relPageUrl;
+      winBtn.textContent = win ? `Download ${win.name}` : `Download Windows Installer (${tag || 'Latest'})`;
     }
+    if (winMeta) {
+      winMeta.textContent = win
+        ? [tag, fmtBytes(win.size)].filter(Boolean).join(' · ')
+        : [tag, 'Windows x64 installer'].filter(Boolean).join(' · ');
+    }
+
     const andBtn = document.getElementById('ox-dl-android');
     const andMeta = document.getElementById('ox-dl-android-meta');
-    if (andBtn && android) {
-      const href = safeHref(android.downloadUrl || android.download_url);
-      if (href) { andBtn.href = href; andBtn.textContent = `Download ${android.name}`; }
-      if (andMeta) andMeta.textContent = [tag, fmtBytes(android.size)].filter(Boolean).join(' · ');
+    if (andBtn) {
+      andBtn.href = assetHref(android) || relPageUrl;
+      andBtn.textContent = android ? `Download ${android.name}` : `Download Android APK (${tag || 'Latest'})`;
+    }
+    if (andMeta) {
+      andMeta.textContent = android
+        ? [tag, fmtBytes(android.size)].filter(Boolean).join(' · ')
+        : [tag, 'Android ARM64 / universal APK'].filter(Boolean).join(' · ');
     }
 
     const chkList = document.getElementById('ox-checksum-list');
     if (chkList && checksums.length) {
       chkList.innerHTML = '';
       checksums.forEach((c) => {
-        const href = safeHref(c.downloadUrl || c.download_url);
+        const href = assetHref(c);
         if (!href) return;
         const a = document.createElement('a');
         a.className = 'btn btn-ghost btn-sm';
@@ -1044,13 +1288,30 @@
 
   async function hydrateBoot() {
     const cachedBoot = readCachedJson(BOOT_CACHE_KEY, BOOT_CACHE_TTL_MS);
-    if (cachedBoot) {
+    if (cachedBoot && cachedBoot?.release?.tag) {
       applyBootPayload(cachedBoot);
+      fetchMirrorRelease()
+        .then((liveRel) => {
+          if (liveRel && liveRel.tag && liveRel.tag !== cachedBoot?.release?.tag) {
+            const updated = { ...cachedBoot, release: liveRel };
+            writeCachedJson(BOOT_CACHE_KEY, updated);
+            applyBootPayload(updated);
+          }
+        })
+        .catch(() => {});
       return;
     }
     try {
-      const res = await fetchJson('/api/boot', { bust: false });
-      const data = await readJsonStrict(res);
+      const [bootRes, liveRel] = await Promise.all([
+        fetchJson('/api/boot', { bust: false }).then(readJsonStrict),
+        fetchMirrorRelease().catch(() => null),
+      ]);
+      const data = bootRes || {};
+      if (liveRel && liveRel.tag) {
+        data.release = liveRel;
+      } else if (data.release && !isStableRelease(data.release)) {
+        data.release = null;
+      }
       writeCachedJson(BOOT_CACHE_KEY, data);
       applyBootPayload(data);
       return;
@@ -1058,11 +1319,11 @@
       console.debug('[site:boot:primary]', err);
     }
     try {
-      const [release, bypassServices, noticeTxt] = await Promise.all([
+      const [release, noticeTxt] = await Promise.all([
         fetchMirrorRelease(),
-        fetchMirrorBypass('Auto'),
         fetchMirrorText('notice/info.txt'),
       ]);
+      const bypassServices = [];
       const fallbackData = {
         release: release || undefined,
         bypassServices: bypassServices || [],
@@ -1167,27 +1428,91 @@
         console.debug('[status:primary]', err);
       }
 
+      const probeFirst = async (urls, expectJson = false) => {
+        let last = { ok: false, ms: 0, status: 0 };
+        for (const u of urls) {
+          const r = await probeUrl(u, expectJson);
+          if (r.ok) return r;
+          last = r;
+        }
+        return last;
+      };
+
+      const semverKey = (tag) => {
+        const m = String(tag || '').match(/(\d+)\.(\d+)\.(\d+)/);
+        return m ? (+m[1] * 1e6 + +m[2] * 1e3 + +m[3]) : 0;
+      };
+
+      const probeLatestRelease = async () => {
+        const endpoints = [
+          `/api/release?_=${Date.now()}`,
+          `/version.json?_=${Date.now()}`,
+          `${GH_RELEASES_API}/latest`,
+          'https://api.github.com/repos/TernuxPJ/OryvexVPN/releases/latest',
+        ];
+        const results = await Promise.all(endpoints.map((u) => probeUrl(u, true)));
+        let best = null;
+        for (const r of results) {
+          if (!r.ok || !r.data) continue;
+          const raw = r.data;
+          const item = Array.isArray(raw)
+            ? raw.find(isStableRelease)
+            : (isStableRelease({
+                tag_name: raw?.tag_name || raw?.tag || raw?.release || '',
+                draft: Boolean(raw?.draft),
+                prerelease: Boolean(raw?.prerelease),
+              }) ? raw : null);
+          if (!item) continue;
+          const tag = item?.tag_name || item?.tag || item?.release || '';
+          if (!best || semverKey(tag) > semverKey(best.tag)) {
+            best = { ok: true, ms: r.ms, tag: tag || 'Latest' };
+          }
+        }
+        return best || { ok: false, ms: results[0]?.ms || 0, tag: '' };
+      };
+
       try {
-        const [exitsP, releaseP, bypassP] = await Promise.all([
-          probeUrl(`${MIRROR_BASES[0]}/tor-exits-cities.json`, true),
-          probeUrl(`${GH_RELEASES_API}/latest`, true),
-          probeUrl(`${MIRROR_BASES[0]}/bypasslist/Auto/bypass.txt`, false),
+        const [exitsP, astralP, releaseP, homeP] = await Promise.all([
+          probeFirst([
+            `${MIRROR_BASES[0]}/tor-exits-cities.json`,
+            `${MIRROR_BASES[1]}/tor-exits-cities.json`,
+            'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVPN@main/mirror/tor-exits-cities.json',
+          ], true),
+          probeFirst([
+            `${MIRROR_BASES[0]}/astral-countries.json`,
+            `${MIRROR_BASES[1]}/astral-countries.json`,
+            'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVPN@main/mirror/astral-countries.json',
+            'https://raw.githubusercontent.com/TernuxPJ/OryvexVPN/main/mirror/astral-countries.json',
+          ], true),
+          probeLatestRelease(),
+          primaryStatus >= 200 && primaryStatus < 400 ? Promise.resolve({ ok: true, ms: 0 }) : probeUrl('/api/status', true),
         ]);
+        const primaryOk = (primaryStatus >= 200 && primaryStatus < 400) || homeP.ok;
         const relayCount = exitsP.data?.total_relays || exitsP.data?.countries?.length || 0;
-        const relTag = releaseP.data?.tag_name || releaseP.data?.tag || 'Latest';
-        const fallbackList = [
+        const astralCountries = Array.isArray(astralP.data?.countries) ? astralP.data.countries.length : 0;
+        const astralServers = astralP.data?.total_servers || 0;
+        const relTag = releaseP.tag || 'Latest';
+        const liveList = [
           {
-            name: 'Primary Edge API (oryvex.top)',
-            status: 'degraded',
-            statusLabel: 'Mirror Active',
-            description: 'Primary Cloudflare Worker is temporarily rate-limited or offloaded; traffic is seamlessly served via Mirror CDN.',
-            detail: primaryStatus ? `Primary HTTP ${primaryStatus} · Automatic failover` : 'Automatic mirror failover',
+            name: 'Primary Edge & Static API (oryvex.top)',
+            status: primaryOk ? 'operational' : 'degraded',
+            statusLabel: primaryOk ? 'Operational' : 'Degraded',
+            description: 'Static web frontend, manifests, notices, and changelogs served via GitHub Pages & Cloudflare Edge.',
+            detail: primaryOk ? `HTTP ${primaryStatus || 200} · Edge CDN live` : 'Edge probe failed',
+          },
+          {
+            name: 'Astral Core Directory (jsDelivr Mirror)',
+            status: astralP.ok ? 'operational' : 'degraded',
+            statusLabel: astralP.ok ? 'Operational' : 'Degraded',
+            description: 'Automated 12-hour Astral Core country & server directory mirrored across jsDelivr & GitHub CDN.',
+            detail: astralP.ok && astralCountries ? `${astralCountries} countries · ${astralServers} servers` : 'Mirror feed',
+            latencyMs: astralP.ms,
           },
           {
             name: 'Towix Exit Directory (jsDelivr Mirror)',
             status: exitsP.ok ? 'operational' : 'degraded',
             statusLabel: exitsP.ok ? 'Operational' : 'Degraded',
-            description: 'Global Tor/Towix exit node directory served directly from jsDelivr CDN.',
+            description: 'Global Towix exit node directory served directly from jsDelivr CDN with GitHub fallback.',
             detail: exitsP.ok && relayCount ? `${relayCount} relays synced` : 'Mirror feed',
             latencyMs: exitsP.ms,
           },
@@ -1199,20 +1524,12 @@
             detail: releaseP.ok ? `Release ${relTag}` : 'GitHub Releases API',
             latencyMs: releaseP.ms,
           },
-          {
-            name: 'Bypass & Changelog Mirror (jsDelivr)',
-            status: bypassP.ok ? 'operational' : 'degraded',
-            statusLabel: bypassP.ok ? 'Operational' : 'Degraded',
-            description: 'Route bypass lists and changelog feeds mirrored on OryvexVirtualVP.',
-            detail: bypassP.ok ? 'CDN edge cache live' : 'Mirror check failed',
-            latencyMs: bypassP.ms,
-          },
         ];
-        const mirrorsOk = exitsP.ok && releaseP.ok && bypassP.ok;
+        const allOk = primaryOk && exitsP.ok && astralP.ok && releaseP.ok;
         renderStatusCards(
-          fallbackList,
-          mirrorsOk ? 'Mirror Fallback Operational' : 'Partial Mirror Degradation',
-          mirrorsOk ? 'pill pill-ok' : 'pill pill-warn'
+          liveList,
+          allOk ? 'All monitored systems operational' : 'Some mirror feeds are syncing',
+          allOk ? 'pill pill-ok' : 'pill pill-warn'
         );
       } catch (err) {
         console.error('[status:mirror]', err);
@@ -1329,7 +1646,7 @@
     const toggleBtn = document.getElementById('ox-demo-toggle');
     const states = [
       { id: 'connected', title: 'Connected · MASQUE HTTP/3', sub: 'Encrypted tunnel active (interactive preview)' },
-      { id: 'disconnected', title: 'Ready · Auto Engine', sub: 'Tap to race 9 adaptive routes (preview)' },
+      { id: 'disconnected', title: 'Ready · Auto Engine', sub: 'Tap to race 11 adaptive routes (preview)' },
       { id: 'connecting', title: 'Probing fastest route…', sub: 'Racing WireGuard, MASQUE, Gool (preview)' },
     ];
     let idx = 0;

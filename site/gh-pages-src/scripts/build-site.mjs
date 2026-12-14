@@ -35,9 +35,12 @@ const BYPASS_ROUTES = [
   { slug: 'masque2', label: 'MASQUE2' },
   { slug: 'gool', label: 'Gool' },
   { slug: 'bypass', label: 'Bypass' },
+  { slug: 'veylo', label: 'Veylo' },
   { slug: 'fox', label: 'Fox' },
   { slug: 'towix', label: 'Towix' },
   { slug: 'xray', label: 'Xray' },
+  { slug: 'astral', label: 'Astral' },
+  { slug: 'snispoof', label: 'SNI Spoofing' },
 ];
 
 function esc(s) {
@@ -73,6 +76,15 @@ function compileTailwindCss() {
     execFileSync(bin, args, { cwd: ROOT, stdio: 'pipe' });
     const compiled = fs.readFileSync(tmpOut, 'utf8').trim() + '\n';
     return compiled;
+  } catch (err) {
+    const cssDir = path.join(PUB, 'assets', 'css');
+    const existing = fs.existsSync(cssDir)
+      ? fs.readdirSync(cssDir).find((f) => /^site\.[a-f0-9]+\.css$/.test(f))
+      : null;
+    if (existing) {
+      return fs.readFileSync(path.join(cssDir, existing), 'utf8').trim() + '\n';
+    }
+    throw err;
   } finally {
     if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut);
   }
@@ -80,26 +92,40 @@ function compileTailwindCss() {
 
 const minCss = compileTailwindCss();
 const cssHash = shortHash(minCss);
-const cssHref = `/assets/css/site.${cssHash}.css`;
+const cssHref = `/assets/css/site.css?v=${cssHash}`;
 
 const rawJs =
   fs.readFileSync(path.join(SRC, 'js', 'alert.js'), 'utf8') +
   '\n' +
   fs.readFileSync(path.join(SRC, 'js', 'site.js'), 'utf8');
 const jsHash = shortHash(rawJs);
-const jsHref = `/assets/js/site.${jsHash}.js`;
+const jsHref = `/assets/js/site.js?v=${jsHash}`;
 
 const myipRawJs = fs.readFileSync(path.join(SRC, 'js', 'myip-page.js'), 'utf8');
 const myipJsHash = shortHash(myipRawJs);
-const myipJsHref = `/assets/js/myip.${myipJsHash}.js`;
+const myipJsHref = `/assets/js/myip.js?v=${myipJsHash}`;
 const themeInitHash = shortHash(fs.readFileSync(path.join(PUB, 'theme-init.js'), 'utf8'));
 
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
-const LIVE_VER = '…';
+const LIVE_VER = (snapshot?.release?.tag && String(snapshot.release.tag).trim()) || '…';
+const SNAP_ASSETS = Array.isArray(snapshot?.release?.assets) ? snapshot.release.assets : [];
+const _pickSnapAsset = (re) => {
+  const a = SNAP_ASSETS.find((x) => x && x.name && re.test(x.name));
+  return a ? (a.browser_download_url || a.downloadUrl || a.download_url || '') : '';
+};
+const LIVE_WIN_URL = _pickSnapAsset(/\.(exe|msi)$/i) || 'https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest';
+const LIVE_ANDROID_URL = _pickSnapAsset(/arm64.*\.apk$/i) || _pickSnapAsset(/\.apk$/i) || 'https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest';
+
+const BUILD_SCRIPT_HASH = shortHash(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8'));
+const SITE_BUILD_HASH = shortHash(`${BUILD_SCRIPT_HASH}:${cssHash}:${jsHash}:${myipJsHash}:${LIVE_VER}`);
 
 const outputs = new Map();
+outputs.set('version.json', JSON.stringify({ ok: true, build: SITE_BUILD_HASH, release: LIVE_VER }, null, 2) + '\n');
+outputs.set('assets/css/site.css', minCss);
 outputs.set(`assets/css/site.${cssHash}.css`, minCss);
+outputs.set('assets/js/site.js', rawJs);
 outputs.set(`assets/js/site.${jsHash}.js`, rawJs);
+outputs.set('assets/js/myip.js', myipRawJs);
 outputs.set(`assets/js/myip.${myipJsHash}.js`, myipRawJs);
 outputs.set('CNAME', 'oryvex.top\n');
 outputs.set('.nojekyll', '');
@@ -152,7 +178,7 @@ function renderHeader(currentPath) {
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/about/"${cur('/about/')}><strong class="text-sm font-semibold text-ink">About</strong><small class="text-xs text-muted">Architecture &amp; principles</small></a>
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/faq/"${cur('/faq/')}><strong class="text-sm font-semibold text-ink">FAQ</strong><small class="text-xs text-muted">Common questions</small></a>
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/privacy/"${cur('/privacy/')}><strong class="text-sm font-semibold text-ink">Privacy</strong><small class="text-xs text-muted">Data &amp; retention policy</small></a>
-            <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="https://myip.oryvex.top" rel="noopener noreferrer"><strong class="text-sm font-semibold text-ink">MyIP Diagnostic</strong><small class="text-xs text-muted">Check exit IP &amp; ASN</small></a>
+            <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/myip/"><strong class="text-sm font-semibold text-ink">MyIP Diagnostic</strong><small class="text-xs text-muted">Check exit IP &amp; ASN</small></a>
           </div>
         </div>
       </nav>
@@ -186,7 +212,7 @@ function renderHeader(currentPath) {
       <a class="drawer-link flex min-h-[44px] items-center rounded-ctrl px-3.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-surface-2 hover:text-ink" href="/faq/"${cur('/faq/')}>FAQ</a>
       <a class="drawer-link flex min-h-[44px] items-center rounded-ctrl px-3.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-surface-2 hover:text-ink" href="/about/"${cur('/about/')}>About</a>
       <a class="drawer-link flex min-h-[44px] items-center rounded-ctrl px-3.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-surface-2 hover:text-ink" href="/privacy/"${cur('/privacy/')}>Privacy Policy</a>
-      <a class="drawer-link flex min-h-[44px] items-center rounded-ctrl px-3.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-surface-2 hover:text-ink" href="https://myip.oryvex.top" rel="noopener noreferrer">MyIP Diagnostic</a>
+      <a class="drawer-link flex min-h-[44px] items-center rounded-ctrl px-3.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-surface-2 hover:text-ink" href="/myip/">MyIP Diagnostic</a>
     </div>
     <div class="mt-auto pt-2">
       <a class="btn btn-primary w-full" href="/downloads/">Get Oryvex VPN</a>
@@ -242,8 +268,8 @@ function renderFooter() {
           <ul class="flex flex-col gap-2.5 list-none p-0 m-0 text-sm">
             <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="/faq/">FAQ</a></li>
             <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="/api/changelog.xml">Atom Feed</a></li>
-            <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="https://myip.oryvex.top" rel="noopener noreferrer">MyIP Diagnostic</a></li>
-            <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="https://github.com/TernuxPJ/OryvexVPN/releases" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="/myip/">MyIP Diagnostic</a></li>
+            <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="https://github.com/TernuxPJ/OryvexVirtualVP/releases" rel="noopener noreferrer">GitHub Releases</a></li>
           </ul>
         </div>
       </div>
@@ -303,6 +329,7 @@ function renderLayout({ title, description, urlPath, bodyHtml, breadcrumbs = nul
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <meta name="ox-build" content="${SITE_BUILD_HASH}">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${esc(canonical)}">`}
@@ -347,19 +374,13 @@ function renderLayout({ title, description, urlPath, bodyHtml, breadcrumbs = nul
 }
 
 function renderFlowSvg(steps) {
-  const w = 720;
-  const h = 108;
-  const boxW = 148;
-  const gap = (w - steps.length * boxW) / Math.max(1, steps.length - 1);
-  const parts = steps.map((label, i) => {
-    const x = Math.round(i * (boxW + gap));
-    const arrow =
-      i < steps.length - 1
-        ? `<line x1="${x + boxW + 6}" y1="54" x2="${Math.round((i + 1) * (boxW + gap) - 8)}" y2="54" class="flow-packet" stroke="var(--brand-ink)" stroke-width="2"/><polygon points="${Math.round((i + 1) * (boxW + gap) - 8)},49 ${Math.round((i + 1) * (boxW + gap) - 1)},54 ${Math.round((i + 1) * (boxW + gap) - 8)},59" fill="var(--brand-ink)"/>`
-        : '';
-    return `<rect x="${x}" y="25" width="${boxW}" height="58" rx="12" fill="var(--surface-1)" stroke="var(--ring-strong)" stroke-width="1.2"/><text x="${x + boxW / 2}" y="58" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="600" font-family="Inter, system-ui, sans-serif">${esc(label)}</text>${arrow}`;
+  const items = (Array.isArray(steps) ? steps : []).map((label, i, arr) => {
+    const node = `<div class="flow-node"><span class="flow-node-label">${esc(label)}</span></div>`;
+    if (i >= arr.length - 1) return node;
+    const arrow = `<span class="flow-arrow" aria-hidden="true"><svg class="h-4 w-4 rotate-90 md:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>`;
+    return node + arrow;
   });
-  return `<div class="flow-diagram"><svg class="flow-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Traffic flow: ${esc(steps.join(' to '))}">${parts.join('')}</svg></div>`;
+  return `<div class="flow-diagram" role="img" aria-label="Traffic flow: ${esc((steps || []).join(' to '))}"><div class="flow-track">${items.join('')}</div></div>`;
 }
 
 function renderWorldMapShell() {
@@ -483,7 +504,6 @@ function buildHome() {
             <span>Android</span>
           </button>
           ${protocols
-            .slice(0, 8)
             .map(
               (p) =>
                 `<button type="button" class="pv-plat-btn" data-platform-btn aria-pressed="false" data-platform-desc="${esc(p.description)}"><img src="/assets/protocols/${p.icon}" alt="" width="26" height="26"><span>${esc(p.name)}</span></button>`
@@ -561,13 +581,13 @@ function buildHome() {
                 <span class="pv-acc-icon" aria-hidden="true"></span>
               </button>
               <div class="pv-acc-panel">
-                Instead of relying on a single easily blocked protocol, OryvexVPN races ${protocols.length} specialized routing engines — from local C11 DPI desync to HTTP/3 MASQUE, WireGuard, Fox Relay, Xray, and Towix Auto &amp; country exits, all with unified .ir &amp; custom domain whitelisting.
+                Instead of relying on a single easily blocked protocol, OryvexVPN races ${protocols.length} specialized routing engines — from local C11 DPI desync and Veylo Shield to HTTP/3 MASQUE, WireGuard, Astral Core, SNI Spoofing, Fox Relay, Xray, and Towix Auto &amp; country exits, all with unified .ir &amp; custom domain whitelisting.
               </div>
             </div>
           </div>
 
           <div class="relative overflow-hidden rounded-hero border border-line bg-surface-1 p-2 shadow-elev-2">
-            <img class="block w-full h-auto rounded-[20px] object-cover" src="/assets/images/why-privacy.webp" alt="Nine adaptive glass routing conduits converging into a royal blue optical core" width="1200" height="900" loading="lazy">
+            <img class="block w-full h-auto rounded-[20px] object-cover" src="/assets/images/why-privacy.webp" alt="Eleven adaptive glass routing conduits converging into a royal blue optical core" width="1200" height="900" loading="lazy">
             <div class="absolute bottom-5 left-5 right-5 flex flex-wrap gap-3" aria-hidden="true">
               <div class="flex items-center gap-3 rounded-card border border-line bg-surface-1 px-4 py-2.5 shadow-elev-1">
                 <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-wash text-brand-ink border border-brand-border">
@@ -630,7 +650,7 @@ function buildHome() {
                 <div class="card-top">
                   <div class="proto-head">
                     <img class="proto-icon" src="/assets/protocols/${p.icon}" alt="" width="40" height="40">
-                    <div><h3 class="t-h2">${esc(p.name)}</h3><span class="t-cap">${esc(p.category)} · ${esc(p.hop)}</span></div>
+                    <div><h3 class="t-h2">${esc(p.name)}</h3><span class="t-cap">${esc(String(p.category || '').toLowerCase() === String(p.hop || '').toLowerCase() ? p.category : `${p.category} · ${p.hop}`)}</span></div>
                   </div>
                   <a class="btn btn-primary btn-sm" href="/protocols/${p.id}/">Deep dive →</a>
                 </div>
@@ -804,7 +824,7 @@ function buildDownloads() {
               <p id="ox-dl-win-meta" class="t-small mono"><span class="skel skel-line-sm" aria-label="Loading"></span></p>
             </div>
             <div class="pt-4">
-              <a id="ox-dl-win" class="btn btn-primary w-full sm:w-auto" href="/download/latest/windows">Download Windows Installer</a>
+              <a id="ox-dl-win" class="btn btn-primary w-full sm:w-auto" href="${esc(LIVE_WIN_URL)}" rel="noopener noreferrer">Download Windows Installer</a>
             </div>
           </article>
           <article class="card justify-between hover:border-brand-border">
@@ -815,7 +835,7 @@ function buildDownloads() {
               <p id="ox-dl-android-meta" class="t-small mono"><span class="skel skel-line-sm" aria-label="Loading"></span></p>
             </div>
             <div class="pt-4">
-              <a id="ox-dl-android" class="btn btn-primary w-full sm:w-auto" href="/download/latest/android">Download Android APK</a>
+              <a id="ox-dl-android" class="btn btn-primary w-full sm:w-auto" href="${esc(LIVE_ANDROID_URL)}" rel="noopener noreferrer">Download Android APK</a>
             </div>
           </article>
         </div>
@@ -830,7 +850,7 @@ function buildDownloads() {
           <p class="t-small max-w-2xl">Checksum manifests are listed separately from installer buttons. Download the SHA-256 file below and compare it against your local binary.</p>
         </div>
         <div id="ox-checksum-list" class="flex flex-wrap gap-3">
-          <a class="btn btn-ghost btn-sm" href="https://github.com/TernuxPJ/OryvexVPN/releases/latest" rel="noopener noreferrer">View SHA-256 checksums on GitHub Releases</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest" rel="noopener noreferrer">View SHA-256 checksums on GitHub Releases</a>
         </div>
         <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div class="card">
@@ -853,7 +873,7 @@ function buildDownloads() {
             <thead><tr><th>Platform</th><th>Minimum OS</th><th>Architecture</th><th>Archive</th></tr></thead>
             <tbody>
               <tr><td data-label="Platform" class="font-medium text-ink">Windows</td><td data-label="Minimum OS">Windows 10 (1903+) / 11</td><td data-label="Architecture" class="mono">x86_64</td><td data-label="Archive"><a class="text-brand-ink hover:underline" href="/changelog/">Changelog &amp; history</a></td></tr>
-              <tr><td data-label="Platform" class="font-medium text-ink">Android</td><td data-label="Minimum OS">Android 7.0 (API 24+)</td><td data-label="Architecture" class="mono">arm64-v8a / armeabi-v7a</td><td data-label="Archive"><a class="text-brand-ink hover:underline" href="https://github.com/TernuxPJ/OryvexVPN/releases" rel="noopener noreferrer">All GitHub Releases</a></td></tr>
+              <tr><td data-label="Platform" class="font-medium text-ink">Android</td><td data-label="Minimum OS">Android 7.0 (API 24+)</td><td data-label="Architecture" class="mono">arm64-v8a / armeabi-v7a</td><td data-label="Archive"><a class="text-brand-ink hover:underline" href="https://github.com/TernuxPJ/OryvexVirtualVP/releases" rel="noopener noreferrer">All GitHub Releases</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -873,7 +893,7 @@ function buildDownloads() {
   );
 }
 
-// === 3. PROTOCOLS INDEX + 9 DETAIL PAGES ===
+// === 3. PROTOCOLS INDEX + 11 DETAIL PAGES ===
 function buildProtocols() {
   const r = routes.find((x) => x.id === 'protocols');
   const cards = protocols
@@ -884,7 +904,7 @@ function buildProtocols() {
           <img class="proto-icon" src="/assets/protocols/${p.icon}" alt="" width="38" height="38" loading="lazy">
           <div>
             <h2 class="t-h3">${esc(p.name)}</h2>
-            <span class="t-cap">${esc(p.category)} · ${esc(p.hop)}</span>
+            <span class="t-cap">${esc(String(p.category || '').toLowerCase() === String(p.hop || '').toLowerCase() ? p.category : `${p.category} · ${p.hop}`)}</span>
           </div>
         </div>
         <p class="t-small">${esc(p.description)}</p>
@@ -941,7 +961,7 @@ function buildProtocols() {
             <div class="proto-head">
               <img class="proto-icon" src="/assets/protocols/${p.icon}" alt="" width="44" height="44">
               <div>
-                <span class="t-cap">${esc(p.category)} · ${esc(p.hop)}</span>
+                <span class="t-cap">${esc(String(p.category || '').toLowerCase() === String(p.hop || '').toLowerCase() ? p.category : `${p.category} · ${p.hop}`)}</span>
                 <h1 class="t-h1">${esc(p.name)}</h1>
               </div>
             </div>
@@ -1099,7 +1119,7 @@ function buildLocations() {
   }
 }
 
-// === 5. BYPASS INDEX + 9 ROUTE PAGES ===
+// === 5. BYPASS INDEX + 11 ROUTE PAGES ===
 function buildBypass() {
   const r = routes.find((x) => x.id === 'bypass');
 
@@ -1251,7 +1271,7 @@ function buildStatus() {
         </div>
         <details class="faq-item mt-8">
           <summary>How we check service health</summary>
-          <div class="faq-body"><p class="t-small">Each component is probed live against the Cloudflare edge worker, D1 database, release mirror feed, and bypass directory. Raw JSON is available at <a href="/api/health">/api/health</a>.</p></div>
+          <div class="faq-body"><p class="t-small">Each component is probed live against the static edge API, Astral Core &amp; Towix jsDelivr mirrors, and GitHub Releases feed. Raw JSON is available at <a href="/api/health">/api/health</a>.</p></div>
         </details>
       </div>
     </section>`;
@@ -1277,15 +1297,15 @@ function buildPrivacy() {
         <div class="mb-10 flex flex-col gap-3">
           <span class="t-cap">Last updated ${esc(BUILD_DATE)}</span>
           <h1 class="t-h1">Privacy Policy</h1>
-          <p class="t-lead">Plain-language summary: the OryvexVPN desktop and Android apps collect zero telemetry, zero browsing history, and zero third-party analytics. This website's Cloudflare Worker stores minimal operational security records in D1 with strict retention limits described below.</p>
+          <p class="t-lead">Plain-language summary: the OryvexVPN desktop and Android apps and this 100% static website collect zero telemetry, zero browsing history, zero server-side IP logs, and zero third-party analytics.</p>
         </div>
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-[240px_minmax(0,1fr)] items-start">
           <aside class="card lg:sticky lg:top-24 p-5" aria-label="Table of contents">
             <strong class="text-xs font-semibold uppercase tracking-widest text-ink">Contents</strong>
             <ul class="mt-2 flex flex-col gap-2 list-none p-0 m-0 text-sm">
               <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="#client-app">1. OryvexVPN Client App</a></li>
-              <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="#website-d1">2. Website &amp; Worker D1 Storage</a></li>
-              <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="#retention">3. Automated Retention &amp; Cleanup</a></li>
+              <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="#static-hosting">2. 100% Static Website Hosting</a></li>
+              <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="#myip-diagnostics">3. Client-Side MyIP Diagnostics</a></li>
               <li><a class="text-ink-2 no-underline transition-colors hover:text-brand-ink" href="#third-parties">4. Third-Party Services</a></li>
             </ul>
           </aside>
@@ -1295,25 +1315,18 @@ function buildPrivacy() {
               <p class="text-sm sm:text-base leading-relaxed text-ink-2">OryvexVPN runs locally on Windows and Android. It does not require an account, does not embed analytics or advertising SDKs, and does not transmit your browsing history or DNS queries to Oryvex servers.</p>
               <p class="text-sm sm:text-base leading-relaxed text-ink-2">Periodic update, notice, and exit-directory checks make standard read-only HTTPS requests to <code>oryvex.top</code> (or the public GitHub mirror if unreachable).</p>
             </section>
-            <section id="website-d1" class="card scroll-mt-24">
-              <h2 class="t-h2">2. Website &amp; Worker D1 Storage</h2>
-              <p class="text-sm sm:text-base leading-relaxed text-ink-2">To protect the website and download proxy from abuse, the Cloudflare Worker maintains minimal operational tables in Cloudflare D1 (verifiable in <code>schema.sql</code>):</p>
+            <section id="static-hosting" class="card scroll-mt-24">
+              <h2 class="t-h2">2. 100% Static Website Hosting</h2>
+              <p class="text-sm sm:text-base leading-relaxed text-ink-2">This website is served 100% statically via GitHub Pages with <strong>zero backend server, zero Cloudflare Worker, and zero database</strong>:</p>
               <ul class="prose-list">
-                <li><strong><code>traffic_ip_stats</code></strong>: Aggregated request counters, country/city edge metadata, and last-seen path per client IP for DDoS monitoring.</li>
-                <li><strong><code>blocked_ips</code></strong>: Manually blocked abusive IP addresses until removed by an administrator.</li>
-                <li><strong><code>rate_limits</code></strong>: Short-lived 15-minute buckets used to rate-limit failed admin login attempts across Worker isolates.</li>
-                <li><strong><code>audit_logs</code></strong>: Administrative action logs (login, settings updates, cache purges) for the Admin Console.</li>
-                <li><strong><code>live_viewers</code></strong>: Anonymous random session token (stored only in browser <code>sessionStorage</code>, zero IP address) to display the live online viewer count; automatically pruned after 5 minutes.</li>
+                <li><strong>Zero server-side logging</strong>: OryvexVPN does not collect, store, or process visitor IP addresses, cookies, or usage profiles.</li>
+                <li><strong>Zero trackers</strong>: No analytics scripts, advertising pixels, fingerprinting libraries, or external font CDNs are loaded.</li>
+                <li><strong>Local preference only</strong>: Your dark/light theme choice is saved solely inside your browser's <code>localStorage</code>.</li>
               </ul>
             </section>
-            <section id="retention" class="card scroll-mt-24">
-              <h2 class="t-h2">3. Automated Retention &amp; Cleanup</h2>
-              <p class="text-sm sm:text-base leading-relaxed text-ink-2">A scheduled Cloudflare Worker cron trigger runs daily at <code>03:00 UTC</code> to enforce automatic data retention:</p>
-              <ul class="prose-list">
-                <li><code>rate_limits</code> rows are purged as soon as their 15-minute window expires.</li>
-                <li><code>traffic_ip_stats</code> rows older than <strong>30 days</strong> are permanently deleted.</li>
-                <li><code>audit_logs</code> rows older than <strong>90 days</strong> are permanently deleted.</li>
-              </ul>
+            <section id="myip-diagnostics" class="card scroll-mt-24">
+              <h2 class="t-h2">3. Client-Side MyIP Diagnostics</h2>
+              <p class="text-sm sm:text-base leading-relaxed text-ink-2">When you visit <code>/myip/</code>, all IPv4/IPv6, GeoIP, reverse PTR, and WebRTC checks execute directly from your browser without passing through any Oryvex backend server. Results remain strictly in your browser memory and are never logged by OryvexVPN.</p>
             </section>
             <section id="third-parties" class="card scroll-mt-24">
               <h2 class="t-h2">4. Third-Party Services</h2>
@@ -1361,7 +1374,7 @@ function buildAbout() {
           <h2 class="t-h2" data-setting="creator_name" dir="auto">Built by Muvixo</h2>
           <p class="t-lead" data-setting="creator_bio" dir="auto">Independent privacy engineering focused on reliable, privacy-first tools for users behind restrictive firewalls.</p>
           <div class="mt-2 flex flex-wrap gap-3">
-            <a class="btn btn-primary" href="https://github.com/TernuxPJ/OryvexVPN/releases" rel="noopener noreferrer">GitHub Releases</a>
+            <a class="btn btn-primary" href="https://github.com/TernuxPJ/OryvexVirtualVP/releases" rel="noopener noreferrer">GitHub Releases</a>
             <a class="btn btn-ghost" href="/downloads/">Download Client</a>
           </div>
         </div>
@@ -1380,91 +1393,191 @@ function buildAbout() {
   );
 }
 
-// === 11. MYIP DIAGNOSTIC (myip.oryvex.top -> public/myip/index.html) ===
+// === 11. WHATISMYIPADDRESS FULL DIAGNOSTIC SUITE (oryvex.top/myip/ — GitHub Pages, Zero Worker) ===
 function buildMyIp() {
-  const bodyHtml = `
-    <section class="py-12 sm:py-16">
-      <div class="wrap">
-        <div class="mb-8 flex flex-col items-start gap-3">
-          <span id="myip-status" class="pill pill-brand"><span class="dot" aria-hidden="true"></span>Checking connection…</span>
-          <h1 class="t-h1">MyIP Edge Diagnostic</h1>
-          <p class="t-lead">Instant edge diagnostic for your public IP address, country, city, ISP/ASN, Cloudflare edge colo, and timezone.</p>
-        </div>
-        <div class="card items-start gap-5 border-line bg-surface-1 p-7 sm:p-10">
-          <span class="t-cap">Public IP Address</span>
-          <div id="myip-value" class="font-mono text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink break-all">Checking…</div>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button type="button" id="myip-copy" class="btn btn-primary" data-copy="">Copy IP</button>
-            <button type="button" id="myip-retry" class="btn btn-secondary">Recheck</button>
-            <a class="btn btn-ghost" href="${ORIGIN}/downloads/">Download OryvexVPN</a>
+  // Ensure all protocol icons from apps/shared/assets/protocols are bundled into public/assets/protocols
+  const srcProtoDir = path.resolve(ROOT, '../../apps/shared/assets/protocols');
+  const dstProtoDir = path.join(PUB, 'assets/protocols');
+  if (fs.existsSync(srcProtoDir)) {
+    fs.mkdirSync(dstProtoDir, { recursive: true });
+    for (const f of fs.readdirSync(srcProtoDir)) {
+      if (f.endsWith('.svg')) {
+        const srcFile = path.join(srcProtoDir, f);
+        const dstFile = path.join(dstProtoDir, f);
+        if (!fs.existsSync(dstFile) || !fs.readFileSync(srcFile).equals(fs.readFileSync(dstFile))) {
+          fs.copyFileSync(srcFile, dstFile);
+        }
+      }
+    }
+  }
+
+  // Ensure all 258 country flags from apps/shared/assets/flags are bundled into public/assets/flags
+  const srcFlagsDir = path.resolve(ROOT, '../../apps/shared/assets/flags');
+  const dstFlagsDir = path.join(PUB, 'assets/flags');
+  if (fs.existsSync(srcFlagsDir)) {
+    fs.mkdirSync(dstFlagsDir, { recursive: true });
+    for (const f of fs.readdirSync(srcFlagsDir)) {
+      if (f.endsWith('.png') || f.endsWith('.svg')) {
+        const srcFile = path.join(srcFlagsDir, f);
+        const dstFile = path.join(dstFlagsDir, f);
+        if (!fs.existsSync(dstFile)) {
+          fs.copyFileSync(srcFile, dstFile);
+        }
+      }
+    }
+  }
+
+  const myipScriptTag = `<script src="/assets/js/myip.${myipJsHash}.js" defer></script>`;
+
+  const providersCatalog = {
+    ok: true,
+    service: 'WhatIsMyIPAddress',
+    domain: ORIGIN,
+    hosting: 'GitHub Pages (zero Cloudflare Worker)',
+    flags_base_url: `${ORIGIN}/assets/flags/`,
+    providers: [
+      { id: 'seeip', name: 'SeeIP GeoIP', host: 'api.seeip.org', path: '/geoip', url: 'https://api.seeip.org/geoip', cors: true, key_required: false },
+      { id: 'ipquery', name: 'IPQuery', host: 'api.ipquery.io', path: '/?format=json', url: 'https://api.ipquery.io/?format=json', cors: true, key_required: false },
+      { id: 'ipwhois', name: 'ipwho.is', host: 'ipwho.is', path: '/', url: 'https://ipwho.is/', cors: true, key_required: false },
+      { id: 'freeipapi', name: 'FreeIPAPI', host: 'freeipapi.com', path: '/api/json', url: 'https://freeipapi.com/api/json', cors: true, key_required: false },
+      { id: 'geojs', name: 'GeoJS', host: 'get.geojs.io', path: '/v1/ip/geo.json', url: 'https://get.geojs.io/v1/ip/geo.json', cors: true, key_required: false },
+      { id: 'ipsb', name: 'IP.SB', host: 'api.ip.sb', path: '/geoip', url: 'https://api.ip.sb/geoip', cors: true, key_required: false },
+      { id: 'ipify4', name: 'ipify IPv4', host: 'api.ipify.org', path: '/?format=json', url: 'https://api.ipify.org?format=json', cors: true, key_required: false },
+      { id: 'ipify6', name: 'ipify IPv6', host: 'api6.ipify.org', path: '/?format=json', url: 'https://api6.ipify.org?format=json', cors: true, key_required: false }
+    ]
+  };
+  const providersJson = JSON.stringify(providersCatalog, null, 2) + '\n';
+  outputs.set('myip/api/providers.json', providersJson);
+  outputs.set('api/providers.json', providersJson);
+
+  const dashboardBody = `
+    <div id="myip-root" data-myip-mode="dashboard">
+      <section class="py-12 sm:py-16">
+        <div class="wrap">
+          <div class="mb-8 flex flex-col items-start gap-3">
+            <span class="pill pill-brand"><span class="dot" aria-hidden="true"></span><span id="myip-status-pill">Checking connection…</span></span>
+            <h1 class="t-h1">MyIP Edge Diagnostic</h1>
+            <p class="t-lead">Instant diagnostic for your public IPv4/IPv6 address, country flag, city, ISP/ASN, timezone, and WebRTC status — zero server logging.</p>
+          </div>
+          <div class="card items-start gap-5 border-line bg-surface-1 p-7 sm:p-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="t-cap">Public IP Address</span>
+              <span class="inline-flex items-center gap-2 rounded-pill border border-line bg-surface-2 px-3 py-0.5 text-xs font-medium text-ink">
+                <img id="myip-flag" src="/assets/flags/us.png" alt="Country flag" class="hidden h-5 w-7 rounded-md object-cover" width="24" height="16">
+                <span id="myip-country">Detecting…</span>
+              </span>
+            </div>
+            <div id="myip-main-ip" class="font-mono text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink break-all">Checking…</div>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" id="myip-copy-ip-btn" class="btn btn-primary">Copy IP</button>
+              <button type="button" id="myip-refresh-btn" class="btn btn-secondary">Recheck My IP</button>
+              <a class="btn btn-ghost" href="/myip/api/">JSON API</a>
+              <a class="btn btn-ghost" href="/downloads/">Download OryvexVPN</a>
+            </div>
+            <form id="myip-lookup-form" class="mt-2 flex w-full max-w-md flex-wrap items-center gap-2" autocomplete="off">
+              <input id="myip-lookup-input" type="text" inputmode="url" placeholder="Lookup any IPv4 or IPv6 (e.g. 1.1.1.1)" aria-label="Lookup any IPv4 or IPv6 address" class="min-w-[200px] flex-1 rounded-ctrl border border-line bg-surface-2 px-3.5 py-2 font-mono text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none">
+              <button type="submit" class="btn btn-secondary btn-sm">Lookup IP</button>
+            </form>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="py-6 sm:py-10">
-      <div class="wrap grid grid-cols-1 gap-6 md:grid-cols-2">
-        <article class="card">
-          <span class="t-cap">Location</span>
-          <h2 class="t-h3">Country, City &amp; Region</h2>
-          <p id="myip-loc" class="font-display text-lg font-semibold text-ink">Loading…</p>
-          <p id="myip-tz" class="t-small mono">Timezone: —</p>
-        </article>
-        <article class="card">
-          <span class="t-cap">Network</span>
-          <h2 class="t-h3">ISP / ASN &amp; Edge Colo</h2>
-          <p id="myip-net" class="font-display text-lg font-semibold text-ink">Loading…</p>
-          <p id="myip-colo" class="t-small mono">Cloudflare Colo: —</p>
-        </article>
-        <article class="card">
-          <span class="t-cap">Transport</span>
-          <h2 class="t-h3">Protocol &amp; IP Version</h2>
-          <p id="myip-conn" class="font-display text-lg font-semibold text-ink">Loading…</p>
-        </article>
-        <article class="card">
-          <span class="t-cap">Client</span>
-          <h2 class="t-h3">Browser &amp; Language</h2>
-          <p id="myip-browser" class="t-small break-words">Loading…</p>
-        </article>
-      </div>
-    </section>
-    <section class="py-6 sm:py-10">
+      </section>
+
+      <section class="py-6 sm:py-10">
+        <div class="wrap grid grid-cols-1 gap-6 md:grid-cols-2">
+          <article class="card">
+            <span class="t-cap">Location</span>
+            <h2 class="t-h3">Country, City &amp; Coordinates</h2>
+            <p class="font-display text-lg font-semibold text-ink"><span id="myip-city">—</span>, <span id="myip-region">—</span> <span class="text-muted text-sm" id="myip-postal"></span></p>
+            <p class="t-small mono">Timezone: <span id="myip-timezone">—</span> · <span id="myip-coords">—</span></p>
+            <p class="t-small">Currency &amp; Dial: <span id="myip-currency">—</span> · <span id="myip-calling">—</span></p>
+          </article>
+
+          <article class="card">
+            <span class="t-cap">Network</span>
+            <h2 class="t-h3">ISP / ASN &amp; Reverse PTR</h2>
+            <p class="font-display text-lg font-semibold text-ink"><span id="myip-isp">—</span> · <span id="myip-asn">—</span></p>
+            <p class="t-small">Organization: <span id="myip-org">—</span></p>
+            <p class="t-small mono break-all">PTR: <span id="myip-ptr">—</span> · Source: <span id="myip-source">—</span></p>
+          </article>
+
+          <article class="card">
+            <span class="t-cap">Dual-Stack</span>
+            <h2 class="t-h3">IPv4 &amp; IPv6 Detection</h2>
+            <p class="font-display text-lg font-semibold text-ink">Active: <span id="myip-version">—</span></p>
+            <p class="t-small mono break-all">IPv4: <span id="myip-ipv4">—</span></p>
+            <p class="t-small mono break-all">IPv6: <span id="myip-ipv6">—</span></p>
+          </article>
+
+          <article class="card">
+            <span class="t-cap">Privacy &amp; Client</span>
+            <h2 class="t-h3">WebRTC Leak &amp; Browser</h2>
+            <p class="font-display text-lg font-semibold text-ink" id="myip-webrtc">Checking…</p>
+            <p class="t-small">Network Type: <span id="myip-security">—</span></p>
+            <p id="myip-ua" class="t-small break-words text-muted">—</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="py-6 sm:py-10">
+        <div class="wrap">
+          <div class="card">
+            <h2 class="t-h3">Privacy notice</h2>
+            <p class="t-small">All IP, dual-stack, and GeoIP checks run directly from your browser with zero server-side logging and zero Cloudflare Worker dependency. See our <a class="text-brand-ink hover:underline" href="/privacy/">Privacy Policy</a> for details.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    ${myipScriptTag}
+  `;
+
+  outputs.set(
+    'myip/index.html',
+    renderLayout({
+      title: 'MyIP Diagnostic — What is my IP · OryvexVPN',
+      description: 'Check your public IPv4/IPv6 address, country flag, city, ISP/ASN, timezone, and WebRTC status with OryvexVPN MyIP.',
+      urlPath: '/myip/',
+      bodyHtml: dashboardBody,
+    })
+  );
+
+  const apiBody = `
+    <section id="myip-root" data-myip-mode="api" class="py-12 sm:py-16">
       <div class="wrap">
-        <div class="card">
-          <h2 class="t-h3">Privacy notice</h2>
-          <p class="t-small">Location estimates are derived from Cloudflare edge IP geolocation and are approximate. Diagnostic responses are served with <code>Cache-Control: no-store</code>. See our <a class="text-brand-ink hover:underline" href="${ORIGIN}/privacy/">Privacy Policy</a> for Worker operational retention details.</p>
+        <div class="mb-8 flex flex-col items-start gap-3">
+          <span class="pill pill-brand"><span class="dot" aria-hidden="true"></span><span id="myip-api-status">Loading live JSON…</span></span>
+          <h1 class="t-h1">Live MyIP JSON API</h1>
+          <p class="t-lead">Normalized visitor IP, country flag URL, dual-stack IPv4/IPv6, city, ISP, and ASN payload.</p>
+        </div>
+        <div class="card gap-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <a class="btn btn-secondary btn-sm" href="/myip/">Back to MyIP</a>
+            <button id="myip-api-refresh-btn" type="button" class="btn btn-primary btn-sm">Refresh</button>
+            <button id="myip-api-copy-btn" type="button" class="btn btn-secondary btn-sm">Copy JSON</button>
+            <button id="myip-api-download-btn" type="button" class="btn btn-ghost btn-sm">Download .json</button>
+            <a class="btn btn-ghost btn-sm" href="/myip/api/?format=raw">Raw View</a>
+            <a class="btn btn-ghost btn-sm" href="/myip/api/providers.json">providers.json</a>
+          </div>
+          <pre id="myip-json-pre" class="overflow-x-auto rounded-ctrl border border-line bg-surface-2 p-5 font-mono text-xs sm:text-sm text-ink">{}</pre>
         </div>
       </div>
-    </section>`;
+    </section>
+    ${myipScriptTag}
+  `;
 
-  let html = renderLayout({
-    title: 'MyIP Diagnostic — What is my IP · OryvexVPN',
-    description: 'Check your public IPv4/IPv6 address, country, city, ISP/ASN, Cloudflare colo, and timezone with OryvexVPN MyIP.',
-    urlPath: '/',
-    bodyHtml,
-  });
-
-  html = html
-    .replaceAll('href="/downloads/"', `href="${ORIGIN}/downloads/"`)
-    .replaceAll('href="/protocols/"', `href="${ORIGIN}/protocols/"`)
-    .replaceAll('href="/locations/"', `href="${ORIGIN}/locations/"`)
-    .replaceAll('href="/bypass/"', `href="${ORIGIN}/bypass/"`)
-    .replaceAll('href="/changelog/"', `href="${ORIGIN}/changelog/"`)
-    .replaceAll('href="/api/changelog.xml"', `href="${ORIGIN}/api/changelog.xml"`)
-    .replaceAll('href="/status/"', `href="${ORIGIN}/status/"`)
-    .replaceAll('href="/faq/"', `href="${ORIGIN}/faq/"`)
-    .replaceAll('href="/about/"', `href="${ORIGIN}/about/"`)
-    .replaceAll('href="/privacy/"', `href="${ORIGIN}/privacy/"`)
-    .replaceAll('href="/"', `href="${ORIGIN}/"`)
-    .replace('</body>', `  <script defer src="${myipJsHref}"></script>\n</body>`);
-
-  outputs.set('myip/index.html', html);
+  outputs.set(
+    'myip/api/index.html',
+    renderLayout({
+      title: 'Live JSON API · MyIP · OryvexVPN',
+      description: 'Live normalized JSON IP, GeoIP, flag, dual-stack, and ASN payload on GitHub Pages.',
+      urlPath: '/myip/api/',
+      bodyHtml: apiBody,
+    })
+  );
 }
-
-// === 12. ERROR PAGES (404, 500, 503) ===
 function buildErrorPages() {
   for (const [code, heading, desc] of [
     ['404', 'Page not found', 'The URL you requested does not exist on OryvexVPN or may have moved.'],
-    ['500', 'Internal server error', 'The OryvexVPN edge worker encountered an unexpected error. Please retry shortly.'],
+    ['500', 'Internal server error', 'The OryvexVPN site encountered an unexpected error. Please retry shortly.'],
     ['503', 'Service temporarily unavailable', 'OryvexVPN is undergoing brief maintenance or experiencing elevated load. Please try again in a few minutes.'],
   ]) {
     const bodyHtml = `
@@ -1492,6 +1605,239 @@ function buildErrorPages() {
         noindex: true,
       })
     );
+  }
+}
+
+
+// === 12B. STATIC GITHUB-REPO API & MIRROR FILES (ZERO WORKER COST) ===
+function parseNoticeTxt(raw, type) {
+  const text = String(raw || '').replace(/\r\n/g, '\n').trim();
+  if (!text) return [];
+  const entries = [];
+  const blocks = text.split(/\n\s*\n+/);
+  let idx = 1;
+  for (const block of blocks) {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) continue;
+    let first = lines[0];
+    if (/^\d+\.$/.test(first) && lines.length > 1) {
+      first = lines.slice(1).join(' ');
+    } else {
+      first = first.replace(/^\d+\.\s*/, '');
+      if (lines.length > 1) first += ' ' + lines.slice(1).join(' ');
+    }
+    const colon = first.indexOf(':');
+    const title = colon >= 0 ? first.slice(0, colon).trim() : type.toUpperCase();
+    const body = colon >= 0 ? first.slice(colon + 1).trim() : first.trim();
+    if (!body && !title) continue;
+    entries.push({ id: `${type}-${idx++}`, type, title, body, enabled: 1 });
+  }
+  return entries;
+}
+
+function parseMaintenanceTxt(raw) {
+  const text = String(raw || '').replace(/\r\n/g, '\n').trim();
+  const statusMatch = text.match(/^\s*status\s*:\s*(on|off|true|false|1|0)\b/im);
+  const st = statusMatch ? statusMatch[1].toLowerCase() : 'off';
+  const active = st === 'on' || st === 'true' || st === '1';
+  const rest = text.replace(/^\s*status\s*:[^\n]*\n*/im, '').trim();
+  const lines = rest.split('\n').map((l) => l.trim()).filter(Boolean);
+  let title = 'Scheduled Maintenance';
+  let message = 'We are upgrading our infrastructure and will be back shortly.';
+  if (lines.length >= 2 && lines[0].endsWith(':')) {
+    title = lines[0].replace(/:+$/, '').trim() || title;
+    message = lines.slice(1).join('\n').trim();
+  } else if (lines.length >= 1) {
+    message = lines.join('\n').trim();
+  }
+  return { ok: true, active, status: active ? 'on' : 'off', title, message };
+}
+
+function parseChangelogTxt(raw) {
+  const text = String(raw || '').replace(/\r\n/g, '\n').trim();
+  if (!text) return [];
+  const entries = [];
+  let cur = null;
+  for (const rawLine of text.split('\n')) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const hdr = line.match(/^\[v?([^\]]+)\]\s*(.*)$/);
+    if (hdr) {
+      if (cur) entries.push(cur);
+      cur = { version: hdr[1].trim(), date: hdr[2].trim(), items: [] };
+      continue;
+    }
+    if (cur) {
+      const m = line.match(/^([+\-*!])\s+(.*)$/);
+      cur.items.push(m ? { prefix: m[1], text: m[2].trim() } : { prefix: '+', text: line });
+    }
+  }
+  if (cur) entries.push(cur);
+  return entries;
+}
+
+function xmlEscape(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildStaticApiAndRepoMirror() {
+  const repoRoot = path.resolve(ROOT, '..', '..');
+  const readRepoFile = (rel, fallback = '') => {
+    const p = path.join(repoRoot, rel);
+    return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : fallback;
+  };
+
+  // 1. Notices (/notice/{info,success,warn,error}.txt + /api/notices)
+  const allNotices = [];
+  for (const t of ['error', 'warn', 'info', 'success']) {
+    const raw = readRepoFile(`notice/${t}.txt`, '');
+    outputs.set(`notice/${t}.txt`, raw);
+    allNotices.push(...parseNoticeTxt(raw, t));
+  }
+  outputs.set('api/notices', JSON.stringify({ ok: true, source: 'github-pages', notices: allNotices }, null, 2) + '\n');
+
+  // 2. Maintenance (/maintenance/maintenance.txt + /api/maintenance)
+  const rawMaint = readRepoFile(
+    'maintenance/maintenance.txt',
+    'status: off\n\nScheduled Maintenance:\nWe are upgrading our infrastructure and will be back shortly.\n'
+  );
+  const maintenance = parseMaintenanceTxt(rawMaint);
+  outputs.set('maintenance/maintenance.txt', rawMaint);
+  outputs.set('api/maintenance', JSON.stringify(maintenance, null, 2) + '\n');
+
+  // 3. Changelogs (/changelogs/changelog.txt + /api/changelogs + /api/changelog.xml)
+  const rawCl = readRepoFile('changelogs/changelog.txt', '');
+  const parsedCl = parseChangelogTxt(rawCl);
+  const changelogs = parsedCl.length ? parsedCl : (Array.isArray(snapshot.changelogs) ? snapshot.changelogs : []);
+  outputs.set('changelogs/changelog.txt', rawCl);
+  outputs.set('api/changelogs', JSON.stringify({ ok: true, source: 'github-pages', entries: changelogs }, null, 2) + '\n');
+
+  const rssItems = changelogs
+    .map((e) => {
+      const desc = (e.items || []).map((i) => `${i.prefix || '+'} ${i.text || ''}`).join('\n');
+      return `    <item>\n      <title>OryvexVPN v${xmlEscape(e.version)}</title>\n      <link>${ORIGIN}/changelog/</link>\n      <guid isPermaLink="false">oryvex-v${xmlEscape(e.version)}</guid>\n      <description>${xmlEscape(desc)}</description>\n    </item>`;
+    })
+    .join('\n');
+  outputs.set(
+    'api/changelog.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>OryvexVPN Changelog</title>\n    <link>${ORIGIN}/changelog/</link>\n    <description>Release history for OryvexVPN</description>\n${rssItems}\n  </channel>\n</rss>\n`
+  );
+
+  // 4. Release info (/api/release) — links straight to public Mirror GitHub Releases
+  const snapRel = snapshot.release || {};
+  const tag = String(snapRel.tag || '').trim();
+  const mirrorRepo = 'TernuxPJ/OryvexVirtualVP';
+  const releaseAssets = Array.isArray(snapRel.assets)
+    ? snapRel.assets.map((a) => {
+        const dlUrl =
+          a.browser_download_url ||
+          a.downloadUrl ||
+          a.download_url ||
+          (tag && a.name ? `https://github.com/${mirrorRepo}/releases/download/${tag}/${a.name}` : '');
+        return {
+          id: a.id || 0,
+          name: a.name || '',
+          size: a.size || 0,
+          downloadUrl: dlUrl,
+          download_url: dlUrl,
+          browser_download_url: dlUrl,
+        };
+      })
+    : [];
+  const releaseObj = {
+    ok: true,
+    source: 'github-pages',
+    tag,
+    tag_name: tag,
+    name: snapRel.name || (tag ? `OryvexVPN ${tag}` : 'OryvexVPN'),
+    published_at: snapRel.publishedAt || snapshot.generated_at || '',
+    html_url: tag ? `https://github.com/${mirrorRepo}/releases/tag/${tag}` : `${ORIGIN}/downloads/`,
+    page_url: `${ORIGIN}/downloads/`,
+    assets: releaseAssets,
+  };
+  outputs.set('api/release', JSON.stringify(releaseObj, null, 2) + '\n');
+
+  // 5. Unified App Sync (/api/app-sync)
+  const appSync = {
+    ok: true,
+    source: 'github-pages',
+    updated_at: snapshot.generated_at || '',
+    maintenance,
+    notices: allNotices,
+    release: releaseObj,
+  };
+  outputs.set('api/app-sync', JSON.stringify(appSync, null, 2) + '\n');
+
+  // 6. Site Config & Bootstrap (/api/site-config, /api/boot, /api/bootstrap)
+  const settings = {
+    ...(snapshot.settings || {}),
+    maintenance_enabled: maintenance.active ? '1' : '0',
+    maintenance_title: maintenance.title,
+    maintenance_message: maintenance.message,
+  };
+  const bootPayload = {
+    ok: true,
+    source: 'github-pages',
+    settings,
+    notices: allNotices,
+    faqs: Array.isArray(snapshot.faqs) ? snapshot.faqs : [],
+    changelogs,
+    release: releaseObj,
+    maintenance,
+  };
+  const bootJson = JSON.stringify(bootPayload, null, 2) + '\n';
+  outputs.set('api/boot', bootJson);
+  outputs.set('api/bootstrap', bootJson);
+  outputs.set(
+    'api/site-config',
+    JSON.stringify({ ok: true, source: 'github-pages', settings, notices: allNotices, faqs: bootPayload.faqs }, null, 2) + '\n'
+  );
+
+  // 7. Static Health / Status (/api/health, /api/status)
+  const healthJson =
+    JSON.stringify(
+      {
+        ok: true,
+        status: maintenance.active ? 'maintenance' : 'operational',
+        mode: 'github-pages-static',
+        myip: `${ORIGIN}/myip/`,
+        updated_at: snapshot.generated_at || '',
+      },
+      null,
+      2
+    ) + '\n';
+  outputs.set('api/health', healthJson);
+  outputs.set('api/status', healthJson);
+
+  // 8. Personal Relay Worker Scripts (/fox-relay-worker.js, /towix-relay-worker.js, /api/relay/*)
+  const foxWorker = readRepoFile('fox-relay/worker.js', '');
+  if (foxWorker) {
+    outputs.set('fox-relay-worker.js', foxWorker);
+    outputs.set('api/relay/fox-worker.js', foxWorker);
+  }
+  const towixWorker = readRepoFile('towix-relay/worker.js', '');
+  if (towixWorker) {
+    outputs.set('towix-relay-worker.js', towixWorker);
+    outputs.set('api/relay/towix-worker.js', towixWorker);
+  }
+
+  // 9. Towix Exits Mirror (/api/towix/exits, /api/tor/exits, /mirror/tor-exits-cities.json)
+  const rawExits = readRepoFile('mirror/tor-exits-cities.json', '');
+  if (rawExits) {
+    outputs.set('api/towix/exits', rawExits);
+    outputs.set('api/tor/exits', rawExits);
+    outputs.set('mirror/tor-exits-cities.json', rawExits);
+  }
+
+  // 10. Network Config Mirror (/api/network-config, /mirror/network-config.json)
+  const rawNetCfg = readRepoFile('mirror/network-config.json', '');
+  if (rawNetCfg) {
+    outputs.set('api/network-config', rawNetCfg);
+    outputs.set('mirror/network-config.json', rawNetCfg);
   }
 }
 
@@ -1524,6 +1870,7 @@ buildPrivacy();
 buildAbout();
 buildMyIp();
 buildErrorPages();
+buildStaticApiAndRepoMirror();
 buildSeoFiles();
 
 if (CHECK_MODE) {
