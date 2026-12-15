@@ -1,20 +1,22 @@
 <div align="center">
 
-<img src="./branding/banner.jpg" alt="OryvexVPN Banner" width="100%" />
+<img src="./branding/banner.png" alt="OryvexVPN Banner" width="100%" />
 
 <br />
 
 <img src="./branding/oryvexcore-256.png" alt="OryvexVPN Icon" width="88" height="88" />
 
-# OryvexVPN — Official Releases & Mirror
+# OryvexVPN — Official Releases & Live Mirror
 
 **Private, adaptive multi-route VPN & DPI-bypass client for Windows 10/11 (x64) and Android 7.0+ (ARM64 / ARMv7 / Universal APK).**
 
 [![Website](https://img.shields.io/badge/Website-oryvex.top-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://oryvex.top)
 [![Latest Release](https://img.shields.io/badge/Downloads-Latest%20Stable-1D4ED8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest)
-[![Engines](https://img.shields.io/badge/Routing%20Engines-12%20Built--In-0F172A?style=for-the-badge&logo=cloudflare&logoColor=60A5FA)](https://oryvex.top/protocols/)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android-0F172A?style=for-the-badge&logo=windows11&logoColor=60A5FA)](https://oryvex.top/downloads/)
+[![Engines](https://img.shields.io/badge/Routing%20Engines-13%20Built--In-0F172A?style=for-the-badge&logo=cloudflare&logoColor=60A5FA)](https://oryvex.top/protocols/)
+[![Themes](https://img.shields.io/badge/Themes-20%20Flat%20Presets-0F172A?style=for-the-badge&logo=palette&logoColor=60A5FA)](https://oryvex.top/)
 [![Privacy](https://img.shields.io/badge/Telemetry-Zero%20Trackers-10B981?style=for-the-badge&logo=shield&logoColor=white)](https://oryvex.top/privacy/)
+
+[Downloads](#-downloads) · [13 Engines](#-13-adaptive-routing-engines) · [SHARD & Wildcard Whitelist](#-key-capabilities) · [Verify SHA-256](#-verify-your-download-sha-256)
 
 </div>
 
@@ -22,24 +24,60 @@
 
 ## Downloads
 
-Get the latest stable builds directly from **[GitHub Releases](https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest)** or **[oryvex.top/downloads](https://oryvex.top/downloads/)**:
+Get the latest signed stable builds directly from **[GitHub Releases](https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest)** or **[oryvex.top/downloads](https://oryvex.top/downloads/)**:
 
-- **Windows 10 / 11 (x64):** Interactive Setup Installer (`OryvexVPN-Setup-*-x64.exe`)
-- **Android 7.0+:** Universal APK, ARM64-v8a (64-bit), and ARMv7a (32-bit)
-- **Checksums:** Every release includes `SHA256SUMS.txt` and `release-manifest.json` for full binary verification
+| Platform | Package | Notes |
+| :--- | :--- | :--- |
+| **Windows 10 / 11 (x64)** | `OryvexVPN-Setup-*-x64.exe` & Portable `.zip` | Native WinTUN + system proxy + zero port conflicts |
+| **Android 7.0+** | Universal, `arm64-v8a`, `armeabi-v7a` APKs | Full-device `VpnService`, per-app split tunnel, clean Play Protect manifest |
+| **Verification** | `SHA256SUMS.txt` & `release-manifest.json` | Published alongside every release for full binary verification |
 
 ---
 
-## Highlights
+## 13 Adaptive Routing Engines
 
-- **12 Adaptive Routing Engines:** Auto, WireGuard, MASQUE (STUN/QUIC v2 openers + 17-SNI rotation), MASQUE², Gool, Astral Core (MASQUE / WireGuard / Gool / MIM with 45+ exit countries), Towix (53+ exit countries), SNI Spoofing (packet-level fake TLS ClientHello + 50 Mirror/Built-in clean SNIs), C11 DPI Bypass v2, Veylo local privacy shield, Fox, and Xray.
-- **Automated 6-Hour Directory & Mirror Sync:** Live mirror data (`mirror/network-config.json`, `mirror/astral-servers.dat`, `mirror/astral-countries.json`, and Towix exits) is refreshed automatically every 6 hours via `oryvex-scheduler` with full built-in offline fallbacks inside the app.
-- **Zero Trackers & Offline-First:** No third-party analytics, no ads, bundled fonts and icons, and verified SHA-256 checksums on every build.
+| Icon | # | Engine | Architecture |
+| :---: | :-: | :--- | :--- |
+| <img src="./assets/protocols/auto.svg" width="22" alt="Auto" /> | 1 | **Auto** | Adaptive failover across WireGuard, MASQUE, MASQUE², and Gool |
+| <img src="./assets/protocols/wg.svg" width="22" alt="WireGuard" /> | 2 | **WireGuard** | High-speed UDP tunnel with automated Cloudflare endpoint scanning |
+| <img src="./assets/protocols/masque.svg" width="22" alt="MASQUE" /> | 3 | **MASQUE** | HTTP/3 (QUIC) & HTTP/2 HTTPS-camouflaged tunnel with 17-SNI rotation |
+| <img src="./assets/protocols/mim.svg" width="22" alt="MASQUE²" /> | 4 | **MASQUE² (MIM)** | Double-hop MASQUE-over-MASQUE routing |
+| <img src="./assets/protocols/gool.svg" width="22" alt="Gool" /> | 5 | **Gool** | WireGuard encapsulated inside MASQUE |
+| <img src="./assets/protocols/bypass.svg" width="22" alt="Bypass" /> | 6 | **Bypass** | Zero-hop native C11 DPI Bypass v2 + encrypted DoH |
+| <img src="./assets/protocols/veylo.svg" width="22" alt="Veylo" /> | 7 | **Veylo** | Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists) |
+| <img src="./assets/protocols/fox.svg" width="22" alt="Fox" /> | 8 | **Fox** | Native Firefox Account VPN bridge with personal Cloudflare relay |
+| <img src="./assets/protocols/towix.svg" width="22" alt="Towix" /> | 9 | **Towix** | Obfuscated onion engine with warm-cache resume & **53+ exit countries** |
+| <img src="./assets/protocols/xray.svg" width="22" alt="Xray" /> | 10 | **Xray** | VLESS, VMess, Trojan, Shadowsocks, Reality & subscription importer |
+| <img src="./assets/protocols/shard.svg" width="22" alt="SHARD" /> | 11 | **SHARD** | 22-source pool (up to 5,000 nodes) × 50 live Cloudflare edges, 8-wave real-test failover |
+| <img src="./assets/protocols/astral.svg" width="22" alt="Astral" /> | 12 | **Astral** | Multi-carrier (**MASQUE / WG / Gool / MIM**) + **45+ exit countries** |
+| <img src="./assets/protocols/snispoof.svg" width="22" alt="SNI Spoofing" /> | 13 | **SNI Spoofing** | Rust packet-level fake TLS `ClientHello` SNI injection + 50 Mirror/Built-in clean SNIs |
+
+---
+
+## Key Capabilities
+
+- **SHARD 6-Hour Auto-Pool:** `mirror/shard-nodes.txt` & `mirror/shard-policy.json` are refreshed every 6 hours across 22 curated sources and 50 live Cloudflare edges, backed by built-in offline app snapshots and atomic disk caching.
+- **Global `*.` Wildcard Whitelist & Direct Routing:** Supports `*.domain.com` (root + all subdomains), mid-wildcards (`*.google.*`, `api-*.bank.ir`), pasted URLs, and IP/CIDR across all 13 engines including SHARD and Windows proxy overrides.
+- **20 Curated Flat Themes & Zero Trackers:** Bundled offline typography, crisp SVG protocol icons, zero analytics, and reproducible SHA-256 release manifests.
+
+---
+
+## Verify Your Download (SHA-256)
+
+**Windows (PowerShell):**
+```powershell
+Get-FileHash .\OryvexVPN-Setup-x64.exe -Algorithm SHA256
+```
+
+**Android / Termux / Linux:**
+```bash
+sha256sum OryvexVPN-arm64-v8a.apk
+```
 
 ---
 
 <div align="center">
 
-© **OryvexVPN** · [oryvex.top](https://oryvex.top)
+© **OryvexVPN** · [oryvex.top](https://oryvex.top) · [Releases](https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest)
 
 </div>
