@@ -66,17 +66,3 @@
 * **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
 * **Verification:** `SHA256SUMS.txt` & `release-manifest.json`
 * Primary site: https://oryvex.top/downloads
-
-[v3.0.56] 2026-12-09
-* Windows 10 / 11 (x64): Setup (`.exe`) and Portable (`.zip`).
-* Android 7.0+ (all mobiles): Universal APK, ARM64-v8a (64-bit), and ARMv7a (32-bit).
-* Fox is an unofficial Firefox Account VPN client and is not made,
-* endorsed or supported by Mozilla. Service availability and account
-* eligibility are controlled by Mozilla.
-* `SHA256SUMS.txt` and `release-manifest.json` contain checksums and metadata for all downloads.
-* *Full Changelog**: https://github.com/TernuxPJ/OryvexVPN/compare/v3.0.55...v3.0.56
-
-[v3.0.54] 2026-12-08
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* Primary site: https://oryvex.top/downloads
