@@ -16,7 +16,7 @@
 [![Themes](https://img.shields.io/badge/Themes-20%20Flat%20Presets-0F172A?style=for-the-badge&logo=palette&logoColor=60A5FA)](https://oryvex.top/)
 [![Privacy](https://img.shields.io/badge/Telemetry-Zero%20Trackers-10B981?style=for-the-badge&logo=shield&logoColor=white)](https://oryvex.top/privacy/)
 
-[Downloads](#-downloads) · [13 Engines](#-13-adaptive-routing-engines) · [SHARD & Wildcard Whitelist](#-key-capabilities) · [Verify SHA-256](#-verify-your-download-sha-256)
+[Downloads](#-downloads) · [14 Engines](#-13-adaptive-routing-engines) · [SHARD & Wildcard Whitelist](#-key-capabilities) · [Verify SHA-256](#-verify-your-download-sha-256)
 
 </div>
 
@@ -34,7 +34,7 @@ Get the latest signed stable builds directly from **[GitHub Releases](https://gi
 
 ---
 
-## 13 Adaptive Routing Engines
+## 14 Adaptive Routing Engines
 
 | Icon | # | Engine | Architecture |
 | :---: | :-: | :--- | :--- |
@@ -48,7 +48,8 @@ Get the latest signed stable builds directly from **[GitHub Releases](https://gi
 | <img src="./assets/protocols/fox.svg" width="22" alt="Fox" /> | 8 | **Fox** | Native Firefox Account VPN bridge with personal Cloudflare relay |
 | <img src="./assets/protocols/towix.svg" width="22" alt="Towix" /> | 9 | **Towix** | Obfuscated onion engine with warm-cache resume & **53+ exit countries** |
 | <img src="./assets/protocols/xray.svg" width="22" alt="Xray" /> | 10 | **Xray** | VLESS, VMess, Trojan, Shadowsocks, Reality & subscription importer |
-| <img src="./assets/protocols/shard.svg" width="22" alt="SHARD" /> | 11 | **SHARD** | 22-source pool (up to 5,000 nodes) × 50 live Cloudflare edges, 8-wave real-test failover |
+| <img src="./assets/protocols/shard.svg" width="22" alt="SHARD" /> | 11 | <img src="apps/shared/assets/protocols/mitm.svg" width="24"/> | **14** | **MITM** | Local Xray v26 TLS-Repack Domain Fronting (Windows & Android CA + DoH + Clean Google IPs) | Direct ISP-speed YouTube, Google, Instagram, GitHub & Reddit without external VPN servers |
+| **SHARD** | 22-source pool (up to 5,000 nodes) × 50 live Cloudflare edges, 8-wave real-test failover |
 | <img src="./assets/protocols/astral.svg" width="22" alt="Astral" /> | 12 | **Astral** | Multi-carrier (**MASQUE / WG / Gool / MIM**) + **45+ exit countries** |
 | <img src="./assets/protocols/snispoof.svg" width="22" alt="SNI Spoofing" /> | 13 | **SNI Spoofing** | Rust packet-level fake TLS `ClientHello` SNI injection + 50 Mirror/Built-in clean SNIs |
 
