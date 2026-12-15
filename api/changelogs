@@ -3,6 +3,40 @@
   "source": "github-pages",
   "entries": [
     {
+      "version": "4.1.92",
+      "date": "2026-12-15",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**OryvexCore & Full Aether Customization:** Auto STUN + QUIC v2 UDP Opener, Mirror-driven 17-SNI pool rotation, Chrome TLS/ECH fingerprint tuning, Multi-Hop & Validation controls with smart defaults in Settings and Home cards."
+        },
+        {
+          "prefix": "*",
+          "text": "**Android Play Protect & Compatibility:** targetSdk 35, 16 KB ELF alignment, v1/v2/v3 signing, zero unnecessary install/boot permissions."
+        },
+        {
+          "prefix": "*",
+          "text": "**Windows Clean Installer & Updater:** Clean detached Inno Setup launch with zero PowerShell/Defender/Task Scheduler triggers."
+        },
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
       "version": "4.1.27",
       "date": "2026-12-13",
       "items": [
@@ -241,28 +275,6 @@
         {
           "prefix": "*",
           "text": "**Android & Desktop Engine Fixes**: Hardened `OryvexVpnService.kt`, Rust `bridges.rs`, `android_backend.dart`, `desktop_backend.dart`, `xray_engine.dart`, and `controller.dart`."
-        }
-      ]
-    },
-    {
-      "version": "3.0.67",
-      "date": "2026-12-10",
-      "items": [
-        {
-          "prefix": "*",
-          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
-        },
-        {
-          "prefix": "*",
-          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
-        },
-        {
-          "prefix": "*",
-          "text": "Primary site: https://oryvex.top/downloads"
         }
       ]
     }

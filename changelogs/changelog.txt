@@ -1,3 +1,12 @@
+[v4.1.92] 2026-12-15
+* **OryvexCore & Full Aether Customization:** Auto STUN + QUIC v2 UDP Opener, Mirror-driven 17-SNI pool rotation, Chrome TLS/ECH fingerprint tuning, Multi-Hop & Validation controls with smart defaults in Settings and Home cards.
+* **Android Play Protect & Compatibility:** targetSdk 35, 16 KB ELF alignment, v1/v2/v3 signing, zero unnecessary install/boot permissions.
+* **Windows Clean Installer & Updater:** Clean detached Inno Setup launch with zero PowerShell/Defender/Task Scheduler triggers.
+* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* **Verification:** `SHA256SUMS.txt` & `release-manifest.json`
+* Primary site: https://oryvex.top/downloads
+
 [v4.1.27] 2026-12-13
 * **Connection & Routing Stability:** Improved tunnel reliability, faster server switching, and general stability fixes across Windows x64 and Android builds.
 * **11 Routing Engines & Astral Core:** Includes all 11 built-in adaptive routing engines with 45+ exit countries and automated 12-hour server directory sync.
@@ -60,9 +69,3 @@
 * Isolated per-run BoltDB storage (`store-run-$run` / `db-<pid>-<attempt>`) to eliminate database lock conflicts on rapid reconnects.
 * Fast 2-second carrier rotation on mid-session carrier drops.
 * **Android & Desktop Engine Fixes**: Hardened `OryvexVpnService.kt`, Rust `bridges.rs`, `android_backend.dart`, `desktop_backend.dart`, `xray_engine.dart`, and `controller.dart`.
-
-[v3.0.67] 2026-12-10
-* **Windows 10/11 (x64):** Setup Installer (`.exe`)
-* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
-* **Verification:** `SHA256SUMS.txt` & `release-manifest.json`
-* Primary site: https://oryvex.top/downloads
