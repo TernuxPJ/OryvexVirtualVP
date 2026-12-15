@@ -1,5 +1,340 @@
 {
   "ok": true,
   "source": "github-pages",
-  "entries": []
+  "entries": [
+    {
+      "version": "4.1.27",
+      "date": "2026-12-13",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Connection & Routing Stability:** Improved tunnel reliability, faster server switching, and general stability fixes across Windows x64 and Android builds."
+        },
+        {
+          "prefix": "*",
+          "text": "**11 Routing Engines & Astral Core:** Includes all 11 built-in adaptive routing engines with 45+ exit countries and automated 12-hour server directory sync."
+        },
+        {
+          "prefix": "*",
+          "text": "**Version & Update Synchronization:** Updated version metadata across all installers, APKs, in-app update checks, and the public release mirror."
+        },
+        {
+          "prefix": "*",
+          "text": "**Windows x64:** Installer (`OryvexVPN-Setup-4.1.27-x64.exe`) & Portable (`OryvexVPN-windows-x64.zip`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android:** ARM64 (`arm64-v8a`), ARMv7 (`armeabi-v7a`), and Universal APK"
+        },
+        {
+          "prefix": "*",
+          "text": "**SHA-256 Verification:** Checksum manifest included alongside every binary"
+        },
+        {
+          "prefix": "*",
+          "text": "*Official Website:** https://oryvex.top/downloads/"
+        }
+      ]
+    },
+    {
+      "version": "4.1.26",
+      "date": "2026-12-13",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Stable Latest Release Channel:** Fixed automated release publishing so builds publish directly to the **Stable Latest** channel instead of Pre-release."
+        },
+        {
+          "prefix": "*",
+          "text": "**Full Version & Tag Synchronization:** Synchronized version metadata across Windows x64, Android APK, in-app update checks, and the public release mirror so update detection always matches the published tag."
+        },
+        {
+          "prefix": "*",
+          "text": "**Public Mirror & Branding Refresh:** Updated the `OryvexVirtualVP` release mirror banner, icons, and documentation."
+        },
+        {
+          "prefix": "*",
+          "text": "**11 Routing Engines & Astral Core:** Includes all 11 built-in adaptive routing engines with 45+ exit countries and automated 12-hour server directory sync."
+        },
+        {
+          "prefix": "*",
+          "text": "**Windows x64:** Installer & Portable build (see assets below)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android:** Universal / ARM64 APK (see assets below)"
+        },
+        {
+          "prefix": "*",
+          "text": "**SHA-256 Verification:** Checksum manifest included alongside every binary"
+        },
+        {
+          "prefix": "*",
+          "text": "*Official Website:** https://oryvex.top/downloads/"
+        }
+      ]
+    },
+    {
+      "version": "4.0.16",
+      "date": "2026-12-12",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Astral (`Astral Core`)** — Multi-carrier adaptive engine supporting **MASQUE**, **WireGuard**, **Gool**, and **MIM** carriers with **45+ exit countries** (with flags), inline Pulse-grade tuning controls (Core Mode, H2/H3, TLS Fragment), a dedicated **Astral Core** section in Settings, and automated 12-hour server directory sync via the `OryvexVirtualVP` mirror."
+        },
+        {
+          "prefix": "*",
+          "text": "**Veylo** — Serverless local privacy shield with Per-App Firewall, encrypted DNS (**DoH / DoT / ODoH / DNSCrypt**), and offline ad/tracker blocklists."
+        },
+        {
+          "prefix": "*",
+          "text": "**Windows Installer & In-App Updater Fixed:** Resolved an issue where clicking **Open** on a downloaded update caused both the app and the setup wizard to close immediately. The installer now launches outside the app's Windows Job Object via an interactive Task Scheduler handoff, always displays the full interactive Inno Setup wizard (Welcome -> Directory -> Tasks -> Ready -> Finish), and cleanly stops running Oryvex binaries only when installation begins."
+        },
+        {
+          "prefix": "*",
+          "text": "**Windows Port Conflict Prevention:** Changed default local proxy ports to `10808` (SOCKS5) and `10809` (HTTP) to avoid Windows Hyper-V / WSL2 `excludedportrange` conflicts, with automatic stale-core cleanup and dynamic free-port fallback."
+        },
+        {
+          "prefix": "*",
+          "text": "**Real Connectivity Verification Toggle:** Added **Before Connect: Test Real Connection (ON / OFF)** so you can verify live outbound connectivity before reporting Connected."
+        },
+        {
+          "prefix": "*",
+          "text": "**Android Play Protect Hardening:** Removed `REQUEST_INSTALL_PACKAGES` and set `android:allowBackup=\"false\"` to prevent false Play Protect warnings during APK installation."
+        },
+        {
+          "prefix": "*",
+          "text": "**Theme, Assets & Site Sync:** Refreshed UI theme polish, updated `oryvex.top` to reflect all 11 routing engines, and synced repository banners and protocol icons."
+        },
+        {
+          "prefix": "*",
+          "text": "**Windows 10 / 11 (x64):** Setup Installer (`.exe`) and Portable Archive (`.zip`)."
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+ (all devices):** Universal APK, ARM64-v8a (64-bit), and ARMv7a (32-bit)."
+        },
+        {
+          "prefix": "*",
+          "text": "Fox is an unofficial Firefox Account VPN client and is not made,"
+        },
+        {
+          "prefix": "*",
+          "text": "endorsed or supported by Mozilla. Service availability and account"
+        },
+        {
+          "prefix": "*",
+          "text": "eligibility are controlled by Mozilla."
+        },
+        {
+          "prefix": "*",
+          "text": "`SHA256SUMS.txt` and `release-manifest.json` contain checksums and metadata for all downloads."
+        },
+        {
+          "prefix": "*",
+          "text": "*Full Changelog**: https://github.com/TernuxPJ/OryvexVPN/compare/v4.0.15...v4.0.16"
+        }
+      ]
+    },
+    {
+      "version": "4.0.14",
+      "date": "2026-12-12",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Astral (`Astral Core`)** — Multi-carrier engine (**MASQUE / WireGuard / Gool / MIM**), 45+ exit countries with flags, Pulse-grade tuning controls, dedicated Settings section, and automated 12h mirror sync."
+        },
+        {
+          "prefix": "*",
+          "text": "**Veylo** — Serverless local shield (Per-App Firewall, DoH/DoT/ODoH/DNSCrypt, offline blocklists)."
+        },
+        {
+          "prefix": "-",
+          "text": "Fixed Windows installer & in-app updater closing immediately on launch (interactive wizard + Job Object escape)."
+        },
+        {
+          "prefix": "-",
+          "text": "Fixed Windows Hyper-V/WSL2 port conflicts (default ports `10808` / `10809` + auto-kill stale core + free-port fallback)."
+        },
+        {
+          "prefix": "+",
+          "text": "Added **Before Connect: Test Real Connection (ON / OFF)** toggle."
+        },
+        {
+          "prefix": "-",
+          "text": "Fixed Android Play Protect false warning (`REQUEST_INSTALL_PACKAGES` removed + `allowBackup=\"false\"`)."
+        },
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "4.0.12",
+      "date": "2026-12-12",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "Cumulative stability, connectivity hardening, relay infrastructure, and UI/UX release for Windows (x64) and Android (ARM64 / ARMv7)."
+        },
+        {
+          "prefix": "*",
+          "text": "Replaced the legacy connect orb with a **Machined Obsidian Squircle Core** button featuring an anodized dark metallic chassis, precision chamfer hairline, clipped diagonal glass sheen, and spring-physics press feedback."
+        },
+        {
+          "prefix": "*",
+          "text": "**3-State Orbital Rim & Animated Oryvex Emblem**:"
+        },
+        {
+          "prefix": "*",
+          "text": "**Disconnected**: Recessed unlit metallic rim groove with the open Oryvex ring and floating dot."
+        },
+        {
+          "prefix": "*",
+          "text": "**Connecting / Reconnecting**: Sweeping electric-blue comet around the squircle inner rim while the emblem rotates, pulls the dot inward, and displays the live rolling percentage badge."
+        },
+        {
+          "prefix": "*",
+          "text": "**Connected**: Full continuous illuminated royal-blue inner rim with specular filament, subtle breathing core glow, one-shot expanding squircle lock-in ripple, and the sealed ring with the dot locked dead-center."
+        },
+        {
+          "prefix": "+",
+          "text": "Added a `· TCP-only` indicator for **Fox** and **Towix** routes on the home screen."
+        },
+        {
+          "prefix": "*",
+          "text": "**Universal Tunnel Stall Watchdog**: Active stall monitoring now protects **all** protocols, triggering up to 3 automatic reconnects after 3 consecutive ping failures, with Auto failover and Xray Auto re-selection."
+        },
+        {
+          "prefix": "*",
+          "text": "**Per-Network Failure Memory**: Added 30-minute per-network route demotion (`network_memory.dart`) so Auto mode avoids recently failed protocols on the current Wi-Fi/cellular network and clears stale route hints after 2 failures."
+        },
+        {
+          "prefix": "*",
+          "text": "**Active Network-Change Recovery**: Automatically detects Wi-Fi/subnet switches on Desktop (12s check) and Android (`watchCoreNetwork` attached to core and Astral carrier processes) to verify and recover tunnels immediately."
+        },
+        {
+          "prefix": "*",
+          "text": "**Astral Core Reliability**:"
+        },
+        {
+          "prefix": "*",
+          "text": "Isolated per-run BoltDB storage (`store-run-$run` / `db-<pid>-<attempt>`) to eliminate database lock conflicts on rapid reconnects."
+        },
+        {
+          "prefix": "*",
+          "text": "Fast 2-second carrier rotation on mid-session carrier drops."
+        },
+        {
+          "prefix": "*",
+          "text": "**Android & Desktop Engine Fixes**: Hardened `OryvexVpnService.kt`, Rust `bridges.rs`, `android_backend.dart`, `desktop_backend.dart`, `xray_engine.dart`, and `controller.dart`."
+        }
+      ]
+    },
+    {
+      "version": "3.0.67",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Verification:** `SHA256SUMS.txt` & `release-manifest.json`"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.56",
+      "date": "2026-12-09",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "Windows 10 / 11 (x64): Setup (`.exe`) and Portable (`.zip`)."
+        },
+        {
+          "prefix": "*",
+          "text": "Android 7.0+ (all mobiles): Universal APK, ARM64-v8a (64-bit), and ARMv7a (32-bit)."
+        },
+        {
+          "prefix": "*",
+          "text": "Fox is an unofficial Firefox Account VPN client and is not made,"
+        },
+        {
+          "prefix": "*",
+          "text": "endorsed or supported by Mozilla. Service availability and account"
+        },
+        {
+          "prefix": "*",
+          "text": "eligibility are controlled by Mozilla."
+        },
+        {
+          "prefix": "*",
+          "text": "`SHA256SUMS.txt` and `release-manifest.json` contain checksums and metadata for all downloads."
+        },
+        {
+          "prefix": "*",
+          "text": "*Full Changelog**: https://github.com/TernuxPJ/OryvexVPN/compare/v3.0.55...v3.0.56"
+        }
+      ]
+    },
+    {
+      "version": "3.0.54",
+      "date": "2026-12-08",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    },
+    {
+      "version": "3.0.52",
+      "date": "2026-12-08",
+      "items": [
+        {
+          "prefix": "*",
+          "text": "**Windows 10/11 (x64):** Setup Installer (`.exe`)"
+        },
+        {
+          "prefix": "*",
+          "text": "**Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)"
+        },
+        {
+          "prefix": "*",
+          "text": "Primary site: https://oryvex.top/downloads"
+        }
+      ]
+    }
+  ]
 }
