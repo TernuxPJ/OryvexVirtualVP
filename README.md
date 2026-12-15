@@ -58,7 +58,7 @@ Get the latest signed stable builds directly from **[GitHub Releases](https://gi
 ## Key Capabilities
 
 - **SHARD 6-Hour Auto-Pool:** `mirror/shard-nodes.txt` & `mirror/shard-policy.json` are refreshed every 6 hours across 22 curated sources and 50 live Cloudflare edges, backed by built-in offline app snapshots and atomic disk caching.
-- **Global `*.` Wildcard Whitelist & Direct Routing:** Supports `*.domain.com` (root + all subdomains), mid-wildcards (`*.google.*`, `api-*.bank.ir`), pasted URLs, and IP/CIDR across all 13 engines including SHARD and Windows proxy overrides.
+- **Global `*.` Wildcard Whitelist & Direct Routing:** Supports `*.domain.com` (root + all subdomains), mid-wildcards (`*.google.*`, `api-*.bank.ir`), pasted URLs, and IP/CIDR across all 14 engines including SHARD and Windows proxy overrides.
 - **20 Curated Flat Themes & Zero Trackers:** Bundled offline typography, crisp SVG protocol icons, zero analytics, and reproducible SHA-256 release manifests.
 
 ---
