@@ -5,6 +5,18 @@
     <link>https://oryvex.top/changelog/</link>
     <description>Release history for OryvexVPN</description>
     <item>
+      <title>OryvexVPN v5.0.0</title>
+      <link>https://oryvex.top/changelog/</link>
+      <guid isPermaLink="false">oryvex-v5.0.0</guid>
+      <description>* **OryvexCore &amp; Full Aether Customization:** Auto STUN + QUIC v2 UDP Opener, Mirror-driven 17-SNI pool rotation, Chrome TLS/ECH fingerprint tuning, Multi-Hop &amp; Validation controls with smart defaults in Settings and Home cards.
+* **Android Play Protect &amp; Compatibility:** targetSdk 35, 16 KB ELF alignment, v1/v2/v3 signing, zero unnecessary install/boot permissions.
+* **Windows Clean Installer &amp; Updater:** Clean detached Inno Setup launch with zero PowerShell/Defender/Task Scheduler triggers.
+* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* **Verification:** `SHA256SUMS.txt` &amp; `release-manifest.json`
+* Primary site: https://oryvex.top/downloads</description>
+    </item>
+    <item>
       <title>OryvexVPN v4.1.92</title>
       <link>https://oryvex.top/changelog/</link>
       <guid isPermaLink="false">oryvex-v4.1.92</guid>

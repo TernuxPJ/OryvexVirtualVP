@@ -1,3 +1,12 @@
+[v5.0.0] 2026-12-16
+* **OryvexCore & Full Aether Customization:** Auto STUN + QUIC v2 UDP Opener, Mirror-driven 17-SNI pool rotation, Chrome TLS/ECH fingerprint tuning, Multi-Hop & Validation controls with smart defaults in Settings and Home cards.
+* **Android Play Protect & Compatibility:** targetSdk 35, 16 KB ELF alignment, v1/v2/v3 signing, zero unnecessary install/boot permissions.
+* **Windows Clean Installer & Updater:** Clean detached Inno Setup launch with zero PowerShell/Defender/Task Scheduler triggers.
+* **Windows 10/11 (x64):** Setup Installer (`.exe`)
+* **Android 7.0+:** Universal, ARM64-v8a, and ARMv7a APKs (`.apk`)
+* **Verification:** `SHA256SUMS.txt` & `release-manifest.json`
+* Primary site: https://oryvex.top/downloads
+
 [v4.1.92] 2026-12-15
 * **OryvexCore & Full Aether Customization:** Auto STUN + QUIC v2 UDP Opener, Mirror-driven 17-SNI pool rotation, Chrome TLS/ECH fingerprint tuning, Multi-Hop & Validation controls with smart defaults in Settings and Home cards.
 * **Android Play Protect & Compatibility:** targetSdk 35, 16 KB ELF alignment, v1/v2/v3 signing, zero unnecessary install/boot permissions.
