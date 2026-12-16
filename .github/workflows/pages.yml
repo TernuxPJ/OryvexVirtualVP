@@ -27,7 +27,7 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm run build
-          rm -rf public/admin public/myip public/_headers public/admin.css public/admin.js public/admin-ui.js
+          rm -rf public/admin public/_headers public/admin.css public/admin.js public/admin-ui.js
           echo "oryvex.top" > public/CNAME
           touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
