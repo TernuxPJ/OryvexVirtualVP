@@ -742,7 +742,7 @@
     const downloads = valid.filter((a) => !isChecksumOrSource(a.name) && /\.(exe|msi|apk)$/i.test(a.name));
     const checksums = valid.filter((a) => /\.(sha256|sha512|sig|asc)$/i.test(a.name));
     const win = downloads.find((a) => /\.(exe|msi)$/i.test(a.name)) || null;
-    const android = downloads.find((a) => /arm64.*\.apk$/i.test(a.name)) || downloads.find((a) => /\.apk$/i.test(a.name)) || null;
+    const android = downloads.find((a) => /universal.*\.apk$/i.test(a.name)) || downloads.find((a) => /arm64.*\.apk$/i.test(a.name)) || downloads.find((a) => /\.apk$/i.test(a.name)) || null;
     return { win, android, downloads, checksums };
   }
 
@@ -1319,11 +1319,13 @@
   }
 
   const DEFAULT_FAQS = [
-    { id: 1, question: 'Why does OryvexVPN include 11 routing engines instead of just one?', answer: 'Different ISPs and firewalls block different protocols. By bundling Auto, WireGuard, MASQUE (HTTP/3), MASQUE² (MIM), Gool, Astral Core, Towix Core, DPI Bypass v2, Veylo, Fox, and Xray in one client, OryvexVPN adapts automatically when a single transport is throttled or blocked.' },
+    { id: 1, question: 'Why does OryvexVPN include 14 routing engines instead of just one?', answer: 'Different ISPs and firewalls block different protocols. By bundling Auto, WireGuard, MASQUE (HTTP/3), MASQUE² (MIM), Gool, Astral Core, Towix Core, DPI Bypass v2, Veylo, Fox, Xray, SHARD, MITM Domain Fronting, and SNI Spoofing in one client, OryvexVPN adapts automatically when a single transport is throttled or blocked.' },
     { id: 2, question: 'Do I need an account, email, or subscription to use OryvexVPN?', answer: 'No. OryvexVPN requires zero accounts, zero email addresses, and zero subscriptions. All configuration stays strictly local on your Windows or Android device with zero third-party analytics or tracking SDKs.' },
     { id: 3, question: 'What happens if oryvex.top is blocked on my network?', answer: 'OryvexVPN uses a Mirror-First architecture with automatic failover to the public OryvexVirtualVP mirror and a complete compiled-in built-in fallback. Even if both domains are unreachable before connecting, the app connects using built-in endpoints and automatically syncs fresh mirror configs through the active tunnel.' },
     { id: 4, question: 'How can I verify that my Windows installer or Android APK is authentic?', answer: 'Every official release publishes a signed SHA-256 checksum on the Downloads page and GitHub Releases. You can compare the hash locally before installing to confirm the binary has not been modified.' },
-    { id: 5, question: 'When should I use Auto vs. Astral Core or Towix Core?', answer: 'Start with Auto for fast daily browsing—it races WireGuard, MASQUE, MASQUE², and Gool to lock onto the best route. Choose Astral Core when standard Cloudflare routes are heavily restricted, or Towix Core when you need to select a specific exit country across 53+ locations.' }
+    { id: 5, question: 'When should I use Auto vs. Astral Core or Towix Core?', answer: 'Start with Auto for fast daily browsing—it races WireGuard, MASQUE, MASQUE², and Gool to lock onto the best route. Choose Astral Core when standard Cloudflare routes are heavily restricted, or Towix Core when you need to select a specific exit country across 53+ locations.' },
+    { id: 6, question: 'Does OryvexVPN support Full Tunnel (TUN Mode) on Windows?', answer: 'Yes. Enable Full Tunnel (TUN) in Settings or on the Home screen to route all Windows apps, games, and DNS through OryvexTUN (sing-box + Wintun) across every routing engine, with automatic physical-gateway bypass routes and zero DNS leaks.' },
+    { id: 7, question: 'How does Discord Rich Presence work in OryvexVPN?', answer: 'Discord Rich Presence is enabled by default on Windows via official local Discord IPC (zero login required) and optionally on Android via Settings. It displays your live connection status, active protocol, exit city/country, country flag badge, and session timer — and can be toggled or customized anytime under Settings -> System.' },
   ];
 
   function applyLiveFaqs(boot) {
@@ -1991,7 +1993,8 @@
             `${MIRROR_BASES[0]}/astral-countries.json`,
             `${MIRROR_BASES[1]}/astral-countries.json`,
             'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVPN@main/mirror/astral-countries.json',
-            'https://raw.githubusercontent.com/TernuxPJ/OryvexVPN/main/mirror/astral-countries.json',
+            'https://cdn.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/astral-countries.json',
+            'https://fastly.jsdelivr.net/gh/TernuxPJ/OryvexVirtualVP@main/mirror/astral-countries.json',
           ], true),
           probeLatestRelease(),
           primaryStatus >= 200 && primaryStatus < 400 ? Promise.resolve({ ok: true, ms: 0 }) : probeUrl('/api/status', true),
