@@ -52,7 +52,7 @@ Get the latest signed stable builds directly from **[GitHub Releases](https://gi
 | <img src="./assets/protocols/astral.svg" width="22" alt="Astral" /> | 12 | **Astral** | Multi-carrier (**MASQUE / WG / Gool / MIM**) + **45+ exit countries** |
 | <img src="./assets/protocols/snispoof.svg" width="22" alt="SNI Spoofing" /> | 13 | **SNI Spoofing** | Rust packet-level fake TLS `ClientHello` SNI injection + 50 Mirror/Built-in clean SNIs |
 | <img src="./assets/protocols/mitm.svg" width="22" alt="MITM" /> | 14 | **MITM** | Local Xray v26 TLS-repack Domain Fronting (Windows & Android CA + DoH + Clean Google IPs) |
-| <img src="./assets/protocols/umbra.svg" width="22" alt="Umbra" /> | 15 | **Umbra** | Double-hop **WARP + Tor (Arti)** chain (`MASQUE / WG / Gool / MIM` carrier + 53+ Tor exit countries) |
+| <img src="./assets/protocols/umbra.svg" width="22" alt="Umbra" /> | 15 | **Umbra** | Double-hop **WARP + Shadow Relay** chain (`MASQUE / WG / Gool / MIM` carrier + 74+ exit countries) |
 
 ---
 
