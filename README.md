@@ -57,6 +57,9 @@ Get the latest signed stable builds directly from **[GitHub Releases](https://gi
 
 ## Key Capabilities
 
+- **Remote Share (Serverless AnyDesk-Style VPN Relay):** 100% protocol-agnostic VPN sharing over bundled `xray` (VLESS + WS) & `cloudflared` (TryCloudflare) with offline AES-256-GCM + Base58 invite codes (`RS-...`), real `CF-Connecting-IP` unique client counting, Max Users / Kick / Block controls, instant Kill Switch, and Smart Clean-IP Modal fallback.
+- **Tools — Cloudflare IP Scanner:** Modular plugin-based `Tools` section featuring a concurrent TCP+TLS Handshake Cloudflare IPv4/IPv6 scanner with Jitter, Packet Loss, Download Speed Test, TXT/CSV/JSON export/import, live mirror sync (`mirror/cloudflare-ip-ranges.json`) + built-in offline fallback, and 1-click handoff to Remote Share.
+
 - **Windows Full Tunnel (TUN · sing-box/Wintun) & Android VpnService:** System-wide tunneling across all 14 engines with automatic physical-gateway bypass routes, `route_exclude_address`, and TCP DNS hijack.
 - **Discord Rich Presence:** Enabled by default on Windows via official local Discord IPC (and optional Gateway mode on Android), displaying live connection status, active protocol, exit location, country flag badge, and session timer.
 - **SHARD 6-Hour Auto-Pool:** `mirror/shard-nodes.txt` & `mirror/shard-policy.json` are refreshed every 6 hours across 22 curated sources and 50 live Cloudflare edges, backed by built-in offline app snapshots and atomic disk caching.
