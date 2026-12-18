@@ -12,11 +12,11 @@
 
 [![Website](https://img.shields.io/badge/Website-oryvex.top-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://oryvex.top)
 [![Latest Release](https://img.shields.io/badge/Downloads-Latest%20Stable-1D4ED8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TernuxPJ/OryvexVirtualVP/releases/latest)
-[![Engines](https://img.shields.io/badge/Routing%20Engines-14%20Built--In-0F172A?style=for-the-badge&logo=cloudflare&logoColor=60A5FA)](https://oryvex.top/protocols/)
+[![Engines](https://img.shields.io/badge/Routing%20Engines-15%20Built--In-0F172A?style=for-the-badge&logo=cloudflare&logoColor=60A5FA)](https://oryvex.top/protocols/)
 [![Themes](https://img.shields.io/badge/Themes-20%20Flat%20Presets-0F172A?style=for-the-badge&logo=palette&logoColor=60A5FA)](https://oryvex.top/)
 [![Privacy](https://img.shields.io/badge/Telemetry-Zero%20Trackers-10B981?style=for-the-badge&logo=shield&logoColor=white)](https://oryvex.top/privacy/)
 
-[Downloads](#-downloads) · [14 Engines](#14-adaptive-routing-engines) · [SHARD & Wildcard Whitelist](#-key-capabilities) · [Verify SHA-256](#-verify-your-download-sha-256)
+[Downloads](#-downloads) · [15 Engines](#15-adaptive-routing-engines) · [SHARD & Wildcard Whitelist](#-key-capabilities) · [Verify SHA-256](#-verify-your-download-sha-256)
 
 </div>
 
@@ -34,7 +34,7 @@ Get the latest signed stable builds directly from **[GitHub Releases](https://gi
 
 ---
 
-## 14 Adaptive Routing Engines
+## 15 Adaptive Routing Engines
 
 | Icon | # | Engine | Architecture |
 | :---: | :-: | :--- | :--- |
@@ -52,6 +52,7 @@ Get the latest signed stable builds directly from **[GitHub Releases](https://gi
 | <img src="./assets/protocols/astral.svg" width="22" alt="Astral" /> | 12 | **Astral** | Multi-carrier (**MASQUE / WG / Gool / MIM**) + **45+ exit countries** |
 | <img src="./assets/protocols/snispoof.svg" width="22" alt="SNI Spoofing" /> | 13 | **SNI Spoofing** | Rust packet-level fake TLS `ClientHello` SNI injection + 50 Mirror/Built-in clean SNIs |
 | <img src="./assets/protocols/mitm.svg" width="22" alt="MITM" /> | 14 | **MITM** | Local Xray v26 TLS-repack Domain Fronting (Windows & Android CA + DoH + Clean Google IPs) |
+| <img src="./assets/protocols/umbra.svg" width="22" alt="Umbra" /> | 15 | **Umbra** | Double-hop **WARP + Tor (Arti)** chain (`MASQUE / WG / Gool / MIM` carrier + 53+ Tor exit countries) |
 
 ---
 
@@ -60,10 +61,10 @@ Get the latest signed stable builds directly from **[GitHub Releases](https://gi
 - **Remote Share (Serverless AnyDesk-Style VPN Relay):** 100% protocol-agnostic VPN sharing over bundled `xray` (VLESS + WS) & `cloudflared` (TryCloudflare) with offline AES-256-GCM + Base58 invite codes (`RS-...`), real `CF-Connecting-IP` unique client counting, Max Users / Kick / Block controls, instant Kill Switch, and Smart Clean-IP Modal fallback.
 - **Tools — Cloudflare IP Scanner:** Modular plugin-based `Tools` section featuring a concurrent TCP+TLS Handshake Cloudflare IPv4/IPv6 scanner with Jitter, Packet Loss, Download Speed Test, TXT/CSV/JSON export/import, live mirror sync (`mirror/cloudflare-ip-ranges.json`) + built-in offline fallback, and 1-click handoff to Remote Share.
 
-- **Windows Full Tunnel (TUN · sing-box/Wintun) & Android VpnService:** System-wide tunneling across all 14 engines with automatic physical-gateway bypass routes, `route_exclude_address`, and TCP DNS hijack.
+- **Windows Full Tunnel (TUN · sing-box/Wintun) & Android VpnService:** System-wide tunneling across all 15 engines with automatic physical-gateway bypass routes, `route_exclude_address`, and TCP DNS hijack.
 - **Discord Rich Presence:** Enabled by default on Windows via official local Discord IPC (and optional Gateway mode on Android), displaying live connection status, active protocol, exit location, country flag badge, and session timer.
 - **SHARD 6-Hour Auto-Pool:** `mirror/shard-nodes.txt` & `mirror/shard-policy.json` are refreshed every 6 hours across 22 curated sources and 50 live Cloudflare edges, backed by built-in offline app snapshots and atomic disk caching.
-- **Global `*.` Wildcard Whitelist & Direct Routing:** Supports `*.domain.com` (root + all subdomains), mid-wildcards (`*.google.*`, `api-*.bank.ir`), pasted URLs, and IP/CIDR across all 14 engines including SHARD and Windows proxy overrides.
+- **Global `*.` Wildcard Whitelist & Direct Routing:** Supports `*.domain.com` (root + all subdomains), mid-wildcards (`*.google.*`, `api-*.bank.ir`), pasted URLs, and IP/CIDR across all 15 engines including SHARD and Windows proxy overrides.
 - **20 Curated Flat Themes & Zero Trackers:** Bundled offline typography, crisp SVG protocol icons, zero analytics, and reproducible SHA-256 release manifests.
 
 ---
