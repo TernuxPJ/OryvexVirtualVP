@@ -168,7 +168,7 @@ function renderHeader(currentPath) {
           <button type="button" class="nav-trigger inline-flex min-h-[40px] items-center gap-1.5 rounded-ctrl px-3.5 py-2 text-sm font-medium text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink cursor-pointer" aria-expanded="false" aria-haspopup="true">Product ${svgChevron()}</button>
           <div class="nav-menu pointer-events-none absolute left-0 top-[calc(100%+10px)] z-50 w-72 rounded-card border border-line bg-surface-1 p-2 opacity-0 shadow-elev-1 transition-opacity duration-150 motion-reduce:transition-none">
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/protocols/"${curPrefix('/protocols/')}><strong class="text-sm font-semibold text-ink">Protocols</strong><small class="text-xs text-muted">${protocols.length} adaptive routing engines</small></a>
-            <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/locations/"${curPrefix('/locations/')}><strong class="text-sm font-semibold text-ink">Locations</strong><small class="text-xs text-muted">76+ exit countries &amp; Auto routing</small></a>
+            <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/locations/"${curPrefix('/locations/')}><strong class="text-sm font-semibold text-ink">Locations</strong><small class="text-xs text-muted">53+ Towix exit countries &amp; Auto routing</small></a>
             <a class="flex flex-col gap-0.5 rounded-ctrl px-3.5 py-2.5 text-ink no-underline transition-colors hover:bg-surface-2" href="/bypass/"${curPrefix('/bypass/')}><strong class="text-sm font-semibold text-ink">Bypass List</strong><small class="text-xs text-muted">Per-engine service compatibility</small></a>
           </div>
         </div>
@@ -325,7 +325,7 @@ function renderLayout({ title, description, urlPath, bodyHtml, breadcrumbs = nul
     : '';
 
   return `<!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -354,9 +354,8 @@ function renderLayout({ title, description, urlPath, bodyHtml, breadcrumbs = nul
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/icon-180.png">
   <link rel="alternate" type="application/atom+xml" title="OryvexVPN Changelog" href="/api/changelog.xml">
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/PlusJakartaSans-Regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/PlusJakartaSans-Bold.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/JetBrainsMono-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Inter-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/InterDisplay-Bold.woff2" crossorigin>
   <script src="/theme-init.js?v=${themeInitHash}"></script>
   <link rel="stylesheet" href="${cssHref}">
   ${ldScript}
@@ -499,7 +498,7 @@ function buildHome() {
       <div class="wrap text-center">
         <p class="t-cap mb-5">Secure every connection</p>
         <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible" role="group" aria-label="Supported platforms and routing engines">
-          <button type="button" class="pv-plat-btn" data-platform-btn aria-pressed="true" data-platform-desc="Native Windows 10/11 (x64) installer with system proxy, Rust core, and C11 DPI Bypass v2.">
+          <button type="button" class="pv-plat-btn" data-platform-btn aria-pressed="true" data-platform-desc="Native Windows 10/11 (x64) installer with WinTUN, Rust core, and C11 DPI Bypass v2.">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.6-1.3L21 3v8.5h-9.4V4.2zM3 12.6h7.5v7.1L3 18.6v-6zm8.6 0H21V21l-9.4-1.3v-7.1z"/></svg>
             <span>Windows</span>
           </button>
@@ -514,7 +513,7 @@ function buildHome() {
             )
             .join('')}
         </div>
-        <p id="ox-platform-note" class="mx-auto mt-4 max-w-2xl text-sm text-ink-2">Native Windows 10/11 (x64) installer with system proxy, Rust core, and C11 DPI Bypass v2.</p>
+        <p id="ox-platform-note" class="mx-auto mt-4 max-w-2xl text-sm text-ink-2">Native Windows 10/11 (x64) installer with WinTUN, Rust core, and C11 DPI Bypass v2.</p>
       </div>
     </section>
 
@@ -546,7 +545,7 @@ function buildHome() {
             <div class="pointer-events-none absolute inset-0 bg-[#08080a]/65" aria-hidden="true"></div>
             <div class="relative z-10 flex flex-col gap-2">
               <h3 class="font-display text-xl font-bold text-white">Access the open web anywhere</h3>
-              <p class="text-sm leading-relaxed text-slate-200">Connect through 76+ exit countries with Auto fastest-exit selection, global .ir whitelisting, and mirror-backed updates that keep working even when domains are throttled.</p>
+              <p class="text-sm leading-relaxed text-slate-200">Connect through 53+ Towix exit countries with Auto fastest-exit selection, global .ir whitelisting, and mirror-backed updates that keep working even when domains are throttled.</p>
             </div>
           </article>
         </div>
@@ -824,7 +823,7 @@ function buildDownloads() {
             <div class="flex flex-col gap-3">
               <span class="t-cap">Desktop</span>
               <h2 class="t-h2">Windows 10 / 11 (x64)</h2>
-              <p class="t-small">Native Windows installer with local SOCKS5/HTTP system proxy, Rust core, and C11 DPI Bypass v2 engine.</p>
+              <p class="t-small">Native Windows installer with WinTUN / proxy integration, Rust core, and C11 DPI Bypass v2 engine.</p>
               <p id="ox-dl-win-meta" class="t-small mono"><span class="skel skel-line-sm" aria-label="Loading"></span></p>
             </div>
             <div class="pt-4">
